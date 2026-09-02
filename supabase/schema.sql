@@ -1,6 +1,10 @@
 -- ============================================================
--- MiniERP - Supabase Database Schema
--- Run this in your Supabase SQL editor
+-- MiniERP - Supabase Database Schema (base tables + RLS)
+--
+-- For a NEW project run this file first, then every file in
+-- supabase/migrations/ in filename order. The migrations add the
+-- transactional checkout (create_sale / void_sale / adjust_stock)
+-- and the reporting aggregate functions the app calls.
 -- ============================================================
 
 -- Enable UUID extension
@@ -17,7 +21,7 @@ CREATE TABLE businesses (
   address TEXT,
   phone TEXT,
   email TEXT,
-  currency TEXT NOT NULL DEFAULT 'USD',
+  currency TEXT NOT NULL DEFAULT 'GHS',
   tax_rate NUMERIC(5,2) NOT NULL DEFAULT 0,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -64,6 +68,9 @@ CREATE TABLE products (
   low_stock_threshold INTEGER NOT NULL DEFAULT 5,
   image_url TEXT,
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  -- Generated so the inventory list can filter low stock in the database
+  -- rather than post-filtering an already-paginated page.
+  is_low_stock BOOLEAN GENERATED ALWAYS AS (quantity <= low_stock_threshold) STORED,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -164,11 +171,31 @@ CREATE TABLE stock_movements (
 );
 
 -- ============================================================
--- HELPER FUNCTION: get current user's business_id
+-- NOTIFICATIONS
+-- ============================================================
+CREATE TABLE notifications (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  business_id UUID NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  body TEXT,
+  type TEXT NOT NULL DEFAULT 'info' CHECK (type IN ('info', 'warning', 'success', 'error')),
+  read BOOLEAN NOT NULL DEFAULT FALSE,
+  link TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ============================================================
+-- HELPER FUNCTIONS: current user's business_id and role
 -- ============================================================
 CREATE OR REPLACE FUNCTION get_my_business_id()
 RETURNS UUID AS $$
   SELECT business_id FROM user_profiles WHERE id = auth.uid();
+$$ LANGUAGE SQL SECURITY DEFINER STABLE;
+
+CREATE OR REPLACE FUNCTION get_my_role()
+RETURNS TEXT AS $$
+  SELECT role FROM user_profiles WHERE id = auth.uid();
 $$ LANGUAGE SQL SECURITY DEFINER STABLE;
 
 -- ============================================================
@@ -184,14 +211,35 @@ ALTER TABLE sale_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE expense_categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE expenses ENABLE ROW LEVEL SECURITY;
 ALTER TABLE stock_movements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE notifications ENABLE ROW LEVEL SECURITY;
 
 -- Businesses: users can only see their own business
 CREATE POLICY "users_see_own_business" ON businesses
   FOR ALL USING (id = get_my_business_id());
 
--- User profiles: users see only profiles in their business
-CREATE POLICY "users_see_own_business_profiles" ON user_profiles
-  FOR ALL USING (business_id = get_my_business_id());
+-- User profiles. Split by operation: a blanket FOR ALL policy let any
+-- member UPDATE any colleague's row, including the `role` column.
+CREATE POLICY "profiles_select_own_business" ON user_profiles
+  FOR SELECT USING (business_id = get_my_business_id());
+
+CREATE POLICY "profiles_insert_admin_only" ON user_profiles
+  FOR INSERT WITH CHECK (
+    business_id = get_my_business_id() AND get_my_role() = 'admin'
+  );
+
+CREATE POLICY "profiles_update_self_or_admin" ON user_profiles
+  FOR UPDATE USING (
+    business_id = get_my_business_id()
+    AND (id = auth.uid() OR get_my_role() = 'admin')
+  ) WITH CHECK (
+    business_id = get_my_business_id()
+    AND (id = auth.uid() OR get_my_role() = 'admin')
+  );
+
+CREATE POLICY "profiles_delete_admin_only" ON user_profiles
+  FOR DELETE USING (
+    business_id = get_my_business_id() AND get_my_role() = 'admin'
+  );
 
 -- Categories
 CREATE POLICY "users_manage_own_categories" ON categories
@@ -226,6 +274,13 @@ CREATE POLICY "users_manage_own_expenses" ON expenses
 -- Stock movements
 CREATE POLICY "users_manage_own_stock_movements" ON stock_movements
   FOR ALL USING (business_id = get_my_business_id());
+
+-- Notifications
+CREATE POLICY "users_manage_own_notifications" ON notifications
+  FOR ALL USING (
+    business_id = get_my_business_id()
+    AND (user_id IS NULL OR user_id = auth.uid())
+  );
 
 -- ============================================================
 -- UPDATED_AT TRIGGER
@@ -263,6 +318,9 @@ CREATE INDEX idx_expenses_business ON expenses(business_id);
 CREATE INDEX idx_expenses_date ON expenses(date DESC);
 CREATE INDEX idx_stock_movements_product ON stock_movements(product_id);
 CREATE INDEX idx_stock_movements_business ON stock_movements(business_id);
+CREATE INDEX idx_notifications_business ON notifications(business_id, created_at DESC);
+CREATE INDEX idx_notifications_unread ON notifications(business_id) WHERE read = FALSE;
+CREATE INDEX idx_products_low_stock ON products(business_id) WHERE is_low_stock;
 
 -- ============================================================
 -- SEED: Default expense categories (applied per business via trigger)
