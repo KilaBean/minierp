@@ -11,6 +11,8 @@ export function Navbar() {
   const [mounted,      setMounted]      = useState(false);
   const { theme, setTheme } = useTheme();
 
+  // next-themes' documented hydration guard — see TopBar.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 20);

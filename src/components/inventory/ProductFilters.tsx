@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useState , useMemo} from "react";
 import { debounce } from "@/lib/utils/index";
 import { Category } from "@/types";
 import { cn } from "@/lib/utils";
@@ -28,7 +28,7 @@ export function ProductFilters({ categories }: Props) {
     [params, pathname, router]
   );
 
-  const debouncedSearch = useCallback(debounce((v: string) => push("search", v), 350), [push]);
+  const debouncedSearch = useMemo(() => debounce((v: string) => push("search", v), 350), [push]);
 
   const activeCategory = params.get("category_id") ?? "";
   const activeStatus   = params.get("status") ?? "";

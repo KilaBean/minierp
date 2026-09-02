@@ -2,7 +2,7 @@
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
-import { useState, useCallback } from "react";
+import { useState, useCallback , useMemo} from "react";
 import { debounce } from "@/lib/utils/index";
 
 export function CustomersFilters() {
@@ -13,7 +13,7 @@ export function CustomersFilters() {
     if (v) sp.set(k, v); else sp.delete(k); sp.delete("page");
     router.push(`${pathname}?${sp.toString()}`);
   }, [params, pathname, router]);
-  const debouncedSearch = useCallback(debounce((v: string) => push("search", v), 350), [push]);
+  const debouncedSearch = useMemo(() => debounce((v: string) => push("search", v), 350), [push]);
   return (
     <div className="flex gap-3">
       <div className="relative flex-1 max-w-sm">

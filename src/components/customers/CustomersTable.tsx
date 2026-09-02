@@ -10,6 +10,16 @@ import { EmptyState } from "@/components/ui/EmptyState";
 type Sort = "name" | "total_purchases" | "created_at";
 interface Props { data: Customer[]; total: number; page: number; totalPages: number; sort: Sort; dir: "asc" | "desc"; }
 
+
+/**
+ * Hoisted out of the table body: a component declared during render is
+ * a new type on every pass, which throws away its state each time.
+ */
+function SortIcon({ col, sort, dir }: { col: Sort; sort: Sort; dir: string }) {
+  if (sort !== col) return <ArrowUpDown size={12} className="opacity-40" />;
+  return dir === "asc" ? <ArrowUp size={12} /> : <ArrowDown size={12} />;
+}
+
 export function CustomersTable({ data, total, page, totalPages, sort, dir }: Props) {
   const router = useRouter(); const pathname = usePathname(); const params = useSearchParams();
   function changePage(p: number) {
@@ -35,9 +45,6 @@ export function CustomersTable({ data, total, page, totalPages, sort, dir }: Pro
     );
   }
 
-  const SortIcon = ({ col }: { col: Sort }) =>
-    sort !== col ? <ArrowUpDown size={12} className="opacity-40" />
-      : dir === "asc" ? <ArrowUp size={12} /> : <ArrowDown size={12} />;
 
   return (
     <div className="bg-card border border-border rounded-2xl overflow-hidden">
@@ -45,16 +52,16 @@ export function CustomersTable({ data, total, page, totalPages, sort, dir }: Pro
         <table className="w-full">
           <thead><tr className="border-b border-border bg-muted/30">
             <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              <button onClick={() => toggleSort("name")} className="flex items-center gap-1 hover:text-foreground transition-colors">Customer <SortIcon col="name" /></button>
+              <button onClick={() => toggleSort("name")} className="flex items-center gap-1 hover:text-foreground transition-colors">Customer <SortIcon col="name" sort={sort} dir={dir} /></button>
             </th>
             <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Status</th>
             <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Email</th>
             <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Phone</th>
             <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              <button onClick={() => toggleSort("total_purchases")} className="flex items-center gap-1 ml-auto hover:text-foreground transition-colors">Total Spent <SortIcon col="total_purchases" /></button>
+              <button onClick={() => toggleSort("total_purchases")} className="flex items-center gap-1 ml-auto hover:text-foreground transition-colors">Total Spent <SortIcon col="total_purchases" sort={sort} dir={dir} /></button>
             </th>
             <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              <button onClick={() => toggleSort("created_at")} className="flex items-center gap-1 hover:text-foreground transition-colors">Since <SortIcon col="created_at" /></button>
+              <button onClick={() => toggleSort("created_at")} className="flex items-center gap-1 hover:text-foreground transition-colors">Since <SortIcon col="created_at" sort={sort} dir={dir} /></button>
             </th>
           </tr></thead>
           <tbody>

@@ -16,7 +16,7 @@ const TIMEOUT_MS = 12000;
 
 export default function LoginPage({ searchParams }: { searchParams?: Promise<{ error?: string }> }) {
   const params     = searchParams ? use(searchParams) : {};
-  const serverDown = (params as any)?.error === "server_unavailable";
+  const serverDown = params?.error === "server_unavailable";
 
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
@@ -46,8 +46,9 @@ export default function LoginPage({ searchParams }: { searchParams?: Promise<{ e
       toast.success("Welcome back!");
       router.push("/dashboard");
       router.refresh();
-    } catch (err: any) {
-      if (err?.message === "timeout" || err?.message?.includes("fetch")) setIsOffline(true);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "";
+      if (message === "timeout" || message.includes("fetch")) setIsOffline(true);
       else toast.error("An unexpected error occurred");
     } finally { setIsPending(false); }
   }

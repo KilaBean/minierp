@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState , useMemo} from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { Plus, Pencil, Trash2, Search, X, Loader2, Receipt, ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
@@ -111,7 +111,7 @@ export function ExpensesClient({ initialData, total, totalPages, page, categorie
     router.push(`${pathname}?${sp.toString()}`);
   }, [params, pathname, router]);
 
-  const debouncedSearch = useCallback(debounce((v: string) => push("search", v), 350), [push]);
+  const debouncedSearch = useMemo(() => debounce((v: string) => push("search", v), 350), [push]);
 
   async function handleDelete(id: string) {
     setDeletingId(id);

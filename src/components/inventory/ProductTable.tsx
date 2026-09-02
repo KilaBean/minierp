@@ -239,7 +239,12 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
   );
 }
 
-function SortButton({ label, column }: { label: string; column: any }) {
+interface SortableColumn {
+  getIsSorted: () => false | "asc" | "desc";
+  toggleSorting: (desc?: boolean) => void;
+}
+
+function SortButton({ label, column }: { label: string; column: SortableColumn }) {
   const sorted = column.getIsSorted();
   return (
     <button

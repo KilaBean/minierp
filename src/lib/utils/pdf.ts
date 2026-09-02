@@ -107,7 +107,8 @@ export function generateReceiptPDF(data: ReceiptData): void {
     margin: { left: 14, right: 14 },
   });
 
-  y = (doc as any).lastAutoTable.finalY + 4;
+  // jspdf-autotable attaches this to the document at runtime.
+  y = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
 
   // Totals
   const addRow = (label: string, value: string, bold = false) => {

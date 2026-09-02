@@ -83,6 +83,12 @@ export interface Sale {
   created_at: string;
 }
 
+/** Shape returned by getSales, which embeds a slim customer row. */
+export interface SaleWithCustomer extends Sale {
+  customers: { id: string; name: string } | null;
+  sale_items: { id: string }[];
+}
+
 export type PaymentMethod = "cash" | "card" | "bank_transfer" | "mobile_money";
 export type SaleStatus = "completed" | "pending" | "cancelled" | "refunded";
 
@@ -109,6 +115,11 @@ export interface Expense {
   receipt_url: string | null;
   created_by: string;
   created_at: string;
+}
+
+/** Shape returned by getExpenses, which embeds the category row. */
+export interface ExpenseWithCategory extends Expense {
+  expense_categories: ExpenseCategory | null;
 }
 
 export interface ExpenseCategory {
@@ -218,12 +229,4 @@ export type SortDirection = "asc" | "desc";
 export interface SortConfig {
   field: string;
   direction: SortDirection;
-}
-
-// Cart types — defined here (not in useCartStore) so server actions can import without pulling in Zustand
-export interface CartItem {
-  product: Product;
-  quantity: number;
-  unit_price: number;
-  discount_amount: number;
 }

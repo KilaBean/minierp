@@ -61,7 +61,7 @@ export function AddMemberDialog() {
                   Add Team Member
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  They'll log in with these credentials
+                  They&apos;ll log in with these credentials
                 </p>
               </div>
             </div>

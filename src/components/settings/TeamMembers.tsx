@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Users, Shield, Loader2, Trash2 } from "lucide-react";
+import { Users, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { updateMemberRole, removeMember } from "@/lib/actions/settings";
 import { useAuthStore } from "@/store/useAuthStore";
