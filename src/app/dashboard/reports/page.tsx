@@ -9,7 +9,8 @@ import {
 import { ReportSummaryCards, ReportSummaryCardsSkeleton } from "@/components/reports/ReportSummaryCards";
 import { ReportTabs } from "@/components/reports/ReportTabs";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole, getBusinessContext } from "@/lib/auth/guard";
+import { DEFAULT_CURRENCY } from "@/lib/constants";
 
 async function SummarySection({ currency }: { currency: string }) {
   const summary = await getReportSummary();
@@ -38,10 +39,10 @@ async function ChartsSection({ currency }: { currency: string }) {
 }
 
 export default async function ReportsPage() {
-  const supabase = await createClient();
-  const { data: profile } = await supabase
-    .from("user_profiles").select("businesses(currency)").single() as any;
-  const currency = profile?.businesses?.currency ?? "USD";
+  await requireRole("admin", "manager");
+
+  const business = await getBusinessContext();
+  const currency = business?.currency ?? DEFAULT_CURRENCY;
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">

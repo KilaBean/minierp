@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Mail, Phone, MapPin, ShoppingCart } from "lucide-react";
 import { getCustomer, getCustomerSales } from "@/lib/actions/customers";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole, getBusinessContext } from "@/lib/auth/guard";
+import { DEFAULT_CURRENCY } from "@/lib/constants";
 import { formatCurrency, formatDate, formatDateTime } from "@/lib/utils/index";
 import { StatusPill, PillTone } from "@/components/ui/StatusPill";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -17,15 +18,16 @@ const statusTones: Record<string, PillTone> = {
 };
 
 export default async function CustomerDetailPage({ params }: Props) {
+  await requireRole("admin", "manager");
+
   const { id } = await params;
   const customer = await getCustomer(id);
   if (!customer) notFound();
 
   const sales = await getCustomerSales(id);
 
-  const supabase = await createClient();
-  const { data: profile } = await supabase.from("user_profiles").select("businesses(currency)").single() as any;
-  const currency = profile?.businesses?.currency ?? "USD";
+  const business = await getBusinessContext();
+  const currency = business?.currency ?? DEFAULT_CURRENCY;
 
   return (
     <div className="max-w-3xl mx-auto space-y-5">
@@ -103,7 +105,7 @@ export default async function CustomerDetailPage({ params }: Props) {
                 ))}
               </tr></thead>
               <tbody>
-                {(sales as any[]).map((s) => (
+                {sales.map((s) => (
                   <tr key={s.id}
                     className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
                     <td className="px-4 py-3 text-sm font-mono font-medium text-foreground">

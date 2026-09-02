@@ -23,7 +23,17 @@ export default function CategoriesPage() {
     setLoading(false);
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    // Kept out of the synchronous effect body so the first paint is not
+    // interrupted by a setState; `loading` already starts true.
+    let cancelled = false;
+    getCategories().then((data) => {
+      if (cancelled) return;
+      setCategories(data);
+      setLoading(false);
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   async function handleDelete(id: string) {
     setDeletingId(id);

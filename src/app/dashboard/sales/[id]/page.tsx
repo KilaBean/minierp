@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getSale } from "@/lib/actions/sales";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole, getBusinessContext } from "@/lib/auth/guard";
+import { DEFAULT_CURRENCY, DEFAULT_BUSINESS_NAME } from "@/lib/constants";
 import { formatCurrency, formatDateTime } from "@/lib/utils/index";
 import { cn } from "@/lib/utils";
 import { VoidSaleButton } from "@/components/sales/VoidSaleButton";
@@ -18,14 +19,15 @@ const statusColors: Record<string, string> = {
 };
 
 export default async function SaleDetailPage({ params }: Props) {
+  await requireRole("admin", "manager");
+
   const { id } = await params;
   const sale   = await getSale(id);
   if (!sale) notFound();
 
-  const supabase = await createClient();
-  const { data: profile } = await supabase.from("user_profiles").select("businesses(name, currency)").single() as any;
-  const currency     = profile?.businesses?.currency ?? "USD";
-  const businessName = profile?.businesses?.name ?? "My Business";
+  const business     = await getBusinessContext();
+  const currency     = business?.currency ?? DEFAULT_CURRENCY;
+  const businessName = business?.name ?? DEFAULT_BUSINESS_NAME;
 
   return (
     <div className="max-w-3xl mx-auto space-y-5">
@@ -73,7 +75,7 @@ export default async function SaleDetailPage({ params }: Props) {
             ))}
           </tr></thead>
           <tbody>
-            {(sale.sale_items ?? []).map((item: any) => (
+            {(sale.sale_items ?? []).map((item) => (
               <tr key={item.id} className="border-b border-border last:border-0 hover:bg-muted/20 transition-colors">
                 <td className="px-4 py-3 text-sm text-foreground font-medium">{item.products?.name}</td>
                 <td className="px-4 py-3 text-sm text-muted-foreground font-mono">{item.products?.sku ?? "—"}</td>

@@ -1,12 +1,12 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { Plus, Tag } from "lucide-react";
 import { getProducts } from "@/lib/actions/products";
 import { getCategories } from "@/lib/actions/categories";
-import { ProductTable } from "@/components/inventory/ProductTable";
 import { ProductFilters } from "@/components/inventory/ProductFilters";
 import { ProductTableClient } from "@/components/inventory/ProductTableClient";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { requireRole, getBusinessContext } from "@/lib/auth/guard";
+import { DEFAULT_CURRENCY } from "@/lib/constants";
 
 interface PageProps {
   searchParams: Promise<{
@@ -16,6 +16,8 @@ interface PageProps {
 }
 
 export default async function InventoryPage({ searchParams }: PageProps) {
+  await requireRole("admin", "manager");
+
   const sp         = await searchParams;
   const page       = parseInt(sp.page ?? "1");
   const categories = await getCategories();
@@ -29,10 +31,8 @@ export default async function InventoryPage({ searchParams }: PageProps) {
 
   const { data, total, total_pages } = await getProducts(filters, page, 20);
 
-  const supabase = (await import("@/lib/supabase/server")).createClient;
-  const client   = await supabase();
-  const { data: profile } = await client.from("user_profiles").select("businesses(currency)").single() as any;
-  const currency = profile?.businesses?.currency ?? "USD";
+  const business = await getBusinessContext();
+  const currency = business?.currency ?? DEFAULT_CURRENCY;
 
   return (
     <div className="max-w-7xl mx-auto space-y-5">

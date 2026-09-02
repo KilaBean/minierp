@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/server";
+import { requireRole } from "@/lib/auth/guard";
 import { getBusinessSettings, getTeamMembers } from "@/lib/actions/settings";
 import { BusinessProfileForm } from "@/components/settings/BusinessProfileForm";
 import { TeamMembers } from "@/components/settings/TeamMembers";
@@ -8,23 +7,9 @@ import { AddMemberDialog } from "@/components/settings/AddMemberDialog";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export default async function SettingsPage() {
-  // Step 1: verify the user is authenticated
-  const supabase = await createClient();
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
-  if (authError || !user) redirect("/auth/login");
-
-  // Step 2: use admin client to fetch role — bypasses RLS entirely,
-  // so it always works regardless of cookie/session state in Server Components
-  const adminClient = createAdminClient();
-  const { data: profile, error: profileError } = await (adminClient
-    .from("user_profiles") as any)
-    .select("id, role")
-    .eq("id", user.id)
-    .single();
-
-  if (profileError || !profile || profile.role !== "admin") {
-    redirect("/dashboard");
-  }
+  // Verifies the token with Supabase and redirects unless the caller is
+  // an admin of their own business.
+  await requireRole("admin");
 
   const [business, members] = await Promise.all([
     getBusinessSettings(),
@@ -58,7 +43,7 @@ export default async function SettingsPage() {
           </div>
           <AddMemberDialog />
         </div>
-        <TeamMembers members={members as any} />
+        <TeamMembers members={members} />
       </section>
     </div>
   );

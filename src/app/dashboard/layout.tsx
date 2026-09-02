@@ -1,45 +1,32 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { Sidebar } from "@/components/dashboard/Sidebar";
 import { TopBar } from "@/components/dashboard/TopBar";
 import { QueryProvider } from "@/components/providers/QueryProvider";
 import { UserHydrator } from "@/components/dashboard/UserHydrator";
 import { SidebarOffset } from "@/components/dashboard/SidebarOffset";
+import { requireAuth, getBusinessContext } from "@/lib/auth/guard";
+import { DEFAULT_BUSINESS_NAME, DEFAULT_CURRENCY } from "@/lib/constants";
 
-interface BusinessRow { id: string; name: string; currency: string; }
-interface ProfileRow {
-  id: string; email: string; full_name: string | null;
-  avatar_url: string | null; role: string; business_id: string;
-  businesses: BusinessRow | null;
-}
+export default async function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  // `requireAuth` verifies the token with Supabase (getUser), not just the
+  // cookie contents, and redirects to /auth/login when there is no session.
+  // It is `cache`d, so the pages rendered below reuse this one lookup.
+  const profile = await requireAuth();
+  const business = await getBusinessContext();
 
-export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await createClient();
-  // getSession() reads the JWT locally from the signed HTTP-only cookie (no
-  // network call), avoiding the Supabase auth rate limit that getUser() trips
-  // when combined with the middleware + notification auth checks per request.
-  const { data: { session } } = await supabase.auth.getSession();
-  const user = session?.user;
-  if (!user) redirect("/auth/login");
-
-  const { data: profileRaw } = await supabase
-    .from("user_profiles")
-    .select("*, businesses(*)")
-    .eq("id", user.id)
-    .single();
-
-  const profile = profileRaw as ProfileRow | null;
-
-  const hydrationUser = profile ? {
-    id:                profile.id,
-    email:             profile.email,
-    full_name:         profile.full_name,
-    avatar_url:        profile.avatar_url,
-    role:              profile.role,
-    business_id:       profile.business_id,
-    business_name:     profile.businesses?.name ?? "My Business",
-    business_currency: profile.businesses?.currency ?? "USD",
-  } : null;
+  const hydrationUser = {
+    id: profile.id,
+    email: profile.email,
+    full_name: profile.full_name,
+    avatar_url: profile.avatar_url,
+    role: profile.role,
+    business_id: profile.business_id,
+    business_name: business?.name ?? DEFAULT_BUSINESS_NAME,
+    business_currency: business?.currency ?? DEFAULT_CURRENCY,
+  };
 
   return (
     <QueryProvider>

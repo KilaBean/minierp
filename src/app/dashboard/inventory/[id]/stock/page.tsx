@@ -4,18 +4,20 @@ import { ArrowLeft, Package } from "lucide-react";
 import { getProduct, getStockMovements } from "@/lib/actions/products";
 import { StockMovementTable } from "@/components/inventory/StockMovementTable";
 import { formatCurrency } from "@/lib/utils/index";
+import { requireRole, getBusinessContext } from "@/lib/auth/guard";
+import { DEFAULT_CURRENCY } from "@/lib/constants";
 
 interface Props { params: Promise<{ id: string }> }
 
 export default async function StockHistoryPage({ params }: Props) {
+  await requireRole("admin", "manager");
+
   const { id } = await params;
   const [product, movements] = await Promise.all([getProduct(id), getStockMovements(id)]);
   if (!product) notFound();
 
-  const supabase = (await import("@/lib/supabase/server")).createClient;
-  const client   = await supabase();
-  const { data: profile } = await client.from("user_profiles").select("businesses(currency)").single() as any;
-  const currency = profile?.businesses?.currency ?? "USD";
+  const business = await getBusinessContext();
+  const currency = business?.currency ?? DEFAULT_CURRENCY;
 
   return (
     <div className="max-w-5xl mx-auto space-y-5">
@@ -53,7 +55,7 @@ export default async function StockHistoryPage({ params }: Props) {
       {/* History */}
       <div>
         <h3 className="text-sm font-semibold text-foreground mb-3">Movement History</h3>
-        <StockMovementTable data={movements as any} />
+        <StockMovementTable data={movements ?? []} />
       </div>
     </div>
   );

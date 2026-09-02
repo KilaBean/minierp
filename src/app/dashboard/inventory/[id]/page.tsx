@@ -4,10 +4,13 @@ import { getCategories } from "@/lib/actions/categories";
 import { ProductForm } from "@/components/inventory/ProductForm";
 import Link from "next/link";
 import { History } from "lucide-react";
+import { requireRole } from "@/lib/auth/guard";
 
 interface Props { params: Promise<{ id: string }> }
 
 export default async function EditProductPage({ params }: Props) {
+  await requireRole("admin", "manager");
+
   const { id }     = await params;
   const [product, categories] = await Promise.all([getProduct(id), getCategories()]);
   if (!product) notFound();

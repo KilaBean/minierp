@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { slugify } from "@/lib/utils/index";
 import { loginSchema, registerSchema, forgotPasswordSchema } from "@/lib/validations";
+import { DEFAULT_CURRENCY } from "@/lib/constants";
 import { ApiResponse } from "@/types";
 
 // Friendly messages for network/Supabase unavailability
@@ -71,11 +72,12 @@ export async function signUp(
     if (authError || !authData.user)
       return { data: null, error: friendlyError(authError ?? "Failed to create account"), success: false };
 
-    const { data: business, error: businessError } = await (adminClient.from("businesses") as any)
+    const { data: business, error: businessError } = await adminClient
+      .from("businesses")
       .insert({
         name:     parsed.data.business_name,
         slug:     `${slugify(parsed.data.business_name)}-${Date.now()}`,
-        currency: "GHS",
+        currency: DEFAULT_CURRENCY,
         tax_rate: 0,
       })
       .select()
@@ -86,18 +88,19 @@ export async function signUp(
       return { data: null, error: friendlyError(businessError ?? "Failed to create business"), success: false };
     }
 
-    const { error: profileError } = await (adminClient.from("user_profiles") as any)
+    const { error: profileError } = await adminClient
+      .from("user_profiles")
       .insert({
         id:          authData.user.id,
         email:       parsed.data.email,
         full_name:   parsed.data.full_name,
         role:        "admin",
-        business_id: (business as any).id,
+        business_id: business.id,
       });
 
     if (profileError) {
       await adminClient.auth.admin.deleteUser(authData.user.id);
-      await (adminClient.from("businesses") as any).delete().eq("id", (business as any).id);
+      await adminClient.from("businesses").delete().eq("id", business.id);
       return { data: null, error: friendlyError(profileError), success: false };
     }
 
@@ -145,8 +148,12 @@ export async function forgotPassword(
 export async function getCurrentUser() {
   try {
     const supabase = await createClient();
-    const { data: { user }, error } = await supabase.auth.getUser();
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
     if (error || !user) return null;
+
     const { data: profile } = await supabase
       .from("user_profiles")
       .select("*, businesses(*)")

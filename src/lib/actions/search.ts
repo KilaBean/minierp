@@ -1,34 +1,66 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { authorize } from "@/lib/auth/guard";
 
 export interface SearchResults {
-  products:  { id: string; name: string; sku: string | null }[];
+  products: { id: string; name: string; sku: string | null }[];
   customers: { id: string; name: string }[];
-  sales:     { id: string; sale_number: string; total_amount: number; status: string }[];
+  sales: {
+    id: string;
+    sale_number: string;
+    total_amount: number;
+    status: string;
+  }[];
 }
 
+const EMPTY: SearchResults = { products: [], customers: [], sales: [] };
+
 /**
- * Lightweight global search for the command palette.
- * Runs three capped `ilike` lookups in parallel. Read-only, RLS-scoped.
+ * Lightweight global search for the command palette. Three capped
+ * `ilike` lookups in parallel, scoped to the caller's business. Sales
+ * and customers are omitted for cashiers, who cannot open those pages.
  */
 export async function globalSearch(query: string): Promise<SearchResults> {
   const q = query.trim();
-  if (q.length < 1) return { products: [], customers: [], sales: [] };
+  if (q.length < 1) return EMPTY;
+
+  const auth = await authorize();
+  if (!auth.ok) return EMPTY;
 
   const supabase = await createClient();
-  const db = supabase as any;
+  const businessId = auth.profile.business_id;
   const like = `%${q}%`;
+  const privileged = auth.profile.role === "admin" || auth.profile.role === "manager";
 
   const [products, customers, sales] = await Promise.all([
-    db.from("products").select("id, name, sku").or(`name.ilike.${like},sku.ilike.${like}`).limit(5),
-    db.from("customers").select("id, name").ilike("name", like).limit(5),
-    db.from("sales").select("id, sale_number, total_amount, status").ilike("sale_number", like).limit(5),
+    supabase
+      .from("products")
+      .select("id, name, sku")
+      .eq("business_id", businessId)
+      .or(`name.ilike.${like},sku.ilike.${like}`)
+      .limit(5),
+    privileged
+      ? supabase
+          .from("customers")
+          .select("id, name")
+          .eq("business_id", businessId)
+          .ilike("name", like)
+          .limit(5)
+      : Promise.resolve({ data: [] }),
+    privileged
+      ? supabase
+          .from("sales")
+          .select("id, sale_number, total_amount, status")
+          .eq("business_id", businessId)
+          .ilike("sale_number", like)
+          .limit(5)
+      : Promise.resolve({ data: [] }),
   ]);
 
   return {
-    products:  (products.data  ?? []) as SearchResults["products"],
+    products: (products.data ?? []) as SearchResults["products"],
     customers: (customers.data ?? []) as SearchResults["customers"],
-    sales:     (sales.data     ?? []) as SearchResults["sales"],
+    sales: (sales.data ?? []) as SearchResults["sales"],
   };
 }
