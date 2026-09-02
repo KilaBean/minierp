@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { DEFAULT_CURRENCY, DEFAULT_LOCALE } from "@/lib/constants";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -7,12 +8,12 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatCurrency(
   amount: number,
-  currency: string = "GHS",
-  locale: string = "en-GH"
+  currency?: string | null,
+  locale: string = DEFAULT_LOCALE
 ): string {
   return new Intl.NumberFormat(locale, {
     style: "currency",
-    currency,
+    currency: currency || DEFAULT_CURRENCY,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(amount);

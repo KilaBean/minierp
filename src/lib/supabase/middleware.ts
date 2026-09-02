@@ -36,10 +36,13 @@ export async function updateSession(request: NextRequest) {
   // For protected routes, validate the session
   // Wrap in try/catch so a Supabase outage never blocks navigation entirely
   try {
-    // Use getSession() (local JWT decode from the HTTP-only cookie — no network
-    // call to Supabase auth) instead of getUser() (remote verification) to avoid
-    // tripping the auth rate limit on every navigation. The cookie is signed by
-    // Supabase and cannot be tampered with by the client, so it's safe as a gate.
+    // NOTE: this is a cheap pre-filter, NOT the security boundary.
+    // getSession() only decodes the cookie locally -- it does not verify the
+    // token with Supabase -- so it is used here purely to bounce obviously
+    // signed-out visitors without a network round trip on every navigation.
+    // The authoritative check is requireAuth()/requireRole() in
+    // src/lib/auth/guard.ts, which calls getUser(), plus RLS in the database.
+    // Never derive a user id from here for anything that touches data.
     const { data: { session } } = await supabase.auth.getSession();
 
     if (!session) {
