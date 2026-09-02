@@ -2,7 +2,7 @@
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
-import { useState, useCallback } from "react";
+import { useState, useCallback , useMemo} from "react";
 import { debounce } from "@/lib/utils/index";
 
 export function SalesFilters() {
@@ -18,7 +18,7 @@ export function SalesFilters() {
     router.push(`${pathname}?${sp.toString()}`);
   }, [params, pathname, router]);
 
-  const debouncedSearch = useCallback(debounce((v: string) => push("search", v), 350), [push]);
+  const debouncedSearch = useMemo(() => debounce((v: string) => push("search", v), 350), [push]);
   const hasFilters = params.get("search") || params.get("status") || params.get("payment_method") || params.get("date_from");
 
   return (

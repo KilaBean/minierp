@@ -1,6 +1,6 @@
 "use client";
 
-import { Minus, Plus, Trash2, ShoppingCart, User } from "lucide-react";
+import { Minus, Plus, Trash2, ShoppingCart } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { formatCurrency } from "@/lib/utils/index";
 import { CustomerSearch } from "./CustomerSearch";
@@ -16,11 +16,11 @@ const paymentMethods = [
   { value: "bank_transfer", label: "Bank"     },
 ] as const;
 
-export function CartPanel({ currency = "USD", taxRate = 0 }: Props) {
-  const { items, customer_name, discount_amount, payment_method,
+export function CartPanel({ currency, taxRate = 0 }: Props) {
+  const { items, discount_amount, payment_method,
     removeItem, updateQuantity, updateItemDiscount,
     setDiscount, setPaymentMethod, setNotes, notes,
-    subtotal, total, itemCount, setCustomer } = useCartStore();
+    subtotal, itemCount } = useCartStore();
 
   const sub      = subtotal();
   const discount = discount_amount;
@@ -137,7 +137,7 @@ export function CartPanel({ currency = "USD", taxRate = 0 }: Props) {
           {/* Payment method */}
           <div className="grid grid-cols-4 gap-1.5">
             {paymentMethods.map((pm) => (
-              <button key={pm.value} onClick={() => setPaymentMethod(pm.value as any)}
+              <button key={pm.value} onClick={() => setPaymentMethod(pm.value)}
                 className={cn("py-1.5 text-xs font-medium rounded-lg border transition-all",
                   payment_method === pm.value ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground hover:text-foreground"
                 )}>
@@ -152,7 +152,7 @@ export function CartPanel({ currency = "USD", taxRate = 0 }: Props) {
             className="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/30" />
 
           {/* Checkout */}
-          <CheckoutButton total={grandTotal} currency={currency} taxRate={taxRate} />
+          <CheckoutButton total={grandTotal} currency={currency} />
         </div>
       )}
     </div>

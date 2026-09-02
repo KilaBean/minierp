@@ -1,15 +1,21 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { Loader2, CheckCircle, Printer, X, Download } from "lucide-react";
+import { Loader2, CheckCircle, Printer, X } from "lucide-react";
 import { getSale } from "@/lib/actions/sales";
 import { formatCurrency, formatDateTime } from "@/lib/utils/index";
-import { cn } from "@/lib/utils";
 
-interface Props { saleId: string; saleNumber: string; onClose: () => void; }
+import type { SaleDetail, SaleDetailItem } from "@/types/sales";
 
-export function ReceiptModal({ saleId, saleNumber, onClose }: Props) {
-  const [sale,    setSale]    = useState<any>(null);
+interface Props {
+  saleId: string;
+  saleNumber: string;
+  currency?: string;
+  onClose: () => void;
+}
+
+export function ReceiptModal({ saleId, saleNumber, currency, onClose }: Props) {
+  const [sale,    setSale]    = useState<SaleDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const printRef = useRef<HTMLDivElement>(null);
 
@@ -72,13 +78,12 @@ export function ReceiptModal({ saleId, saleNumber, onClose }: Props) {
     }, 1000);
   }
 
-  const currency = sale?.businesses?.currency ?? "USD";
 
   // Build printable receipt HTML (plain HTML, no React components)
   function receiptHtml() {
     if (!sale) return "";
     const items = (sale.sale_items ?? [])
-      .map((item: any) => `
+      .map((item: SaleDetailItem) => `
         <div class="r-row">
           <span>${item.products?.name} × ${item.quantity}</span>
           <span>${formatCurrency(item.total_price, currency)}</span>
@@ -144,7 +149,7 @@ export function ReceiptModal({ saleId, saleNumber, onClose }: Props) {
               <div className="border-t border-dashed border-border" />
 
               <div className="space-y-2">
-                {(sale.sale_items ?? []).map((item: any) => (
+                {(sale.sale_items ?? []).map((item: SaleDetailItem) => (
                   <div key={item.id} className="flex justify-between text-sm">
                     <div className="flex-1 min-w-0">
                       <span className="text-foreground truncate block">{item.products?.name}</span>

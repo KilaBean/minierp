@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { Search, Package, Plus, AlertTriangle } from "lucide-react";
 import { Product, Category } from "@/types";
-import { formatCurrency, debounce } from "@/lib/utils/index";
+import { formatCurrency } from "@/lib/utils/index";
 import { useCartStore } from "@/store/useCartStore";
 import { cn } from "@/lib/utils";
 

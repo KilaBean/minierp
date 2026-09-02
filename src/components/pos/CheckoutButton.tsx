@@ -8,9 +8,9 @@ import { createSale } from "@/lib/actions/sales";
 import { formatCurrency } from "@/lib/utils/index";
 import { ReceiptModal } from "./ReceiptModal";
 
-interface Props { total: number; currency?: string; taxRate?: number; }
+interface Props { total: number; currency?: string; }
 
-export function CheckoutButton({ total, currency = "USD", taxRate = 0 }: Props) {
+export function CheckoutButton({ total, currency }: Props) {
   const [pending,  setPending]  = useState(false);
   const [receipt,  setReceipt]  = useState<{ id: string; sale_number: string } | null>(null);
   const cart = useCartStore();
@@ -19,13 +19,18 @@ export function CheckoutButton({ total, currency = "USD", taxRate = 0 }: Props) 
     if (cart.items.length === 0) { toast.error("Cart is empty"); return; }
     setPending(true);
     try {
+      // Only product + quantity go over the wire. Unit price, tax rate and
+      // every total are recomputed from the database by createSale.
       const result = await createSale({
-        items:           cart.items,
+        items: cart.items.map((i) => ({
+          product_id:      i.product.id,
+          quantity:        i.quantity,
+          discount_amount: i.discount_amount,
+        })),
         customer_id:     cart.customer_id,
         discount_amount: cart.discount_amount,
         payment_method:  cart.payment_method,
         notes:           cart.notes,
-        tax_rate:        taxRate,
       });
       if (!result.success || !result.data) { toast.error(result.error ?? "Checkout failed"); return; }
       setReceipt(result.data);
@@ -47,6 +52,7 @@ export function CheckoutButton({ total, currency = "USD", taxRate = 0 }: Props) 
         <ReceiptModal
           saleId={receipt.id}
           saleNumber={receipt.sale_number}
+          currency={currency}
           onClose={() => setReceipt(null)}
         />
       )}

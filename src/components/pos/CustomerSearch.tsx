@@ -1,11 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { User, Search, X, Plus, Loader2 } from "lucide-react";
+import { User, X, Plus, Loader2 } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { searchCustomers, createCustomer } from "@/lib/actions/customers";
 import { Customer } from "@/types";
-import { cn } from "@/lib/utils";
 
 export function CustomerSearch({ currency }: { currency?: string }) {
   const { customer_id, customer_name, setCustomer } = useCartStore();

@@ -3,8 +3,10 @@
 import { Printer, ReceiptText } from "lucide-react";
 import { formatCurrency, formatDateTime, formatDate } from "@/lib/utils/index";
 
+import type { SaleDetail } from "@/types/sales";
+
 interface Props {
-  sale: any;
+  sale: SaleDetail;
   businessName: string;
   currency: string;
 }
@@ -39,7 +41,7 @@ function printHtml(html: string, css: string) {
 }
 
 export function SalePrintButtons({ sale, businessName, currency }: Props) {
-  const items = (sale.sale_items ?? []) as any[];
+  const items = sale.sale_items ?? [];
 
   function printInvoice() {
     const rows = items.map((it) => `

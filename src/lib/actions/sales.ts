@@ -2,110 +2,118 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { generateSaleNumber } from "@/lib/utils/index";
-import { ApiResponse, Sale, PaginatedResponse, SaleFilters, CartItem } from "@/types";
+import { authorize, getBusinessContext } from "@/lib/auth/guard";
+import { formatCurrency } from "@/lib/utils/index";
+import {
+  ApiResponse,
+  SaleWithCustomer,
+  PaginatedResponse,
+  SaleFilters,
+} from "@/types";
 import { createNotification } from "./notifications";
 
-interface CreateSaleInput {
-  items:           CartItem[];
-  customer_id:     string | null;
+/**
+ * What the client is allowed to say about a line: which product and how
+ * many. Unit price, tax rate and every total are derived in the database
+ * by `create_sale` — a client can no longer name its own price.
+ */
+export interface CheckoutItemInput {
+  product_id: string;
+  quantity: number;
   discount_amount: number;
-  payment_method:  string;
-  notes:           string;
-  tax_rate:        number;
 }
 
+export interface CreateSaleInput {
+  items: CheckoutItemInput[];
+  customer_id: string | null;
+  discount_amount: number;
+  payment_method: string;
+  notes: string;
+}
+
+interface CreateSaleResult {
+  id: string;
+  sale_number: string;
+  total_amount: number;
+}
+
+/** Turns the RPC's coded exceptions into something a cashier can act on. */
+function checkoutErrorMessage(raw: string): string {
+  if (raw.includes("INSUFFICIENT_STOCK")) {
+    const parts = raw.slice(raw.indexOf("INSUFFICIENT_STOCK")).split(":");
+    const name = parts[1]?.trim();
+    const left = parts[2]?.trim();
+    return name
+      ? `Not enough stock for ${name} — only ${left} left`
+      : "Not enough stock to complete this sale";
+  }
+  if (raw.includes("PRODUCT_NOT_FOUND")) return "A product in the cart is no longer available";
+  if (raw.includes("CUSTOMER_NOT_FOUND")) return "That customer no longer exists";
+  if (raw.includes("DUPLICATE_PRODUCT")) return "The same product appears twice in the cart";
+  if (raw.includes("INVALID_QUANTITY")) return "Every line must have a quantity of at least 1";
+  if (raw.includes("INVALID_PAYMENT_METHOD")) return "Unsupported payment method";
+  if (raw.includes("EMPTY_CART")) return "The cart is empty";
+  if (raw.includes("NOT_AUTHENTICATED")) return "Your session has expired — please sign in again";
+  if (raw.includes("PROFILE_NOT_FOUND")) return "Profile not found";
+  return raw;
+}
+
+/**
+ * Checkout. One database transaction: prices are read from `products`,
+ * tax from `businesses`, stock is checked and decremented under a row
+ * lock, and line items, stock movements and the customer's running total
+ * all commit together or not at all.
+ */
 export async function createSale(
-  input: CreateSaleInput
-): Promise<ApiResponse<{ id: string; sale_number: string }>> {
+  input: CreateSaleInput,
+): Promise<ApiResponse<CreateSaleResult>> {
+  const auth = await authorize();
+  if (!auth.ok) return { data: null, error: auth.error, success: false };
+
+  const items = (input.items ?? [])
+    .filter((i) => i && i.product_id)
+    .map((i) => ({
+      product_id: i.product_id,
+      quantity: Math.trunc(Number(i.quantity) || 0),
+      discount_amount: Math.max(0, Number(i.discount_amount) || 0),
+    }));
+
+  if (items.length === 0) {
+    return { data: null, error: "The cart is empty", success: false };
+  }
+
   const supabase = await createClient();
-  const db = supabase as any;
+  const { data, error } = await supabase.rpc("create_sale", {
+    p_items: items,
+    p_customer_id: input.customer_id || null,
+    p_discount_amount: Math.max(0, Number(input.discount_amount) || 0),
+    p_payment_method: input.payment_method,
+    p_notes: input.notes || null,
+  });
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { data: null, error: "Not authenticated", success: false };
-
-  const { data: profile } = await supabase.from("user_profiles").select("business_id").single();
-  if (!profile) return { data: null, error: "Profile not found", success: false };
-
-  const businessId        = (profile as any).business_id as string;
-  const subtotal          = input.items.reduce((s, i) => s + i.unit_price * i.quantity - i.discount_amount, 0);
-  const totalAfterDiscount = Math.max(0, subtotal - input.discount_amount);
-  const taxAmount         = totalAfterDiscount * (input.tax_rate / 100);
-  const totalAmount       = totalAfterDiscount + taxAmount;
-  const saleNumber        = generateSaleNumber();
-
-  const { data: sale, error: saleError } = await db.from("sales").insert({
-    business_id:     businessId,
-    customer_id:     input.customer_id || null,
-    cashier_id:      user.id,
-    sale_number:     saleNumber,
-    subtotal,
-    discount_amount: input.discount_amount,
-    tax_amount:      taxAmount,
-    total_amount:    totalAmount,
-    payment_method:  input.payment_method,
-    status:          "completed",
-    notes:           input.notes || null,
-  }).select().single();
-
-  if (saleError || !sale)
-    return { data: null, error: saleError?.message ?? "Failed to create sale", success: false };
-
-  const saleId   = (sale as any).id as string;
-  const saleItems = input.items.map((i) => ({
-    sale_id:         saleId,
-    product_id:      i.product.id,
-    quantity:        i.quantity,
-    unit_price:      i.unit_price,
-    discount_amount: i.discount_amount,
-    total_price:     i.unit_price * i.quantity - i.discount_amount,
-  }));
-
-  const { error: itemsError } = await db.from("sale_items").insert(saleItems);
-  if (itemsError) return { data: null, error: itemsError.message, success: false };
-
-  // Deduct stock
-  for (const item of input.items) {
-    const { data: product } = await supabase.from("products").select("quantity").eq("id", item.product.id).single();
-    const currentQty = (product as any)?.quantity ?? 0;
-    await (supabase.from("products") as any).update({
-      quantity:    Math.max(0, currentQty - item.quantity),
-      updated_at:  new Date().toISOString(),
-    }).eq("id", item.product.id);
-
-    await db.from("stock_movements").insert({
-      business_id: businessId,
-      product_id:  item.product.id,
-      type:        "sale",
-      quantity:    -item.quantity,
-      reference:   saleNumber,
-      created_by:  user.id,
-    });
+  if (error) {
+    return { data: null, error: checkoutErrorMessage(error.message), success: false };
   }
 
-  // Update customer total
-  if (input.customer_id) {
-    const { data: customer } = await supabase.from("customers").select("total_purchases, name").eq("id", input.customer_id).single();
-    const prev = (customer as any)?.total_purchases ?? 0;
-    await (supabase.from("customers") as any).update({
-      total_purchases: prev + totalAmount,
-      updated_at:      new Date().toISOString(),
-    }).eq("id", input.customer_id);
-  }
+  const sale = data as unknown as CreateSaleResult;
 
-  // Notify on sale completion
+  const business = await getBusinessContext();
   await createNotification({
-    business_id: businessId,
-    title:       "Sale completed",
-    body:        `${saleNumber} — GHS ${totalAmount.toFixed(2)} via ${input.payment_method.replace("_", " ")}`,
-    type:        "success",
-    link:        `/dashboard/sales/${saleId}`,
+    business_id: auth.profile.business_id,
+    title: "Sale completed",
+    body: `${sale.sale_number} — ${formatCurrency(
+      Number(sale.total_amount),
+      business?.currency,
+    )} via ${input.payment_method.replace("_", " ")}`,
+    type: "success",
+    link: `/dashboard/sales/${sale.id}`,
   });
 
   revalidatePath("/dashboard/pos");
   revalidatePath("/dashboard/sales");
+  revalidatePath("/dashboard/inventory");
   revalidatePath("/dashboard");
-  return { data: { id: saleId, sale_number: saleNumber }, error: null, success: true };
+  return { data: sale, error: null, success: true };
 }
 
 export type SaleSort = "created_at" | "total_amount";
@@ -116,75 +124,98 @@ export async function getSales(
   page = 1,
   perPage = 20,
   sort: SaleSort = "created_at",
-  dir: "asc" | "desc" = "desc"
-): Promise<PaginatedResponse<Sale>> {
+  dir: "asc" | "desc" = "desc",
+): Promise<PaginatedResponse<SaleWithCustomer>> {
+  const auth = await authorize("admin", "manager");
+  if (!auth.ok) {
+    return { data: [], total: 0, page, per_page: perPage, total_pages: 0 };
+  }
+
   const supabase = await createClient();
   const sortCol = SALE_SORT_COLUMNS.includes(sort) ? sort : "created_at";
-  let query = (supabase as any)
+
+  let query = supabase
     .from("sales")
-    .select("*, customers(id, name)", { count: "exact" })
+    .select("*, customers(id, name), sale_items(id)", { count: "exact" })
+    .eq("business_id", auth.profile.business_id)
     .order(sortCol, { ascending: dir === "asc" });
 
-  if (filters.search)         query = query.ilike("sale_number", `%${filters.search}%`);
-  if (filters.status)         query = query.eq("status", filters.status);
+  if (filters.search) query = query.ilike("sale_number", `%${filters.search}%`);
+  if (filters.status) query = query.eq("status", filters.status);
   if (filters.payment_method) query = query.eq("payment_method", filters.payment_method);
-  if (filters.date_from)      query = query.gte("created_at", filters.date_from);
-  if (filters.date_to)        query = query.lte("created_at", filters.date_to);
+  if (filters.date_from) query = query.gte("created_at", filters.date_from);
+  if (filters.date_to) query = query.lte("created_at", filters.date_to);
 
   const from = (page - 1) * perPage;
-  query = query.range(from, from + perPage - 1);
-
-  const { data, count, error } = await query;
-  if (error) throw new Error(error.message);
+  const { data, count, error } = await query.range(from, from + perPage - 1);
+  if (error) {
+    return { data: [], total: 0, page, per_page: perPage, total_pages: 0 };
+  }
 
   return {
-    data:        data ?? [],
-    total:       count ?? 0,
+    data: (data ?? []) as unknown as SaleWithCustomer[],
+    total: count ?? 0,
     page,
-    per_page:    perPage,
+    per_page: perPage,
     total_pages: Math.ceil((count ?? 0) / perPage),
   };
 }
 
 export async function getSale(id: string) {
+  const auth = await authorize();
+  if (!auth.ok) return null;
+
   const supabase = await createClient();
-  const { data, error } = await (supabase as any)
+  const { data, error } = await supabase
     .from("sales")
-    .select("*, customers(id, name, email, phone), sale_items(*, products(id, name, sku))")
+    .select(
+      "*, customers(id, name, email, phone), user_profiles!sales_cashier_id_profile_fkey(id, full_name), sale_items(*, products(id, name, sku))",
+    )
     .eq("id", id)
+    .eq("business_id", auth.profile.business_id)
     .single();
+
   if (error) return null;
   return data;
 }
 
+/**
+ * Voids a sale and reverses its side effects — stock is returned, the
+ * customer's lifetime spend is decremented and a `return` movement is
+ * recorded. Admin/manager only, enforced here and again in the RPC.
+ */
 export async function voidSale(id: string): Promise<ApiResponse<null>> {
+  const auth = await authorize("admin", "manager");
+  if (!auth.ok) return { data: null, error: auth.error, success: false };
+
   const supabase = await createClient();
+  const { data, error } = await supabase.rpc("void_sale", { p_sale_id: id });
 
-  // Fetch sale details before voiding for the notification
-  const { data: sale } = await (supabase as any)
-    .from("sales")
-    .select("sale_number, total_amount")
-    .eq("id", id)
-    .single();
-
-  const { data: profile } = await supabase.from("user_profiles").select("business_id").single();
-
-  const { error } = await (supabase.from("sales") as any)
-    .update({ status: "cancelled" })
-    .eq("id", id);
-  if (error) return { data: null, error: error.message, success: false };
-
-  // Notify on void
-  if (sale && profile) {
-    await createNotification({
-      business_id: (profile as any).business_id,
-      title:       "Sale voided",
-      body:        `${(sale as any).sale_number} has been cancelled`,
-      type:        "error",
-      link:        `/dashboard/sales/${id}`,
-    });
+  if (error) {
+    const raw = error.message;
+    if (raw.includes("ALREADY_VOIDED")) {
+      return { data: null, error: "This sale has already been voided", success: false };
+    }
+    if (raw.includes("SALE_NOT_FOUND")) {
+      return { data: null, error: "Sale not found", success: false };
+    }
+    if (raw.includes("FORBIDDEN")) {
+      return { data: null, error: "You do not have permission to void sales", success: false };
+    }
+    return { data: null, error: raw, success: false };
   }
 
+  const voided = data as unknown as { sale_number: string };
+  await createNotification({
+    business_id: auth.profile.business_id,
+    title: "Sale voided",
+    body: `${voided.sale_number} has been cancelled and stock returned`,
+    type: "error",
+    link: `/dashboard/sales/${id}`,
+  });
+
   revalidatePath("/dashboard/sales");
+  revalidatePath("/dashboard/inventory");
+  revalidatePath("/dashboard");
   return { data: null, error: null, success: true };
 }
