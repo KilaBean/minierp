@@ -1,0 +1,215 @@
+# MiniERP — Claude Code Guide
+
+## Project Overview
+
+MiniERP is a production-ready, multi-tenant ERP system for small businesses. Built with Next.js App Router, Supabase, and shadcn/ui. Phase 6 complete and deployed on Vercel.
+
+## Tech Stack
+
+- **Framework:** Next.js 16.2 (App Router, Server Components, Server Actions)
+- **Language:** TypeScript 5 (strict mode)
+- **Database & Auth:** Supabase (PostgreSQL + Auth, RLS, multi-tenant via `business_id`)
+- **State:** Zustand 5 (useAuthStore, useCartStore, useUIStore) + TanStack Query 5
+- **UI:** shadcn/ui (Radix UI) + Tailwind CSS 3.4 + Lucide React + Framer Motion
+- **Forms:** React Hook Form 7 + Zod 3
+- **Charts:** Recharts 2.14
+- **PDF:** jsPDF + jspdf-autotable
+- **Deployment:** Vercel
+
+## Project Structure
+
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── page.tsx            # Landing page (public)
+│   ├── auth/               # Login, register, forgot-password, callback
+│   └── dashboard/          # Protected routes (requires session)
+│       ├── layout.tsx      # Sidebar + TopBar shell
+│       ├── page.tsx        # KPI overview
+│       ├── inventory/
+│       ├── pos/
+│       ├── sales/
+│       ├── customers/
+│       ├── expenses/
+│       ├── reports/
+│       └── settings/       # Admin-only
+├── components/
+│   ├── ui/                 # shadcn/ui primitives
+│   ├── dashboard/          # Sidebar, TopBar, charts
+│   ├── inventory/
+│   ├── pos/                # Cart, ProductGrid, Checkout
+│   ├── sales/
+│   ├── customers/
+│   ├── expenses/
+│   ├── reports/
+│   ├── settings/
+│   └── landing/            # Hero, Features, Pricing sections
+├── lib/
+│   ├── actions/            # Server actions (NO API routes — direct Supabase)
+│   │   ├── auth.ts
+│   │   ├── dashboard.ts
+│   │   ├── sales.ts
+│   │   ├── products.ts
+│   │   ├── customers.ts
+│   │   ├── expenses.ts
+│   │   ├── categories.ts
+│   │   ├── reports.ts
+│   │   ├── settings.ts
+│   │   ├── notifications.ts
+│   │   └── search.ts
+│   ├── supabase/
+│   │   ├── server.ts       # createClient (server), createAdminClient
+│   │   ├── client.ts       # Browser client
+│   │   └── middleware.ts   # updateSession
+│   ├── utils/
+│   │   ├── index.ts        # formatCurrency, generateSaleNumber, slugify
+│   │   └── pdf.ts          # PDF generation helpers
+│   ├── validations/index.ts # Zod schemas for all entities
+│   └── dashboard-range.ts  # Date range utilities
+├── store/
+│   ├── useAuthStore.ts     # User id, email, role, business_id
+│   ├── useCartStore.ts     # POS cart: items, customer, discount, payment method
+│   └── useUIStore.ts
+└── types/
+    ├── index.ts            # App types (UserProfile, Business, Product, Sale…)
+    └── database.ts         # Supabase auto-generated DB types
+```
+
+## Architecture Rules
+
+### Server-First
+- All data fetching happens in **Server Components** or **Server Actions** (`lib/actions/`)
+- Never call Supabase directly from Client Components — use server actions
+- No API routes (`/api/`) — all mutations go through server actions
+
+### Money and stock live in the database
+- Checkout goes through the `create_sale` Postgres function, **not** TypeScript.
+  The client sends only `{ product_id, quantity, discount_amount }`; unit price
+  comes from `products` and the tax rate from `businesses`. Never accept a price
+  from the client.
+- `void_sale` and `adjust_stock` are RPCs for the same reason: they need a
+  transaction and a row lock. Do not reimplement them as multi-step TS.
+- Dashboard and report figures are SQL aggregates (`dashboard_stats`,
+  `report_summary`, `top_products`, …). Do not `select()` raw rows and reduce in
+  Node — PostgREST caps responses at 1000 rows and the totals silently go wrong.
+
+### Authorization
+- `src/lib/auth/guard.ts` is the single entry point:
+  - `requireAuth()` / `requireRole(...roles)` in **pages** — they redirect.
+  - `authorize(...roles)` in **server actions** — returns `{ ok, profile | error }`.
+- Both call `getUser()` (verified) and are `cache`d per request. Never derive a
+  user id from `getSession()` — it only decodes the cookie.
+- Every new server action starts with an `authorize()` call. Hiding a sidebar
+  link is not authorization.
+
+### Multi-Tenancy
+- Every query MUST filter by `business_id` explicitly — never fetch across
+  tenants and never rely on RLS alone. Take the id from `authorize()`.
+- RLS policies on all tables enforce this at the DB level as a safety net
+- `get_my_business_id()` Supabase function used in RLS policies
+- Auth store (`useAuthStore`) holds `business_id` after login
+
+### Auth & Routing
+- Middleware (`middleware.ts`) validates session on every request
+- Public routes: `/`, `/auth/*`
+- Protected routes: `/dashboard/*` → redirects to `/auth/login` if no session
+- Admin-only: `/dashboard/settings` — checked via `user_profiles.role`
+- Roles: `admin` | `manager` | `cashier`
+
+### State Management
+- **Server state** (DB data): TanStack Query
+- **Client state** (auth, cart, UI toggles): Zustand
+- POS cart is fully client-side with `useCartStore`
+
+## Database Schema
+
+| Table | Key Columns |
+|-------|-------------|
+| `businesses` | id, name, currency, tax_rate, logo_url |
+| `user_profiles` | id, business_id, role (admin/manager/cashier) |
+| `categories` | id, business_id, name |
+| `products` | id, business_id, sku, price, cost_price, quantity, low_stock_threshold |
+| `customers` | id, business_id, name, email, phone, total_purchases |
+| `sales` | id, business_id, sale_number, subtotal, discount, tax, total, payment_method, status |
+| `sale_items` | id, sale_id, product_id, quantity, unit_price, discount, total |
+| `expenses` | id, business_id, title, amount, date, category, created_by |
+| `expense_categories` | id, business_id, name, color |
+| `stock_movements` | id, product_id, type (in/out/adjustment/sale/return), quantity |
+| `notifications` | id, business_id, user_id, title, body, type, read, link |
+
+- UUID primary keys, `created_at`/`updated_at` on all tables
+- RLS enabled on all tables. `user_profiles` uses **split** policies per
+  operation — a blanket `FOR ALL` policy let any member edit a colleague's role.
+- Unique: `products.sku`, `sales.sale_number`
+- `products.is_low_stock` is a generated column — filter low stock with it
+  rather than post-filtering a paginated page
+- Schema lives in `supabase/schema.sql`; functions and later changes in
+  `supabase/migrations/`. **Apply migrations before deploying code that uses
+  them.** See `docs/security-hardening.md`.
+
+## Environment Variables
+
+```
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=      # server-side only, never expose to client
+NEXT_PUBLIC_APP_URL=            # for auth callbacks
+NEXT_PUBLIC_APP_NAME=
+```
+
+## Key Conventions
+
+### Naming
+- Components: PascalCase (`ProductGrid.tsx`)
+- Server actions: camelCase verbs (`getProducts`, `createSale`, `updateProduct`)
+- DB columns: snake_case
+- Types: PascalCase (`Product`, `Sale`, `UserProfile`)
+
+### File Patterns
+- New module → add folder under `src/app/dashboard/` + `src/components/<module>/` + `src/lib/actions/<module>.ts`
+- All Zod schemas live in `src/lib/validations/index.ts`
+- Utility functions go in `src/lib/utils/index.ts`
+
+### Currency & Formatting
+- Always use `formatCurrency(amount, currency)` from `src/lib/utils/index.ts`
+- Business currency is stored in `businesses.currency`. On the server read it
+  via `getBusinessContext()`; on the client, from the auth store.
+- Defaults live in `src/lib/constants.ts` (`DEFAULT_CURRENCY`). Never hardcode
+  a currency code or symbol in a string.
+
+### Error Handling
+- Server actions return `{ data, error }` — never throw
+- Client components use Sonner toasts (`import { toast } from "sonner"`)
+- Loading states: use `loading.tsx` (route-level) or Skeleton components
+
+### Forms
+- React Hook Form + Zod resolver (`@hookform/resolvers/zod`)
+- Schemas in `src/lib/validations/index.ts`
+- Submit via server action, show toast on success/error
+
+## Commands
+
+```bash
+npm run dev          # Start development server
+npm run build        # Production build
+npm run type-check   # TypeScript check
+npm run lint         # ESLint (flat config; `next lint` was removed in Next 16)
+npm run test         # Vitest unit tests
+npm run test:watch   # Vitest in watch mode
+```
+
+## Modules Summary
+
+Access below is enforced server-side in both the page and the action, not
+just in the sidebar.
+
+| Module | Route | Access |
+|--------|-------|--------|
+| Dashboard | `/dashboard` | All roles |
+| Inventory | `/dashboard/inventory` | Admin, Manager |
+| POS | `/dashboard/pos` | All roles |
+| Sales | `/dashboard/sales` | All roles |
+| Customers | `/dashboard/customers` | All roles |
+| Expenses | `/dashboard/expenses` | Admin, Manager |
+| Reports | `/dashboard/reports` | Admin, Manager |
+| Settings | `/dashboard/settings` | Admin only |

@@ -45,6 +45,21 @@ next.config.ts                            ← REPLACE
 public/favicon.svg                        ← NEW
 ```
 
+## Database setup
+
+New project:
+
+```bash
+# 1. supabase/schema.sql       — tables, RLS, indexes
+# 2. supabase/migrations/*.sql — functions, in filename order
+```
+
+Existing deployment: apply everything in `supabase/migrations/` **before**
+deploying the matching application code. The app calls `create_sale`,
+`void_sale`, `adjust_stock` and the reporting aggregates, which only exist once
+the migration has run. See `docs/security-hardening.md` for the full rationale
+and a post-migration smoke test.
+
 ## Deploying to Vercel
 
 1. Push to GitHub:
@@ -70,7 +85,18 @@ NEXT_PUBLIC_APP_URL   (your vercel URL, e.g. https://minierp.vercel.app)
    - Site URL: `https://your-app.vercel.app`
    - Redirect URLs: `https://your-app.vercel.app/auth/callback`
 
-5. Deploy — Vercel auto-deploys on every `git push`
+5. Apply any pending SQL migrations to the production database **first**
+
+6. Deploy — Vercel auto-deploys on every `git push`
+
+## Checks
+
+```bash
+npm run type-check
+npm run lint
+npm run test
+npm run build
+```
 
 ## All 6 phases complete ✓
 
