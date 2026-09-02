@@ -13,6 +13,8 @@ import { signOut } from "@/lib/actions/auth";
 import { debounce, formatCurrency } from "@/lib/utils/index";
 import { cn } from "@/lib/utils";
 
+const EMPTY_RESULTS: SearchResults = { products: [], customers: [], sales: [] };
+
 interface Cmd {
   id: string;
   label: string;
@@ -25,35 +27,44 @@ interface Cmd {
 export function CommandPalette() {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
-  const [open, setOpen]     = useState(false);
-  const [query, setQuery]   = useState("");
-  const [active, setActive] = useState(0);
-  const [results, setResults] = useState<SearchResults>({ products: [], customers: [], sales: [] });
+  const [open, setOpen]       = useState(false);
+  const [query, setQuery]     = useState("");
+  const [activeRaw, setActive] = useState(0);
+  const [rawResults, setResults] = useState<SearchResults>(EMPTY_RESULTS);
+
+  // Derived rather than reset from an effect: an empty query simply shows
+  // nothing, instead of an effect racing to clear the previous results.
+  const results = query.trim() ? rawResults : EMPTY_RESULTS;
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Opening clears the previous search. Done in the handler rather than an
+  // effect so there is no extra render with stale results on screen.
+  const openRef = useRef(open);
+  useEffect(() => { openRef.current = open; }, [open]);
+
+  const setPaletteOpen = useCallback((next: boolean) => {
+    if (next) { setQuery(""); setActive(0); setResults(EMPTY_RESULTS); }
+    setOpen(next);
+  }, []);
 
   // Global ⌘K / Ctrl+K, plus a custom event so the top-bar field can open it
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((o) => !o);
+        setPaletteOpen(!openRef.current);
       }
     };
-    const onOpen = () => setOpen(true);
+    const onOpen = () => setPaletteOpen(true);
     window.addEventListener("keydown", onKey);
     window.addEventListener("minierp:open-palette", onOpen);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("minierp:open-palette", onOpen);
     };
-  }, []);
+  }, [setPaletteOpen]);
 
-  // Reset on open/close
-  useEffect(() => {
-    if (open) { setQuery(""); setActive(0); setResults({ products: [], customers: [], sales: [] }); }
-  }, [open]);
-
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => setPaletteOpen(false), [setPaletteOpen]);
   const go = useCallback((href: string) => { close(); router.push(href); }, [close, router]);
 
   // Debounced remote search
@@ -62,7 +73,7 @@ export function CommandPalette() {
     [],
   );
   useEffect(() => {
-    if (query.trim()) runSearch(query); else setResults({ products: [], customers: [], sales: [] });
+    if (query.trim()) runSearch(query);
   }, [query, runSearch]);
 
   // Static navigation + actions
@@ -108,7 +119,9 @@ export function CommandPalette() {
     return [...remote, ...filteredStatic];
   }, [query, staticCmds, results, go]);
 
-  useEffect(() => { setActive(0); }, [commands.length]);
+  // Clamped during render instead of reset from an effect, so the highlight
+  // can never point past the end of a freshly filtered list.
+  const active = commands.length === 0 ? 0 : Math.min(activeRaw, commands.length - 1);
 
   function onKeyDown(e: React.KeyboardEvent) {
     if (e.key === "ArrowDown") { e.preventDefault(); setActive((i) => Math.min(i + 1, commands.length - 1)); }
@@ -121,7 +134,7 @@ export function CommandPalette() {
   const groups = ["Products", "Customers", "Sales", "Navigation", "Actions"];
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={setPaletteOpen}>
       <DialogContent
         showCloseButton={false}
         className="p-0 gap-0 top-[12%] translate-y-0 max-w-xl sm:max-w-xl overflow-hidden"

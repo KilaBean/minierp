@@ -7,6 +7,12 @@ import { SalesOverTimeChart } from "./SalesOverTimeChart";
 import { ProfitLossChart } from "./ProfitLossChart";
 import { TopProductsReport } from "./TopProductsReport";
 import { InventoryValuationReport } from "./InventoryValuationReport";
+import type {
+  ProfitLossPoint,
+  SalesOverTimePoint,
+  TopProductRow,
+  ValuationRow,
+} from "@/lib/actions/reports";
 
 const tabs = [
   { id: "sales",     label: "Sales",       icon: BarChart3  },
@@ -18,11 +24,11 @@ const tabs = [
 type TabId = typeof tabs[number]["id"];
 
 interface Props {
-  salesDaily:   any[];
-  salesMonthly: any[];
-  profitLoss:   any[];
-  topProducts:  any[];
-  inventory:    any[];
+  salesDaily:   SalesOverTimePoint[];
+  salesMonthly: SalesOverTimePoint[];
+  profitLoss:   ProfitLossPoint[];
+  topProducts:  TopProductRow[];
+  inventory:    ValuationRow[];
   currency?:    string;
 }
 

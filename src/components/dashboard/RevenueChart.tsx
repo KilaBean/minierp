@@ -8,9 +8,11 @@ import { SalesTrend } from "@/types";
 import { formatCurrency } from "@/lib/utils/index";
 import { format, parseISO, isValid } from "date-fns";
 
+import type { ChartTooltipProps } from "@/types/charts";
+
 interface Props { data: SalesTrend[]; currency?: string; }
 
-function CustomTooltip({ active, payload, currency }: any) {
+function CustomTooltip({ active, payload, currency }: ChartTooltipProps<{ label?: string }> & { currency?: string }) {
   if (!active || !payload?.length) return null;
   const isoDate = payload[0]?.payload?.label as string | undefined;
   const parsed  = isoDate ? parseISO(isoDate) : null;

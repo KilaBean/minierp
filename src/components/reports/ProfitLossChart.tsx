@@ -3,22 +3,24 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, ReferenceLine } from "recharts";
 import { formatCurrency } from "@/lib/utils/index";
 
+import type { ChartTooltipProps, TooltipPayloadEntry } from "@/types/charts";
+
 interface DataPoint { label: string; revenue: number; expense: number; profit: number; }
 interface Props { data: DataPoint[]; currency?: string; }
 
-function CustomTooltip({ active, payload, label, currency }: any) {
+function CustomTooltip({ active, payload, label, currency }: ChartTooltipProps<DataPoint> & { currency?: string }) {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-popover border border-border rounded-xl p-3 shadow-xl min-w-[160px]">
       <p className="text-xs font-semibold text-foreground mb-2">{label}</p>
-      {payload.map((p: any) => (
+      {payload.map((p: TooltipPayloadEntry<DataPoint>) => (
         <div key={p.dataKey} className="flex items-center justify-between gap-4 text-xs mb-0.5">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full" style={{ background: p.color }} />
             <span className="text-muted-foreground capitalize">{p.dataKey}</span>
           </span>
-          <span className={`font-semibold ${p.dataKey === "profit" && p.value < 0 ? "text-red-500" : "text-foreground"}`}>
-            {formatCurrency(p.value, currency)}
+          <span className={`font-semibold ${p.dataKey === "profit" && (p.value ?? 0) < 0 ? "text-red-500" : "text-foreground"}`}>
+            {formatCurrency((p.value ?? 0), currency)}
           </span>
         </div>
       ))}

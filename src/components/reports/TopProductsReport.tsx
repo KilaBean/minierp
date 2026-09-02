@@ -1,7 +1,6 @@
 "use client";
 
 import { formatCurrency } from "@/lib/utils/index";
-import { cn } from "@/lib/utils";
 
 interface ProductRow {
   product_id: string;

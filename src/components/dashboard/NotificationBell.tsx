@@ -36,7 +36,13 @@ export function NotificationBell({ businessId }: { businessId: string }) {
     setLoading(false);
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    // Deferred to a microtask so the effect body itself does not call
+    // setState synchronously during commit.
+    let cancelled = false;
+    Promise.resolve().then(() => { if (!cancelled) void load(); });
+    return () => { cancelled = true; };
+  }, [load]);
 
   // Real-time subscription
   useEffect(() => {

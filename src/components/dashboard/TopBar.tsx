@@ -34,6 +34,9 @@ export function TopBar() {
   const { theme, setTheme }  = useTheme();
   const [mounted, setMounted] = useState(false);
 
+  // next-themes' documented hydration guard: the theme is unknown until
+  // the client mounts, so the toggle must not render on the server.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), []);
 
   // Closest matching route label (handles detail pages like /dashboard/sales/123)

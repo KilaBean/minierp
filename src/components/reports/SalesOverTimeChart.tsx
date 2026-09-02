@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { format, parseISO, isValid } from "date-fns";
 import { formatCurrency } from "@/lib/utils/index";
 import { cn } from "@/lib/utils";
 
+import type { ChartTooltipProps } from "@/types/charts";
+
 interface DataPoint { date: string; label: string; revenue: number; sales: number; }
 interface Props { daily: DataPoint[]; monthly: DataPoint[]; currency?: string; }
 
-function CustomTooltip({ active, payload, label, currency, period }: any) {
+function CustomTooltip({ active, payload, label, currency, period }: ChartTooltipProps<DataPoint> & { currency?: string; period?: string }) {
   if (!active || !payload?.length) return null;
   const raw    = payload[0]?.payload?.date ?? "";
   const parsed = isValid(parseISO(raw)) ? parseISO(raw) : null;

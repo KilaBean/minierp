@@ -6,9 +6,11 @@ import { formatCurrency, truncate } from "@/lib/utils/index";
 
 const COLORS = ["#0ea5e9","#8b5cf6","#06b6d4","#10b981","#f59e0b"];
 
+import type { ChartTooltipProps } from "@/types/charts";
+
 interface Props { data: TopProduct[]; currency?: string; }
 
-function CustomTooltip({ active, payload, currency }: any) {
+function CustomTooltip({ active, payload, currency }: ChartTooltipProps<TopProduct> & { currency?: string }) {
   if (!active || !payload?.length) return null;
   const d = payload[0].payload as TopProduct;
   return (
