@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   calculatePercentageChange,
   formatCurrency,
-  generateSaleNumber,
   getInitials,
   slugify,
   truncate,
@@ -49,17 +48,6 @@ describe("calculatePercentageChange", () => {
 
   it("reports 0% when both periods are empty", () => {
     expect(calculatePercentageChange(0, 0)).toBe(0);
-  });
-});
-
-describe("generateSaleNumber", () => {
-  it("matches the INV-<base36>-<suffix> shape", () => {
-    expect(generateSaleNumber()).toMatch(/^INV-[0-9A-Z]+-[0-9A-Z]{1,3}$/);
-  });
-
-  it("does not repeat across a tight loop", () => {
-    const seen = new Set(Array.from({ length: 200 }, () => generateSaleNumber()));
-    expect(seen.size).toBe(200);
   });
 });
 

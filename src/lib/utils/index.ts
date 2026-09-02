@@ -53,12 +53,6 @@ export function formatRelativeTime(date: string | Date): string {
   return formatDate(d);
 }
 
-export function generateSaleNumber(): string {
-  const timestamp = Date.now().toString(36).toUpperCase();
-  const random    = Math.random().toString(36).substring(2, 5).toUpperCase();
-  return `INV-${timestamp}-${random}`;
-}
-
 export function slugify(text: string): string {
   return text
     .toLowerCase()
