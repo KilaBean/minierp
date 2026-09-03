@@ -178,7 +178,20 @@ export async function deleteProduct(id: string): Promise<ApiResponse<null>> {
     .eq("id", id)
     .eq("business_id", auth.profile.business_id);
 
-  if (error) return { data: null, error: error.message, success: false };
+  if (error) {
+    // sale_items.product_id has no ON DELETE, so a product that has ever been
+    // sold cannot be removed without orphaning sales history.
+    if (/foreign key|violates/i.test(error.message)) {
+      return {
+        data: null,
+        error:
+          "This product appears on past sales and cannot be deleted. " +
+          "Mark it inactive instead to hide it from the POS.",
+        success: false,
+      };
+    }
+    return { data: null, error: error.message, success: false };
+  }
   revalidatePath("/dashboard/inventory");
   return { data: null, error: null, success: true };
 }

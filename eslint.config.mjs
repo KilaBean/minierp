@@ -20,6 +20,12 @@ const config = [
   },
   ...coreWebVitals,
   ...typescript,
+  {
+    // Standalone Node scripts, not Next pages — the Next plugin otherwise
+    // tries to resolve a pages/ directory relative to scripts/.
+    files: ["scripts/**/*.mjs"],
+    rules: { "@next/next/no-html-link-for-pages": "off" },
+  },
 ];
 
 export default config;

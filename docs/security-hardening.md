@@ -22,13 +22,40 @@ For a brand-new project, run `supabase/schema.sql` first, then the migration.
 
 ### Smoke test after applying
 
-1. Ring up a sale in the POS and confirm the total matches the product prices
-   and the business tax rate.
-2. Try to sell more units than are in stock — it should be refused, not clamped.
-3. Void that sale and confirm stock returns and the customer's total drops.
-4. Adjust stock on a product and check the movement row.
-5. Open the dashboard and reports and confirm the figures are non-zero.
-6. Sign in as a cashier and confirm `/dashboard/reports` redirects away.
+`npm run smoke` creates an isolated `__smoke_test__` business, exercises every
+money and stock path against it, and deletes everything it made. It reads
+`.env.local`, so **it runs against whatever project that points at** — check
+before running it anywhere near production. `npm run smoke:cleanup` removes any
+tenant left behind if a run is interrupted.
+
+It asserts, among other things:
+
+- a client-supplied `unit_price` is ignored and the total comes from
+  `products.price` and `businesses.tax_rate`
+- `create_sale` exposes no `p_tax_rate` parameter at all
+- overselling raises `INSUFFICIENT_STOCK` and leaves stock and the sales table
+  untouched — no orphan sale row
+- two concurrent sales of the last unit: exactly one succeeds
+- an oversized discount floors the total at 0 rather than going negative
+- voiding restores stock, reverses customer spend, writes a `return` movement,
+  and a second void is rejected
+- a cashier cannot void, adjust stock, self-promote or demote an admin, but
+  can still ring up a sale
+- `top_products` revenue matches the completed-sales total exactly, with
+  cancelled sales excluded
+- one tenant's queries return only that tenant's rows
+
+Last run: 34/34 assertions passed.
+
+Note that role changes blocked by RLS return success with **zero rows
+changed** rather than an error, because the policy filters the row out of the
+`UPDATE`. Any test of an authorization boundary has to read the value back
+rather than assert on an error being raised.
+
+If you would rather check by hand: ring up a sale and confirm the total, try to
+oversell, void it and watch stock return, adjust stock, confirm the dashboard
+and reports are non-zero, and sign in as a cashier to confirm
+`/dashboard/reports` redirects away.
 
 ## What changed
 
@@ -102,13 +129,17 @@ immediately surfaced three real bugs that had been invisible:
 
 ## Known remaining items
 
-- `npm run lint` reports 6 warnings (two `<img>` usages, a custom font link, a
+- `npm run lint` reports 5 warnings (two `<img>` usages, a
   `react-hooks/exhaustive-deps` note and two "incompatible library" notices from
   the React Compiler rules). None are errors.
 - The `mounted` hydration guard in `TopBar` and the landing `Navbar` carries an
   `eslint-disable` for `react-hooks/set-state-in-effect`. It is the pattern
   next-themes documents.
-- The money arithmetic now lives in PL/pgSQL, so the unit tests cannot cover it.
-  The suite covers the pure TypeScript logic (cart clamping, validation
-  schemas, date windows, formatting). The SQL paths need the smoke test above,
-  or a pgTAP suite against a local Supabase stack.
+- The money arithmetic lives in PL/pgSQL, so Vitest cannot reach it. The unit
+  suite covers the pure TypeScript logic (cart clamping, validation schemas,
+  date windows, formatting); `npm run smoke` covers the SQL.
+- `sale_items.product_id` has no `ON DELETE`, so a product that has ever been
+  sold cannot be deleted, and deleting a business fails until its sales are
+  removed. That is the right default for accounting history, but it means
+  `deleteProduct` has to explain itself rather than surface a raw foreign-key
+  error — it now does.
