@@ -170,6 +170,22 @@ NEXT_PUBLIC_APP_NAME=
 - All Zod schemas live in `src/lib/validations/index.ts`
 - Utility functions go in `src/lib/utils/index.ts`
 
+### Theming & Colour
+- Colour lives in `src/app/globals.css` as HSL tokens and is exposed through
+  `tailwind.config.ts`. **Never use Tailwind's named palette** (`sky-500`,
+  `emerald-600`, …) in a component — that is how the theme drifted before.
+- Use `primary` for accent, `positive` / `negative` / `warning` / `neutral`
+  for status, `chart-1`…`chart-5` for series. Each token already adapts
+  between light and dark, so `text-positive` needs no `dark:` twin.
+- Charts take real colour strings, so read the token:
+  `fill="hsl(var(--chart-1))"`.
+- On a token-filled surface use that token's foreground
+  (`bg-primary text-primary-foreground`), never `text-white` — `primary`
+  lightens in dark mode and white text drops below AA.
+- Series colour encodes rank, not category: one indigo ramp plus a slate
+  contrast tone. No rainbow palettes.
+- One type family (DM Sans, loaded via `next/font`). No display face.
+
 ### Currency & Formatting
 - Always use `formatCurrency(amount, currency)` from `src/lib/utils/index.ts`
 - Business currency is stored in `businesses.currency`. On the server read it
