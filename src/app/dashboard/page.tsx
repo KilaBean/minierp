@@ -39,10 +39,10 @@ async function StatsRow({ range }: { range: DashboardRange }) {
         change={stats.revenue_change}
         isCurrency currency={currency}
         icon={DollarSign}
-        iconColor="text-sky-400"
-        iconBg="bg-sky-500/15"
+        iconColor="text-primary"
+        iconBg="bg-primary/15"
         sparkline={revenueSeries}
-        sparklineColor="#0ea5e9"
+        sparklineColor="hsl(var(--chart-1))"
       />
       <StatCard
         title="Total Expenses"
@@ -50,26 +50,26 @@ async function StatsRow({ range }: { range: DashboardRange }) {
         change={stats.expenses_change}
         isCurrency currency={currency}
         icon={Receipt}
-        iconColor="text-rose-400"
-        iconBg="bg-rose-500/15"
+        iconColor="text-negative"
+        iconBg="bg-negative/15"
       />
       <StatCard
         title="Net Profit"
         value={stats.net_profit}
         isCurrency currency={currency}
         icon={TrendingUp}
-        iconColor="text-emerald-400"
-        iconBg="bg-emerald-500/15"
+        iconColor="text-positive"
+        iconBg="bg-positive/15"
       />
       <StatCard
         title="Sales This Month"
         value={stats.total_sales}
         icon={ShoppingCart}
-        iconColor="text-amber-400"
-        iconBg="bg-amber-500/15"
+        iconColor="text-warning"
+        iconBg="bg-warning/15"
         suffix=" orders"
         sparkline={salesSeries}
-        sparklineColor="#f59e0b"
+        sparklineColor="hsl(var(--chart-4))"
       />
     </div>
   );

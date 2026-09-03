@@ -19,9 +19,9 @@ function CustomTooltip({ active, payload, label, currency, period }: ChartToolti
     ? period === "daily" ? format(parsed, "MMM d, yyyy") : format(parsed, "MMM yyyy")
     : label;
   return (
-    <div className="bg-popover border border-border rounded-xl p-3 shadow-xl min-w-[140px]">
+    <div className="bg-popover border border-border rounded-xl p-3 shadow-sm min-w-[140px]">
       <p className="text-xs text-muted-foreground mb-2">{dateStr}</p>
-      <p className="text-sm font-bold text-sky-500">{formatCurrency(payload[0]?.value ?? 0, currency)}</p>
+      <p className="text-sm font-bold text-primary">{formatCurrency(payload[0]?.value ?? 0, currency)}</p>
       {payload[1] && <p className="text-xs text-muted-foreground mt-0.5">{payload[1].value} orders</p>}
     </div>
   );
@@ -79,15 +79,15 @@ export function SalesOverTimeChart({ daily, monthly, currency = "USD" }: Props) 
           <AreaChart data={formatted} margin={{ top: 5, right: 5, left: -15, bottom: 0 }}>
             <defs>
               <linearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%"  stopColor="#0ea5e9" stopOpacity={0.25} />
-                <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0} />
+                <stop offset="5%"  stopColor="hsl(var(--chart-1))" stopOpacity={0.25} />
+                <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
             <XAxis dataKey="shortLabel" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} interval={period === "daily" ? 4 : 0} />
             <YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
             <Tooltip content={<CustomTooltip currency={currency} period={period} />} />
-            <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#0ea5e9" strokeWidth={2} fill="url(#grad1)" dot={false} activeDot={{ r: 4, fill: "#0ea5e9" }} />
+            <Area type="monotone" dataKey="revenue" name="Revenue" stroke="hsl(var(--chart-1))" strokeWidth={2} fill="url(#grad1)" dot={false} activeDot={{ r: 4, fill: "hsl(var(--chart-1))" }} />
           </AreaChart>
         ) : (
           <BarChart data={formatted} margin={{ top: 5, right: 5, left: -15, bottom: 0 }} barSize={period === "monthly" ? 28 : 12}>
@@ -95,7 +95,7 @@ export function SalesOverTimeChart({ daily, monthly, currency = "USD" }: Props) 
             <XAxis dataKey="shortLabel" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} interval={period === "daily" ? 4 : 0} />
             <YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
             <Tooltip content={<CustomTooltip currency={currency} period={period} />} />
-            <Bar dataKey="revenue" name="Revenue" fill="#0ea5e9" fillOpacity={0.85} radius={[4,4,0,0]} />
+            <Bar dataKey="revenue" name="Revenue" fill="hsl(var(--chart-1))" fillOpacity={0.85} radius={[4,4,0,0]} />
           </BarChart>
         )}
       </ResponsiveContainer>

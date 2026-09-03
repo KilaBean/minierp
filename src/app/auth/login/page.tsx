@@ -56,21 +56,21 @@ export default function LoginPage({ searchParams }: { searchParams?: Promise<{ e
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-foreground mb-2" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+        <h1 className="text-2xl font-bold text-foreground mb-2">
           Welcome back
         </h1>
         <p className="text-muted-foreground text-sm">Sign in to your MiniERP account to continue.</p>
       </div>
 
       {isOffline && (
-        <div className="mb-5 flex items-start gap-3 px-4 py-3 bg-amber-500/10 border border-amber-500/30 rounded-xl">
-          <WifiOff size={16} className="text-amber-500 mt-0.5 flex-shrink-0" />
+        <div className="mb-5 flex items-start gap-3 px-4 py-3 bg-warning/10 border border-warning/30 rounded-xl">
+          <WifiOff size={16} className="text-warning mt-0.5 flex-shrink-0" />
           <div>
-            <p className="text-sm font-medium text-amber-600 dark:text-amber-400">Server is waking up</p>
-            <p className="text-xs text-amber-600/70 dark:text-amber-400/70 mt-0.5">
+            <p className="text-sm font-medium text-warning">Server is waking up</p>
+            <p className="text-xs text-warning/70 mt-0.5">
               The database is resuming from sleep. Wait 1–2 minutes then try again.
             </p>
-            <button onClick={() => setIsOffline(false)} className="mt-2 text-xs text-amber-600 dark:text-amber-400 underline">
+            <button onClick={() => setIsOffline(false)} className="mt-2 text-xs text-warning underline">
               Try again
             </button>
           </div>

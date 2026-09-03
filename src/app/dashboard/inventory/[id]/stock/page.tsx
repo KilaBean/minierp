@@ -32,8 +32,7 @@ export default async function StockHistoryPage({ params }: Props) {
           <Package size={20} className="text-muted-foreground" />
         </div>
         <div className="flex-1 min-w-0">
-          <h2 className="text-base font-bold text-foreground truncate"
-            style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+          <h2 className="text-base font-bold text-foreground truncate">
             {product.name}
           </h2>
           {product.sku && <p className="text-xs text-muted-foreground">{product.sku}</p>}

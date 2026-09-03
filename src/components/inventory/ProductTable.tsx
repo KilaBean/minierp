@@ -93,11 +93,11 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
         return (
           <span className={cn(
             "inline-flex items-center gap-1 text-sm font-semibold",
-            out ? "text-red-500" : low ? "text-amber-500" : "text-foreground"
+            out ? "text-negative" : low ? "text-warning" : "text-foreground"
           )}>
             {p.quantity}
-            {low && !out && <span className="text-[10px] bg-amber-500/15 text-amber-600 dark:text-amber-400 px-1.5 py-0.5 rounded-full">Low</span>}
-            {out && <span className="text-[10px] bg-red-500/15 text-red-600 dark:text-red-400 px-1.5 py-0.5 rounded-full">Out</span>}
+            {low && !out && <span className="text-[10px] bg-warning/15 text-warning px-1.5 py-0.5 rounded-full">Low</span>}
+            {out && <span className="text-[10px] bg-negative/15 text-negative px-1.5 py-0.5 rounded-full">Out</span>}
           </span>
         );
       },
@@ -135,7 +135,7 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
             <button
               onClick={() => setDeleteId(p.id)}
               title="Delete product"
-              className="p-1.5 rounded-lg text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition-all"
+              className="p-1.5 rounded-lg text-muted-foreground hover:text-negative hover:bg-negative/10 transition-all"
             >
               <Trash2 size={15} />
             </button>

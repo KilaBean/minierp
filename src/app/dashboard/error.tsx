@@ -21,7 +21,6 @@ export default function DashboardError({
       </div>
       <h2
         className="text-xl font-bold text-foreground mb-2"
-        style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}
       >
         Something went wrong
       </h2>

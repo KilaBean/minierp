@@ -48,7 +48,7 @@ export function AddMemberDialog() {
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-2xl">
+          <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-sm">
 
             {/* Header */}
             <div className="flex items-center gap-3 mb-5">
@@ -56,8 +56,7 @@ export function AddMemberDialog() {
                 <UserPlus size={18} className="text-primary" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-foreground"
-                  style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+                <h3 className="text-base font-bold text-foreground">
                   Add Team Member
                 </h3>
                 <p className="text-xs text-muted-foreground">

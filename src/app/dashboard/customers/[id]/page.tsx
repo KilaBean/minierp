@@ -44,7 +44,7 @@ export default async function CustomerDetailPage({ params }: Props) {
               {customer.name[0].toUpperCase()}
             </div>
             <div className="min-w-0">
-              <h2 className="text-xl font-bold text-foreground truncate" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+              <h2 className="text-xl font-bold text-foreground truncate">
                 {customer.name}
               </h2>
               <p className="text-sm text-muted-foreground mt-0.5">Customer since {formatDate(customer.created_at)}</p>

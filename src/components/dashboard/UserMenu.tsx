@@ -21,7 +21,7 @@ export function UserMenu() {
       <DropdownMenuTrigger asChild>
         <button
           aria-label="Account menu"
-          className="w-8 h-8 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-xs font-bold text-white ml-1 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-all"
+          className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground ml-1 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-all"
         >
           {user?.full_name ? getInitials(user.full_name) : "U"}
         </button>
@@ -44,7 +44,7 @@ export function UserMenu() {
           <SunMoon size={15} /> Toggle theme
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => signOut()} className="text-rose-600 dark:text-rose-400 focus:text-rose-600">
+        <DropdownMenuItem onClick={() => signOut()} className="text-negative focus:text-negative">
           <LogOut size={15} /> Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>

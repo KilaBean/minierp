@@ -40,7 +40,7 @@ export function InventoryValuationReport({ data, currency = "USD" }: Props) {
           </div>
           <div className="text-right">
             <p className="text-xs text-muted-foreground">Potential Profit</p>
-            <p className={cn("font-bold", totalProfit >= 0 ? "text-emerald-500" : "text-red-500")}>
+            <p className={cn("font-bold", totalProfit >= 0 ? "text-positive" : "text-negative")}>
               {formatCurrency(totalProfit, currency)}
             </p>
           </div>
@@ -76,7 +76,7 @@ export function InventoryValuationReport({ data, currency = "USD" }: Props) {
                   <td className="px-4 py-3 text-sm text-foreground font-medium">{formatCurrency(row.cost_value, currency)}</td>
                   <td className="px-4 py-3 text-sm text-foreground font-medium">{formatCurrency(row.retail_value, currency)}</td>
                   <td className="px-4 py-3">
-                    <span className={cn("text-sm font-semibold", row.potential_profit >= 0 ? "text-emerald-500" : "text-red-500")}>
+                    <span className={cn("text-sm font-semibold", row.potential_profit >= 0 ? "text-positive" : "text-negative")}>
                       {formatCurrency(row.potential_profit, currency)}
                     </span>
                   </td>
@@ -89,7 +89,7 @@ export function InventoryValuationReport({ data, currency = "USD" }: Props) {
                 <td className="px-4 py-3 text-sm font-bold text-foreground">{formatCurrency(totalCost, currency)}</td>
                 <td className="px-4 py-3 text-sm font-bold text-foreground">{formatCurrency(totalRetail, currency)}</td>
                 <td className="px-4 py-3">
-                  <span className={cn("text-sm font-bold", totalProfit >= 0 ? "text-emerald-500" : "text-red-500")}>
+                  <span className={cn("text-sm font-bold", totalProfit >= 0 ? "text-positive" : "text-negative")}>
                     {formatCurrency(totalProfit, currency)}
                   </span>
                 </td>

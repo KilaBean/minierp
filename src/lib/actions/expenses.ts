@@ -177,7 +177,7 @@ export async function createExpenseCategory(name: string, color?: string) {
     .from("expense_categories")
     .insert({
       name,
-      color: color ?? "#0ea5e9",
+      color: color ?? "#4f46e5",
       business_id: auth.profile.business_id,
     })
     .select()

@@ -68,8 +68,7 @@ export default function CategoriesPage() {
 
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-foreground"
-            style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+          <h2 className="text-xl font-bold text-foreground">
             Categories
           </h2>
           <p className="text-sm text-muted-foreground mt-0.5">Organise your products</p>
@@ -109,7 +108,7 @@ export default function CategoriesPage() {
                   <Pencil size={14} />
                 </button>
                 <button onClick={() => handleDelete(cat.id)} disabled={deletingId === cat.id}
-                  className="p-1.5 rounded-lg text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition-all disabled:opacity-40">
+                  className="p-1.5 rounded-lg text-muted-foreground hover:text-negative hover:bg-negative/10 transition-all disabled:opacity-40">
                   {deletingId === cat.id
                     ? <Loader2 size={14} className="animate-spin" />
                     : <Trash2 size={14} />

@@ -19,48 +19,48 @@ export function ReportSummaryCards({ summary, currency = "USD" }: Props) {
       title:   "Revenue (MTD)",
       value:   formatCurrency(summary.month_revenue, currency),
       icon:    DollarSign,
-      iconBg:  "bg-sky-500/15",
-      iconColor: "text-sky-500",
+      iconBg:  "bg-primary/15",
+      iconColor: "text-primary",
       sub:     `${formatCurrency(summary.year_revenue, currency)} YTD`,
     },
     {
       title:   "Profit (MTD)",
       value:   formatCurrency(summary.month_profit, currency),
       icon:    summary.month_profit >= 0 ? TrendingUp : TrendingDown,
-      iconBg:  summary.month_profit >= 0 ? "bg-emerald-500/15" : "bg-red-500/15",
-      iconColor: summary.month_profit >= 0 ? "text-emerald-500" : "text-red-500",
+      iconBg:  summary.month_profit >= 0 ? "bg-positive/15" : "bg-negative/15",
+      iconColor: summary.month_profit >= 0 ? "text-positive" : "text-negative",
       sub:     `Margin: ${summary.month_revenue > 0 ? ((summary.month_profit / summary.month_revenue) * 100).toFixed(1) : 0}%`,
     },
     {
       title:   "Expenses (MTD)",
       value:   formatCurrency(summary.month_expenses, currency),
       icon:    TrendingDown,
-      iconBg:  "bg-rose-500/15",
-      iconColor: "text-rose-500",
+      iconBg:  "bg-negative/15",
+      iconColor: "text-negative",
       sub:     "This month",
     },
     {
       title:   "Sales (MTD)",
       value:   summary.total_sales_mtd.toString(),
       icon:    ShoppingCart,
-      iconBg:  "bg-amber-500/15",
-      iconColor: "text-amber-500",
+      iconBg:  "bg-warning/15",
+      iconColor: "text-warning",
       sub:     "Transactions",
     },
     {
       title:   "Stock Value",
       value:   formatCurrency(summary.stock_value, currency),
       icon:    Package,
-      iconBg:  "bg-violet-500/15",
-      iconColor: "text-violet-500",
+      iconBg:  "bg-primary/15",
+      iconColor: "text-primary",
       sub:     "At cost price",
     },
     {
       title:   "Period",
       value:   new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" }),
       icon:    Calendar,
-      iconBg:  "bg-sky-500/15",
-      iconColor: "text-sky-500",
+      iconBg:  "bg-primary/15",
+      iconColor: "text-primary",
       sub:     "Current reporting month",
     },
   ];
@@ -75,7 +75,7 @@ export function ReportSummaryCards({ summary, currency = "USD" }: Props) {
               <card.icon size={17} className={card.iconColor} />
             </div>
           </div>
-          <p className="text-2xl font-bold text-foreground mb-1" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+          <p className="text-2xl font-bold text-foreground mb-1">
             {card.value}
           </p>
           <p className="text-xs text-muted-foreground">{card.sub}</p>

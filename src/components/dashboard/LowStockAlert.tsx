@@ -14,15 +14,15 @@ export function LowStockAlert({ data }: { data: LowStockItem[] }) {
     <div className="bg-card border border-border rounded-2xl p-5">
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
-          <AlertTriangle size={15} className="text-amber-500" />
+          <AlertTriangle size={15} className="text-warning" />
           <h3 className="text-sm font-semibold text-foreground">Low Stock</h3>
           {data.length > 0 && (
-            <span className="text-xs px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-medium">
+            <span className="text-xs px-1.5 py-0.5 rounded-full bg-warning/15 text-warning font-medium">
               {data.length}
             </span>
           )}
         </div>
-        <Link href="/dashboard/inventory" className="text-xs text-sky-500 hover:text-sky-400 transition-colors">
+        <Link href="/dashboard/inventory" className="text-xs text-primary hover:text-primary transition-colors">
           View all
         </Link>
       </div>
@@ -45,7 +45,7 @@ export function LowStockAlert({ data }: { data: LowStockItem[] }) {
                     {item.sku && <span className="text-xs text-muted-foreground">{item.sku}</span>}
                   </div>
                   <div className="text-right flex-shrink-0 ml-3">
-                    <span className={`text-sm font-bold ${isCritical ? "text-red-500" : "text-amber-500"}`}>
+                    <span className={`text-sm font-bold ${isCritical ? "text-negative" : "text-warning"}`}>
                       {item.quantity}
                     </span>
                     <span className="text-xs text-muted-foreground"> / {item.low_stock_threshold}</span>
@@ -53,7 +53,7 @@ export function LowStockAlert({ data }: { data: LowStockItem[] }) {
                 </div>
                 <div className="h-1 bg-muted rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full transition-all ${isCritical ? "bg-red-500" : "bg-amber-500"}`}
+                    className={`h-full rounded-full transition-all ${isCritical ? "bg-negative" : "bg-warning"}`}
                     style={{ width: `${pct}%` }}
                   />
                 </div>

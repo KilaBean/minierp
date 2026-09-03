@@ -49,12 +49,12 @@ function ExpenseDialog({ expense, categories, onClose }: { expense?: Expense | n
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-2xl">
+      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-sm">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center">
-            <Receipt size={18} className="text-rose-500" />
+          <div className="w-10 h-10 rounded-xl bg-negative/10 flex items-center justify-center">
+            <Receipt size={18} className="text-negative" />
           </div>
-          <h3 className="text-base font-bold text-foreground" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+          <h3 className="text-base font-bold text-foreground">
             {expense ? "Edit Expense" : "Add Expense"}
           </h3>
         </div>
@@ -190,12 +190,12 @@ export function ExpensesClient({ initialData, total, totalPages, page, categorie
                   <td className="px-4 py-3 text-sm font-medium text-foreground">{exp.title}</td>
                   <td className="px-4 py-3">
                     {exp.expense_categories ? (
-                      <span className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ background: `${exp.expense_categories.color ?? "#0ea5e9"}20`, color: exp.expense_categories.color ?? "#0ea5e9" }}>
+                      <span className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ background: `${exp.expense_categories.color ?? "#4f46e5"}20`, color: exp.expense_categories.color ?? "#4f46e5" }}>
                         {exp.expense_categories.name}
                       </span>
                     ) : <span className="text-sm text-muted-foreground">—</span>}
                   </td>
-                  <td className="px-4 py-3 text-sm font-semibold text-rose-500 text-right tabular-nums">{formatCurrency(Number(exp.amount), currency)}</td>
+                  <td className="px-4 py-3 text-sm font-semibold text-negative text-right tabular-nums">{formatCurrency(Number(exp.amount), currency)}</td>
                   <td className="px-4 py-3 text-sm text-muted-foreground whitespace-nowrap">{formatDate(exp.date)}</td>
                   <td className="px-4 py-3 text-sm text-muted-foreground max-w-[180px] truncate">{exp.notes ?? "—"}</td>
                   <td className="px-4 py-3">
@@ -205,7 +205,7 @@ export function ExpensesClient({ initialData, total, totalPages, page, categorie
                         <Pencil size={14} />
                       </button>
                       <button onClick={() => handleDelete(exp.id)} disabled={deletingId === exp.id}
-                        className="p-1.5 rounded-lg text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition-all disabled:opacity-40">
+                        className="p-1.5 rounded-lg text-muted-foreground hover:text-negative hover:bg-negative/10 transition-all disabled:opacity-40">
                         {deletingId === exp.id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
                       </button>
                     </div>

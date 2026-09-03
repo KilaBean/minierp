@@ -13,7 +13,14 @@ interface ProductRow {
 
 interface Props { data: ProductRow[]; currency?: string; }
 
-const COLORS = ["#0ea5e9","#8b5cf6","#06b6d4","#10b981","#f59e0b","#f43f5e","#ec4899","#14b8a6","#84cc16","#f97316"];
+// Ordered ramp, cycled. Rank is the only thing colour encodes here.
+const COLORS = [
+  "hsl(var(--chart-1))",
+  "hsl(var(--chart-2))",
+  "hsl(var(--chart-3))",
+  "hsl(var(--chart-4))",
+  "hsl(var(--chart-5))",
+];
 
 export function TopProductsReport({ data, currency = "USD" }: Props) {
   const maxRevenue = data[0]?.revenue ?? 1;

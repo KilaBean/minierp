@@ -66,7 +66,7 @@ export function POSShell({ products, categories, currency, taxRate }: Props) {
       {!cartOpen && (
         <button
           onClick={() => setCartOpen(true)}
-          className="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 pl-4 pr-5 py-3 rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 active:scale-95 transition-transform"
+          className="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 pl-4 pr-5 py-3 rounded-full bg-primary text-primary-foreground shadow-sm active:scale-95 transition-transform"
         >
           <span className="relative">
             <ShoppingCart size={18} />

@@ -72,7 +72,7 @@ export function ProductForm({ product, categories }: Props) {
 
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-xl font-bold text-foreground" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+          <h2 className="text-xl font-bold text-foreground">
             {isEdit ? "Edit Product" : "New Product"}
           </h2>
           <p className="text-sm text-muted-foreground mt-0.5">
@@ -87,7 +87,7 @@ export function ProductForm({ product, categories }: Props) {
           )}>
             <input type="checkbox" {...register("is_active")} className="sr-only" />
             <span className={cn(
-              "absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform",
+              "absolute top-0.5 w-4 h-4 bg-primary-foreground rounded-full shadow transition-transform",
               isActive ? "translate-x-5" : "translate-x-0.5"
             )} />
           </div>
@@ -126,7 +126,7 @@ export function ProductForm({ product, categories }: Props) {
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-foreground">Pricing</h3>
             {Number(price) > 0 && (
-              <span className="text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-full">
+              <span className="text-xs text-positive bg-positive/15 px-2 py-0.5 rounded-full">
                 {margin}% margin
               </span>
             )}

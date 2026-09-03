@@ -104,9 +104,9 @@ export function ProductGrid({ products, categories, currency = "USD" }: Props) {
 
                   {/* Stock badge */}
                   {outOfStock ? (
-                    <span className="absolute top-2 right-2 text-[10px] bg-red-500/15 text-red-500 px-1.5 py-0.5 rounded-full">Out</span>
+                    <span className="absolute top-2 right-2 text-[10px] bg-negative/15 text-negative px-1.5 py-0.5 rounded-full">Out</span>
                   ) : product.quantity <= product.low_stock_threshold ? (
-                    <span className="absolute top-2 right-2 text-[10px] bg-amber-500/15 text-amber-500 px-1.5 py-0.5 rounded-full flex items-center gap-0.5">
+                    <span className="absolute top-2 right-2 text-[10px] bg-warning/15 text-warning px-1.5 py-0.5 rounded-full flex items-center gap-0.5">
                       <AlertTriangle size={9} />{product.quantity}
                     </span>
                   ) : null}
@@ -121,7 +121,7 @@ export function ProductGrid({ products, categories, currency = "USD" }: Props) {
                   {/* Add overlay */}
                   {!outOfStock && !maxReached && (
                     <div className="absolute inset-0 rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary/10">
-                      <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-lg">
+                      <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm">
                         <Plus size={16} className="text-primary-foreground" />
                       </div>
                     </div>

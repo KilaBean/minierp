@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 export type PillTone = "success" | "warning" | "danger" | "info" | "neutral";
 
 const toneClasses: Record<PillTone, string> = {
-  success: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
-  warning: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
-  danger:  "bg-rose-500/15 text-rose-600 dark:text-rose-400",
-  info:    "bg-sky-500/15 text-sky-600 dark:text-sky-400",
+  success: "bg-positive/15 text-positive",
+  warning: "bg-warning/15 text-warning",
+  danger:  "bg-negative/15 text-negative",
+  info:    "bg-primary/15 text-primary",
   neutral: "bg-muted text-muted-foreground",
 };
 

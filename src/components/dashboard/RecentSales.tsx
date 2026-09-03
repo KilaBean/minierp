@@ -17,9 +17,9 @@ const paymentIcons: Record<string, React.ElementType> = {
 };
 
 const statusColors: Record<string, string> = {
-  completed: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
-  pending:   "bg-amber-500/15 text-amber-600 dark:text-amber-400",
-  cancelled: "bg-red-500/15 text-red-600 dark:text-red-400",
+  completed: "bg-positive/15 text-positive",
+  pending:   "bg-warning/15 text-warning",
+  cancelled: "bg-negative/15 text-negative",
   refunded:  "bg-muted text-muted-foreground",
 };
 

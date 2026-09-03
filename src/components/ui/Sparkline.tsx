@@ -11,7 +11,7 @@ interface SparklineProps {
  * Tiny inline trend line. Pure SVG, no dependencies, no logic.
  * Renders nothing when there are fewer than two points.
  */
-export function Sparkline({ data, width = 80, height = 24, color = "#0ea5e9", className }: SparklineProps) {
+export function Sparkline({ data, width = 80, height = 24, color = "hsl(var(--chart-1))", className }: SparklineProps) {
   if (!data || data.length < 2) return null;
 
   const min = Math.min(...data);

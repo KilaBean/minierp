@@ -8,11 +8,11 @@ interface Movement {
 }
 
 const typeConfig: Record<string, { label: string; icon: React.ElementType; color: string; bg: string }> = {
-  in:         { label: "Stock In",   icon: ArrowUpCircle,   color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-500/15" },
-  out:        { label: "Stock Out",  icon: ArrowDownCircle, color: "text-red-600 dark:text-red-400",         bg: "bg-red-500/15"     },
-  adjustment: { label: "Adjustment", icon: RefreshCw,       color: "text-sky-600 dark:text-sky-400",   bg: "bg-sky-500/15"  },
-  sale:       { label: "Sale",       icon: ShoppingCart,    color: "text-amber-600 dark:text-amber-400",     bg: "bg-amber-500/15"   },
-  return:     { label: "Return",     icon: RotateCcw,       color: "text-violet-600 dark:text-violet-400",   bg: "bg-violet-500/15"  },
+  in:         { label: "Stock In",   icon: ArrowUpCircle,   color: "text-positive", bg: "bg-positive/15" },
+  out:        { label: "Stock Out",  icon: ArrowDownCircle, color: "text-negative",         bg: "bg-negative/15"     },
+  adjustment: { label: "Adjustment", icon: RefreshCw,       color: "text-primary",   bg: "bg-primary/15"  },
+  sale:       { label: "Sale",       icon: ShoppingCart,    color: "text-warning",     bg: "bg-warning/15"   },
+  return:     { label: "Return",     icon: RotateCcw,       color: "text-primary",   bg: "bg-primary/15"  },
 };
 
 export function StockMovementTable({ data }: { data: Movement[] }) {
@@ -47,7 +47,7 @@ export function StockMovementTable({ data }: { data: Movement[] }) {
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <span className={cn("text-sm font-bold", isPositive ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400")}>
+                    <span className={cn("text-sm font-bold", isPositive ? "text-positive" : "text-negative")}>
                       {isPositive ? "+" : "-"}{Math.abs(m.quantity)}
                     </span>
                   </td>

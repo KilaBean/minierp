@@ -41,14 +41,14 @@ export function StatCard({
           <Icon size={17} className={iconColor} />
         </div>
       </div>
-      <div className="text-2xl font-bold text-foreground mb-2" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+      <div className="text-2xl font-bold text-foreground mb-2">
         {displayValue}
       </div>
       <div className="flex items-end justify-between gap-2">
         {change !== undefined ? (
           <div className={cn(
             "flex items-center gap-1 text-xs font-medium",
-            isPositive ? "text-emerald-500" : isNeutral ? "text-muted-foreground" : "text-red-500"
+            isPositive ? "text-positive" : isNeutral ? "text-muted-foreground" : "text-negative"
           )}>
             <TrendIcon size={13} />
             <span>{isNeutral ? "No change" : `${Math.abs(change).toFixed(1)}% vs last month`}</span>

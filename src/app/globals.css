@@ -2,76 +2,110 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Palette: neutral slate ground, one deep indigo accent.
+ *
+ * Colour is expressed through these tokens only. Components should not
+ * reach for Tailwind's named palette (sky-500, emerald-600, …) — that is
+ * how the theme drifted last time. Use `primary`, `positive`, `negative`,
+ * `warning`, `neutral` and the `chart-*` ramp instead.
+ */
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 224 71.4% 4.1%;
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 200 98% 39%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 243 60% 48%;
     --primary-foreground: 210 20% 98%;
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
-    --accent: 220 14.3% 95.9%;
-    --accent-foreground: 220.9 39.3% 11%;
-    --destructive: 0 84.2% 60.2%;
+    --secondary: 214 20% 95%;
+    --secondary-foreground: 222 47% 15%;
+    --muted: 214 20% 95%;
+    --muted-foreground: 215 16% 44%;
+    --accent: 214 20% 95%;
+    --accent-foreground: 222 47% 15%;
+    --destructive: 0 65% 46%;
     --destructive-foreground: 210 20% 98%;
-    --border: 220 13% 88%;
-    --input: 220 13% 88%;
-    --ring: 199 89% 48%;
+    --border: 214 20% 89%;
+    --input: 214 20% 89%;
+    --ring: 243 60% 48%;
     --radius: 0.625rem;
 
-    --chart-1: 199 89% 48%;
-    --chart-2: 172 66% 50%;
-    --chart-3: 36 96% 55%;
-    --chart-4: 322 65% 55%;
-    --chart-5: 15 80% 57%;
+    /* Semantic status. Each one is legible on `background` and on `card`,
+       and is also used at low alpha as a pill fill. */
+    --positive: 158 55% 30%;
+    --positive-foreground: 210 20% 98%;
+    --negative: 0 65% 44%;
+    --negative-foreground: 210 20% 98%;
+    --warning: 32 75% 36%;
+    --warning-foreground: 210 20% 98%;
+    --neutral: 215 16% 42%;
+    --neutral-foreground: 210 20% 98%;
 
-    /* Light mode sidebar — white panel with border */
+    /* One indigo ramp plus a single slate contrast tone. Series colour
+       should encode order, not category. */
+    --chart-1: 243 60% 48%;
+    --chart-2: 243 48% 62%;
+    --chart-3: 243 38% 74%;
+    --chart-4: 215 20% 58%;
+    --chart-5: 215 14% 74%;
+
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 224 71.4% 4.1%;
-    --sidebar-primary: 199 89% 48%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 243 60% 48%;
     --sidebar-primary-foreground: 210 20% 98%;
-    --sidebar-accent: 220 14.3% 95.9%;
-    --sidebar-accent-foreground: 220.9 39.3% 11%;
-    --sidebar-border: 220 13% 88%;
-    --sidebar-ring: 199 89% 48%;
+    --sidebar-accent: 214 20% 95%;
+    --sidebar-accent-foreground: 222 47% 15%;
+    --sidebar-border: 214 20% 89%;
+    --sidebar-ring: 243 60% 48%;
   }
 
   .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 6%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 6%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 199 89% 55%;
-    --primary-foreground: 224 71.4% 4.1%;
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --background: 222 44% 8%;
+    --foreground: 210 20% 96%;
+    --card: 222 42% 11%;
+    --card-foreground: 210 20% 96%;
+    --popover: 222 42% 11%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 243 68% 70%;
+    --primary-foreground: 222 47% 10%;
+    --secondary: 217 28% 18%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 217 28% 18%;
+    --muted-foreground: 215 18% 66%;
+    --accent: 217 28% 18%;
+    --accent-foreground: 210 20% 96%;
+    --destructive: 0 62% 56%;
     --destructive-foreground: 210 20% 98%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 199 89% 55%;
+    --border: 217 26% 21%;
+    --input: 217 26% 21%;
+    --ring: 243 68% 70%;
 
-    /* Dark mode sidebar */
-    --sidebar-background: 224 71.4% 2.5%;
-    --sidebar-foreground: 213 31% 91%;
-    --sidebar-primary: 199 89% 48%;
-    --sidebar-primary-foreground: 210 20% 98%;
-    --sidebar-accent: 224 71.4% 8%;
-    --sidebar-accent-foreground: 213 31% 91%;
-    --sidebar-border: 224 71.4% 10%;
-    --sidebar-ring: 199 89% 48%;
+    --positive: 158 48% 52%;
+    --positive-foreground: 222 47% 10%;
+    --negative: 0 62% 62%;
+    --negative-foreground: 222 47% 10%;
+    --warning: 36 76% 58%;
+    --warning-foreground: 222 47% 10%;
+    --neutral: 215 18% 66%;
+    --neutral-foreground: 222 47% 10%;
+
+    --chart-1: 243 68% 70%;
+    --chart-2: 243 52% 58%;
+    --chart-3: 243 38% 47%;
+    --chart-4: 215 20% 62%;
+    --chart-5: 215 14% 44%;
+
+    --sidebar-background: 222 46% 6%;
+    --sidebar-foreground: 210 18% 88%;
+    --sidebar-primary: 243 68% 70%;
+    --sidebar-primary-foreground: 222 47% 10%;
+    --sidebar-accent: 217 28% 15%;
+    --sidebar-accent-foreground: 210 18% 88%;
+    --sidebar-border: 217 26% 18%;
+    --sidebar-ring: 243 68% 70%;
   }
 }
 
@@ -84,11 +118,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: "DM Sans", system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
-  }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: "Bricolage Grotesque", system-ui, sans-serif;
   }
 }
 
@@ -99,18 +129,7 @@
   .animate-delay-400 { animation-delay: 400ms; }
   .animate-delay-500 { animation-delay: 500ms; }
 
-  .glass {
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.1);
-  }
-  .text-gradient {
-    background: linear-gradient(135deg,#0ea5e9,#8b5cf6,#06b6d4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .card-hover { @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5; }
+  .card-hover { @apply transition-colors duration-200 hover:border-foreground/15; }
   .skeleton   { @apply animate-pulse bg-muted rounded; }
 
   ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -120,9 +139,7 @@
 }
 
 @keyframes fadeIn  { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-@keyframes floatY  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
 @keyframes scaleIn { from{opacity:0;transform:scale(.95)} to{opacity:1;transform:scale(1)} }
 
 .animate-fade-in  { animation: fadeIn 0.5s ease-out forwards; }
-.animate-float    { animation: floatY 3s ease-in-out infinite; }
 .animate-scale-in { animation: scaleIn 0.3s ease-out forwards; }

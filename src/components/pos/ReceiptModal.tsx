@@ -115,12 +115,12 @@ export function ReceiptModal({ saleId, saleNumber, currency, onClose }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
-      <div className="relative bg-card border border-border rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
+      <div className="relative bg-card border border-border rounded-2xl w-full max-w-sm shadow-sm overflow-hidden">
 
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
           <div className="flex items-center gap-2">
-            <CheckCircle size={18} className="text-emerald-500" />
+            <CheckCircle size={18} className="text-positive" />
             <span className="text-sm font-bold text-foreground">Sale Complete</span>
           </div>
           <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors">
@@ -172,7 +172,7 @@ export function ReceiptModal({ saleId, saleNumber, currency, onClose }: Props) {
                   <span>Subtotal</span><span>{formatCurrency(sale.subtotal, currency)}</span>
                 </div>
                 {sale.discount_amount > 0 && (
-                  <div className="flex justify-between text-red-500">
+                  <div className="flex justify-between text-negative">
                     <span>Discount</span><span>-{formatCurrency(sale.discount_amount, currency)}</span>
                   </div>
                 )}

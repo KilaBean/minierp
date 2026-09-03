@@ -91,7 +91,7 @@ export function CategoriesClient() {
                 <button
                   onClick={() => handleDelete(cat.id)}
                   disabled={deletingId === cat.id}
-                  className="p-1.5 rounded-lg text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition-all disabled:opacity-40"
+                  className="p-1.5 rounded-lg text-muted-foreground hover:text-negative hover:bg-negative/10 transition-all disabled:opacity-40"
                 >
                   {deletingId === cat.id
                     ? <Loader2 size={14} className="animate-spin" />

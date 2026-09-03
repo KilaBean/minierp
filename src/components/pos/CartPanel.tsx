@@ -120,7 +120,7 @@ export function CartPanel({ currency, taxRate = 0 }: Props) {
               <span>Subtotal</span><span>{formatCurrency(sub, currency)}</span>
             </div>
             {discount > 0 && (
-              <div className="flex justify-between text-red-500">
+              <div className="flex justify-between text-negative">
                 <span>Discount</span><span>-{formatCurrency(discount, currency)}</span>
               </div>
             )}

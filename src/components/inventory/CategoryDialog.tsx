@@ -34,12 +34,12 @@ export function CategoryDialog({ category, onClose }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-sm shadow-2xl">
+      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-sm shadow-sm">
         <div className="flex items-center gap-3 mb-5">
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
             <Tag size={18} className="text-primary" />
           </div>
-          <h3 className="text-base font-bold text-foreground" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+          <h3 className="text-base font-bold text-foreground">
             {isEdit ? "Edit Category" : "New Category"}
           </h3>
         </div>

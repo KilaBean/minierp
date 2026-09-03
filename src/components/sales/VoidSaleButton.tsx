@@ -26,7 +26,7 @@ export function VoidSaleButton({ saleId }: { saleId: string }) {
       <span className="text-xs text-muted-foreground">Void this sale?</span>
       <button onClick={() => setConfirm(false)} className="px-3 py-1.5 text-xs border border-border rounded-lg text-muted-foreground hover:text-foreground transition-all">Cancel</button>
       <button onClick={handleVoid} disabled={pending}
-        className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-red-600 hover:bg-red-500 text-white rounded-lg font-medium transition-all disabled:opacity-60">
+        className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-negative hover:bg-negative/90 text-primary-foreground rounded-lg font-medium transition-all disabled:opacity-60">
         {pending ? <Loader2 size={11} className="animate-spin" /> : <XCircle size={11} />}
         {pending ? "Voiding…" : "Confirm void"}
       </button>
@@ -35,7 +35,7 @@ export function VoidSaleButton({ saleId }: { saleId: string }) {
 
   return (
     <button onClick={() => setConfirm(true)}
-      className="flex items-center gap-2 px-4 py-2 text-sm border border-red-500/30 text-red-500 hover:bg-red-500/10 rounded-xl transition-all">
+      className="flex items-center gap-2 px-4 py-2 text-sm border border-negative/30 text-negative hover:bg-negative/10 rounded-xl transition-all">
       <XCircle size={15} /> Void Sale
     </button>
   );

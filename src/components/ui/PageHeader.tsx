@@ -45,7 +45,7 @@ export function PageHeader({ title, subtitle, breadcrumbs, action, stats, classN
               ))}
             </nav>
           )}
-          <h2 className="text-xl font-bold text-foreground truncate" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+          <h2 className="text-xl font-bold text-foreground truncate">
             {title}
           </h2>
           {subtitle && <p className="text-sm text-muted-foreground mt-0.5 truncate">{subtitle}</p>}

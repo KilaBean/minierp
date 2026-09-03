@@ -21,12 +21,11 @@ export function Pricing() {
     <section id="pricing" className="py-24 px-4 relative">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-300 text-xs font-medium mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-medium mb-4">
             <Zap size={12} />Simple pricing
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4"
-            style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
-            Pricing that grows <span className="text-gradient">with you</span>
+          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
+            Pricing that grows <span className="text-primary">with you</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto mb-8">
             Start free. No credit card required. Upgrade when you&apos;re ready.
@@ -39,7 +38,7 @@ export function Pricing() {
             <button onClick={() => setAnnual(true)}
               className={cn("px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5", annual ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}>
               Annual
-              <span className={cn("text-xs px-1.5 py-0.5 rounded-full font-semibold", annual ? "bg-emerald-600 text-white" : "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400")}>
+              <span className={cn("text-xs px-1.5 py-0.5 rounded-full font-semibold", annual ? "bg-positive text-primary-foreground" : "bg-positive/20 text-positive")}>
                 Save 20%
               </span>
             </button>
@@ -49,14 +48,14 @@ export function Pricing() {
         <div className="grid md:grid-cols-3 gap-5">
           {plans.map((plan) => (
             <div key={plan.name}
-              className={cn("relative rounded-2xl p-6", plan.highlighted ? "bg-sky-600/10 border-2 border-sky-500/50" : "bg-card border border-border")}>
+              className={cn("relative rounded-2xl p-6", plan.highlighted ? "bg-primary/10 border-2 border-primary/50" : "bg-card border border-border")}>
               {plan.badge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-medium">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-medium">
                   {plan.badge}
                 </div>
               )}
               <div className="mb-5">
-                <h3 className="text-lg font-bold text-foreground mb-1" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>{plan.name}</h3>
+                <h3 className="text-lg font-bold text-foreground mb-1">{plan.name}</h3>
                 <p className="text-sm text-muted-foreground">{plan.description}</p>
               </div>
               <div className="mb-6">
@@ -70,13 +69,13 @@ export function Pricing() {
               </div>
               <Link href={plan.href}
                 className={cn("block text-center py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 mb-6",
-                  plan.highlighted ? "bg-sky-600 hover:bg-sky-500 text-white" : "bg-muted hover:bg-muted/80 text-foreground")}>
+                  plan.highlighted ? "bg-primary hover:bg-primary/90 text-primary-foreground" : "bg-muted hover:bg-muted/80 text-foreground")}>
                 {plan.cta}
               </Link>
               <div className="space-y-2.5">
                 {plan.features.map((feature) => (
                   <div key={feature} className="flex items-start gap-2">
-                    <Check size={14} className="text-emerald-500 mt-0.5 flex-shrink-0" />
+                    <Check size={14} className="text-positive mt-0.5 flex-shrink-0" />
                     <span className="text-sm text-muted-foreground">{feature}</span>
                   </div>
                 ))}

@@ -86,7 +86,7 @@ export function ProductFilters({ categories }: Props) {
         className={cn(
           "flex items-center gap-2 px-4 py-2.5 text-sm rounded-xl border transition-all whitespace-nowrap",
           lowStock
-            ? "bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400"
+            ? "bg-warning/15 border-warning/30 text-warning"
             : "bg-background border-border text-muted-foreground hover:text-foreground"
         )}
       >

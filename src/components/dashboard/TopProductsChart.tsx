@@ -4,7 +4,14 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { TopProduct } from "@/types";
 import { formatCurrency, truncate } from "@/lib/utils/index";
 
-const COLORS = ["#0ea5e9","#8b5cf6","#06b6d4","#10b981","#f59e0b"];
+// Ordered ramp: colour encodes rank, not category.
+const COLORS = [
+  "hsl(var(--chart-1))",
+  "hsl(var(--chart-2))",
+  "hsl(var(--chart-3))",
+  "hsl(var(--chart-4))",
+  "hsl(var(--chart-5))",
+];
 
 import type { ChartTooltipProps } from "@/types/charts";
 
@@ -14,9 +21,9 @@ function CustomTooltip({ active, payload, currency }: ChartTooltipProps<TopProdu
   if (!active || !payload?.length) return null;
   const d = payload[0].payload as TopProduct;
   return (
-    <div className="bg-popover border border-border rounded-xl p-3 shadow-xl">
+    <div className="bg-popover border border-border rounded-xl p-3 shadow-sm">
       <p className="text-xs font-medium text-foreground mb-1">{d.product_name}</p>
-      <p className="text-sm font-bold text-sky-500">{formatCurrency(d.revenue, currency)}</p>
+      <p className="text-sm font-bold text-primary">{formatCurrency(d.revenue, currency)}</p>
       <p className="text-xs text-muted-foreground">{d.total_sold} units sold</p>
     </div>
   );

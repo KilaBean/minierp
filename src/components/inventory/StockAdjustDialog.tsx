@@ -12,9 +12,9 @@ interface Props { product: Product | null; onClose: () => void; }
 type AdjustType = "in" | "out" | "adjustment";
 
 const types: { value: AdjustType; label: string; icon: React.ElementType; color: string }[] = [
-  { value: "in",         label: "Add stock",    icon: Plus,      color: "text-emerald-500" },
-  { value: "out",        label: "Remove stock", icon: Minus,     color: "text-red-500"     },
-  { value: "adjustment", label: "Set quantity", icon: RefreshCw, color: "text-sky-500"  },
+  { value: "in",         label: "Add stock",    icon: Plus,      color: "text-positive" },
+  { value: "out",        label: "Remove stock", icon: Minus,     color: "text-negative"     },
+  { value: "adjustment", label: "Set quantity", icon: RefreshCw, color: "text-primary"  },
 ];
 
 export function StockAdjustDialog({ product, onClose }: Props) {
@@ -45,13 +45,13 @@ export function StockAdjustDialog({ product, onClose }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-2xl">
+      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-sm">
         <div className="flex items-center gap-3 mb-5">
           <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center">
             <Package size={18} className="text-muted-foreground" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-foreground" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+            <h3 className="text-base font-bold text-foreground">
               Adjust Stock
             </h3>
             <p className="text-xs text-muted-foreground">{product.name} · Current: {current}</p>
@@ -82,7 +82,7 @@ export function StockAdjustDialog({ product, onClose }: Props) {
         {qty && quantity > 0 && (
           <div className="flex items-center justify-between px-4 py-3 bg-muted/50 rounded-xl mb-4 text-sm">
             <span className="text-muted-foreground">New quantity</span>
-            <span className={cn("font-bold", preview === 0 ? "text-red-500" : preview <= product.low_stock_threshold ? "text-amber-500" : "text-foreground")}>
+            <span className={cn("font-bold", preview === 0 ? "text-negative" : preview <= product.low_stock_threshold ? "text-warning" : "text-foreground")}>
               {current} → {preview}
             </span>
           </div>

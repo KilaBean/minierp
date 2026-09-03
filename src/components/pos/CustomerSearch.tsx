@@ -78,7 +78,7 @@ export function CustomerSearch({ currency }: { currency?: string }) {
       </div>
 
       {open && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-popover border border-border rounded-xl shadow-xl z-50 overflow-hidden">
+        <div className="absolute top-full left-0 right-0 mt-1 bg-popover border border-border rounded-xl shadow-sm z-50 overflow-hidden">
           {results.length > 0 && results.map((c) => (
             <button key={c.id} onClick={() => { setCustomer(c.id, c.name); setQuery(""); setOpen(false); }}
               className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-accent transition-colors text-left">

@@ -37,8 +37,7 @@ export default function ForgotPasswordPage() {
         <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6">
           <Mail size={28} className="text-primary" />
         </div>
-        <h2 className="text-2xl font-bold text-foreground mb-3"
-          style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+        <h2 className="text-2xl font-bold text-foreground mb-3">
           Check your email
         </h2>
         <p className="text-muted-foreground text-sm mb-6">
@@ -59,8 +58,7 @@ export default function ForgotPasswordPage() {
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
           <ArrowLeft size={14} /> Back to sign in
         </Link>
-        <h1 className="text-2xl font-bold text-foreground mb-2"
-          style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+        <h1 className="text-2xl font-bold text-foreground mb-2">
           Reset your password
         </h1>
         <p className="text-muted-foreground text-sm">

@@ -37,10 +37,10 @@ export default function RegisterPage() {
   if (done) {
     return (
       <div className="text-center">
-        <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mx-auto mb-6">
-          <CheckCircle size={32} className="text-emerald-500" />
+        <div className="w-16 h-16 rounded-full bg-positive/15 border border-positive/30 flex items-center justify-center mx-auto mb-6">
+          <CheckCircle size={32} className="text-positive" />
         </div>
-        <h2 className="text-2xl font-bold text-foreground mb-3" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+        <h2 className="text-2xl font-bold text-foreground mb-3">
           Account created!
         </h2>
         <p className="text-muted-foreground text-sm mb-6">
@@ -57,7 +57,7 @@ export default function RegisterPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-foreground mb-2" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+        <h1 className="text-2xl font-bold text-foreground mb-2">
           Create your account
         </h1>
         <p className="text-muted-foreground text-sm">Set up MiniERP for your business in minutes. Free forever.</p>

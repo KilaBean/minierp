@@ -12,9 +12,9 @@ import { SalePrintButtons } from "@/components/sales/SalePrintButtons";
 interface Props { params: Promise<{ id: string }> }
 
 const statusColors: Record<string, string> = {
-  completed: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
-  pending:   "bg-amber-500/15 text-amber-600 dark:text-amber-400",
-  cancelled: "bg-red-500/15 text-red-500",
+  completed: "bg-positive/15 text-positive",
+  pending:   "bg-warning/15 text-warning",
+  cancelled: "bg-negative/15 text-negative",
   refunded:  "bg-muted text-muted-foreground",
 };
 
@@ -47,7 +47,7 @@ export default async function SaleDetailPage({ params }: Props) {
         <div className="flex items-start justify-between mb-4">
           <div>
             <p className="text-xs text-muted-foreground mb-1">Sale Number</p>
-            <h2 className="text-2xl font-bold text-foreground font-mono" style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+            <h2 className="text-2xl font-bold text-foreground font-mono">
               {sale.sale_number}
             </h2>
           </div>
@@ -81,7 +81,7 @@ export default async function SaleDetailPage({ params }: Props) {
                 <td className="px-4 py-3 text-sm text-muted-foreground font-mono">{item.products?.sku ?? "—"}</td>
                 <td className="px-4 py-3 text-sm text-foreground">{item.quantity}</td>
                 <td className="px-4 py-3 text-sm text-foreground">{formatCurrency(item.unit_price, currency)}</td>
-                <td className="px-4 py-3 text-sm text-red-500">{item.discount_amount > 0 ? `-${formatCurrency(item.discount_amount, currency)}` : "—"}</td>
+                <td className="px-4 py-3 text-sm text-negative">{item.discount_amount > 0 ? `-${formatCurrency(item.discount_amount, currency)}` : "—"}</td>
                 <td className="px-4 py-3 text-sm font-semibold text-foreground">{formatCurrency(item.total_price, currency)}</td>
               </tr>
             ))}
@@ -97,7 +97,7 @@ export default async function SaleDetailPage({ params }: Props) {
           ].filter((r) => r.show).map((r) => (
             <div key={r.label} className="flex justify-between text-sm text-muted-foreground">
               <span>{r.label}</span>
-              <span className={r.val < 0 ? "text-red-500" : ""}>{r.val < 0 ? `-${formatCurrency(Math.abs(r.val), currency)}` : formatCurrency(r.val, currency)}</span>
+              <span className={r.val < 0 ? "text-negative" : ""}>{r.val < 0 ? `-${formatCurrency(Math.abs(r.val), currency)}` : formatCurrency(r.val, currency)}</span>
             </div>
           ))}
           <div className="flex justify-between text-base font-bold text-foreground pt-2 border-t border-border">

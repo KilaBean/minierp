@@ -34,12 +34,11 @@ export function DeleteProductDialog({ productId, productName, onClose }: Props) 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-sm shadow-2xl">
-        <div className="w-12 h-12 rounded-2xl bg-red-500/15 flex items-center justify-center mx-auto mb-4">
-          <Trash2 size={22} className="text-red-500" />
+      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-sm shadow-sm">
+        <div className="w-12 h-12 rounded-2xl bg-negative/15 flex items-center justify-center mx-auto mb-4">
+          <Trash2 size={22} className="text-negative" />
         </div>
-        <h3 className="text-base font-bold text-foreground text-center mb-2"
-          style={{ fontFamily: "Bricolage Grotesque, sans-serif" }}>
+        <h3 className="text-base font-bold text-foreground text-center mb-2">
           Delete Product
         </h3>
         <p className="text-sm text-muted-foreground text-center mb-6">
@@ -54,7 +53,7 @@ export function DeleteProductDialog({ productId, productName, onClose }: Props) 
             Cancel
           </button>
           <button onClick={handleDelete} disabled={pending}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-red-600 hover:bg-red-500 text-white rounded-xl font-medium transition-all disabled:opacity-60">
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-negative hover:bg-negative/90 text-primary-foreground rounded-xl font-medium transition-all disabled:opacity-60">
             {pending ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
             {pending ? "Deleting…" : "Delete"}
           </button>
