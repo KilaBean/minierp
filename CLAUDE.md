@@ -199,6 +199,19 @@ NEXT_PUBLIC_APP_NAME=
   green, `chart-2`–`chart-5` a blue-to-slate ramp. No rainbow palettes.
 - One type family (DM Sans, loaded via `next/font`). No display face.
 
+### Density
+The app is dense; the marketing pages are not. Keep that split.
+
+- Radius comes from `--radius` (6px). Cards use `rounded-lg` (6px), controls
+  `rounded-md` (4px), pills and avatars `rounded-full`. Do not reintroduce
+  `rounded-xl` / `rounded-2xl`.
+- Table cells are `px-3 py-2`, which lands rows at ~41px. Card bodies are
+  `p-4`, card headers `px-4 py-2.5`.
+- Data surfaces sit flat: no `hover:shadow-*`, no `hover:-translate-y-*`.
+  Only the border reacts, via `.card-hover`. Marketing cards may still lift.
+- `src/components/landing/**` keeps its generous spacing deliberately —
+  apply density changes to app surfaces only.
+
 ### Currency & Formatting
 - Always use `formatCurrency(amount, currency)` from `src/lib/utils/index.ts`
 - Business currency is stored in `businesses.currency`. On the server read it

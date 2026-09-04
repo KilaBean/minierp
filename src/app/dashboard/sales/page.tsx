@@ -51,14 +51,14 @@ export default async function SalesPage({ searchParams }: PageProps) {
   ]);
 
   return (
-    <div className="max-w-7xl mx-auto space-y-5">
+    <div className="max-w-7xl mx-auto space-y-4">
       <PageHeader
         title="Sales"
         subtitle={`${total} transaction${total !== 1 ? "s" : ""}`}
         action={
           <Link
             href="/dashboard/pos"
-            className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all"
           >
             <ShoppingCart size={15} /> New Sale
           </Link>

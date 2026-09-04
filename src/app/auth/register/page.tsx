@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { signUp } from "@/lib/actions/auth";
 import { registerSchema, RegisterFormData } from "@/lib/validations";
 
-const inputCls = "w-full px-4 py-3 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
+const inputCls = "w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -37,17 +37,17 @@ export default function RegisterPage() {
   if (done) {
     return (
       <div className="text-center">
-        <div className="w-16 h-16 rounded-full bg-positive/15 border border-positive/30 flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 rounded-full bg-positive/15 border border-positive/30 flex items-center justify-center mx-auto mb-4">
           <CheckCircle size={32} className="text-positive" />
         </div>
         <h2 className="text-2xl font-bold text-foreground mb-3">
           Account created!
         </h2>
-        <p className="text-muted-foreground text-sm mb-6">
+        <p className="text-muted-foreground text-sm mb-4">
           Check your email to verify your account, then sign in to get started.
         </p>
         <button onClick={() => router.push("/auth/login")}
-          className="w-full py-3 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold text-sm transition-all">
+          className="w-full py-3 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold text-sm transition-all">
           Go to sign in
         </button>
       </div>
@@ -101,7 +101,7 @@ export default function RegisterPage() {
         </div>
 
         <button type="submit" disabled={isPending}
-          className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 mt-2">
+          className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground rounded-md font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 mt-2">
           {isPending && <Loader2 size={16} className="animate-spin" />}
           {isPending ? "Creating account…" : "Create free account"}
         </button>

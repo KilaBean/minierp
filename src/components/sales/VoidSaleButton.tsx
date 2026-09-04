@@ -35,7 +35,7 @@ export function VoidSaleButton({ saleId }: { saleId: string }) {
 
   return (
     <button onClick={() => setConfirm(true)}
-      className="flex items-center gap-2 px-4 py-2 text-sm border border-negative/30 text-negative hover:bg-negative/10 rounded-xl transition-all">
+      className="flex items-center gap-2 px-4 py-2 text-sm border border-negative/30 text-negative hover:bg-negative/10 rounded-md transition-all">
       <XCircle size={15} /> Void Sale
     </button>
   );

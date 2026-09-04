@@ -60,7 +60,7 @@ export function SalesTable({ data, total, page, totalPages, currency = "USD", so
 
   if (data.length === 0) {
     return (
-      <div className="bg-card border border-border rounded-2xl">
+      <div className="bg-card border border-border rounded-lg">
         <EmptyState
           icon={ShoppingCart}
           title="No sales found"
@@ -71,19 +71,19 @@ export function SalesTable({ data, total, page, totalPages, currency = "USD", so
   }
 
   return (
-    <div className="bg-card border border-border rounded-2xl overflow-hidden">
+    <div className="bg-card border border-border rounded-lg overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
             <tr className="border-b border-border bg-muted/30">
               {["Sale #","Customer","Items","Payment"].map((h) => (
-                <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">{h}</th>
+                <th key={h} className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">{h}</th>
               ))}
-              <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              <th className="px-3 py-2 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 <button onClick={() => toggleSort("total_amount")} className="flex items-center gap-1 ml-auto hover:text-foreground transition-colors">Total <SortIcon col="total_amount" sort={sort} dir={dir} /></button>
               </th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Status</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Status</th>
+              <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 <button onClick={() => toggleSort("created_at")} className="flex items-center gap-1 hover:text-foreground transition-colors">Date <SortIcon col="created_at" sort={sort} dir={dir} /></button>
               </th>
             </tr>
@@ -93,22 +93,22 @@ export function SalesTable({ data, total, page, totalPages, currency = "USD", so
               <tr key={sale.id}
                 onClick={() => router.push(`/dashboard/sales/${sale.id}`)}
                 className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors cursor-pointer">
-                <td className="px-4 py-3 text-sm font-mono font-medium text-foreground">{sale.sale_number}</td>
-                <td className="px-4 py-3 text-sm text-foreground">{sale.customers?.name ?? <span className="text-muted-foreground">Walk-in</span>}</td>
-                <td className="px-4 py-3 text-sm text-muted-foreground tabular-nums">{sale.sale_items?.length ?? "—"}</td>
-                <td className="px-4 py-3 text-sm text-muted-foreground capitalize">{paymentLabels[sale.payment_method] ?? sale.payment_method}</td>
-                <td className="px-4 py-3 text-sm font-semibold text-foreground text-right tabular-nums">{formatCurrency(sale.total_amount, currency)}</td>
-                <td className="px-4 py-3">
+                <td className="px-3 py-2 text-sm font-mono font-medium text-foreground">{sale.sale_number}</td>
+                <td className="px-3 py-2 text-sm text-foreground">{sale.customers?.name ?? <span className="text-muted-foreground">Walk-in</span>}</td>
+                <td className="px-3 py-2 text-sm text-muted-foreground tabular-nums">{sale.sale_items?.length ?? "—"}</td>
+                <td className="px-3 py-2 text-sm text-muted-foreground capitalize">{paymentLabels[sale.payment_method] ?? sale.payment_method}</td>
+                <td className="px-3 py-2 text-sm font-semibold text-foreground text-right tabular-nums">{formatCurrency(sale.total_amount, currency)}</td>
+                <td className="px-3 py-2">
                   <StatusPill label={sale.status} tone={statusTones[sale.status] ?? "success"} />
                 </td>
-                <td className="px-4 py-3 text-sm text-muted-foreground whitespace-nowrap">{formatDateTime(sale.created_at)}</td>
+                <td className="px-3 py-2 text-sm text-muted-foreground whitespace-nowrap">{formatDateTime(sale.created_at)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       {totalPages > 1 && (
-        <div className="flex items-center justify-between px-4 py-3 border-t border-border">
+        <div className="flex items-center justify-between px-3 py-2 border-t border-border">
           <span className="text-xs text-muted-foreground">{total} sale{total !== 1 ? "s" : ""}</span>
           <div className="flex items-center gap-2">
             <button onClick={() => changePage(page - 1)} disabled={page <= 1}

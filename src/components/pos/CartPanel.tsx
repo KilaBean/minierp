@@ -30,7 +30,7 @@ export function CartPanel({ currency, taxRate = 0 }: Props) {
   return (
     <div className="flex flex-col h-full bg-card border-l border-border">
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-border">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-border">
         <div className="flex items-center gap-2">
           <ShoppingCart size={17} className="text-primary" />
           <span className="text-sm font-semibold text-foreground">Cart</span>
@@ -49,12 +49,12 @@ export function CartPanel({ currency, taxRate = 0 }: Props) {
       </div>
 
       {/* Customer */}
-      <div className="px-5 py-3 border-b border-border">
+      <div className="px-4 py-2 border-b border-border">
         <CustomerSearch currency={currency} />
       </div>
 
       {/* Items */}
-      <div className="flex-1 overflow-y-auto px-5 py-3 space-y-3">
+      <div className="flex-1 overflow-y-auto px-4 py-2 space-y-3">
         {items.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <ShoppingCart size={32} className="text-muted-foreground/20 mb-3" />
@@ -63,7 +63,7 @@ export function CartPanel({ currency, taxRate = 0 }: Props) {
           </div>
         ) : (
           items.map((item) => (
-            <div key={item.product.id} className="bg-background border border-border rounded-xl p-3">
+            <div key={item.product.id} className="bg-background border border-border rounded-md p-3">
               <div className="flex items-start justify-between gap-2 mb-2">
                 <p className="text-sm font-medium text-foreground line-clamp-1 flex-1">{item.product.name}</p>
                 <button onClick={() => removeItem(item.product.id)}
@@ -104,7 +104,7 @@ export function CartPanel({ currency, taxRate = 0 }: Props) {
 
       {/* Summary + checkout */}
       {items.length > 0 && (
-        <div className="border-t border-border px-5 py-4 space-y-3">
+        <div className="border-t border-border px-4 py-2.5 space-y-3">
           {/* Order discount */}
           <div className="flex items-center gap-3">
             <span className="text-xs text-muted-foreground flex-1">Order discount</span>

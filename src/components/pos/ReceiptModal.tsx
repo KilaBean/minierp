@@ -115,10 +115,10 @@ export function ReceiptModal({ saleId, saleNumber, currency, onClose }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
-      <div className="relative bg-card border border-border rounded-2xl w-full max-w-sm shadow-sm overflow-hidden">
+      <div className="relative bg-card border border-border rounded-lg w-full max-w-sm shadow-sm overflow-hidden">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-border">
+        <div className="flex items-center justify-between px-4 py-2.5 border-b border-border">
           <div className="flex items-center gap-2">
             <CheckCircle size={18} className="text-positive" />
             <span className="text-sm font-bold text-foreground">Sale Complete</span>
@@ -135,7 +135,7 @@ export function ReceiptModal({ saleId, saleNumber, currency, onClose }: Props) {
         ) : sale ? (
           <>
             {/* On-screen receipt */}
-            <div className="px-5 py-4 space-y-4">
+            <div className="px-4 py-2.5 space-y-4">
               <div className="text-center">
                 <p className="text-xs text-muted-foreground">{saleNumber}</p>
                 <p className="text-xs text-muted-foreground">{formatDateTime(sale.created_at)}</p>
@@ -198,11 +198,11 @@ export function ReceiptModal({ saleId, saleNumber, currency, onClose }: Props) {
             {/* Actions */}
             <div className="flex gap-3 px-5 pb-5">
               <button onClick={handlePrint}
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 border border-border rounded-xl text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-all">
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 border border-border rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-all">
                 <Printer size={15} /> Print receipt
               </button>
               <button onClick={onClose}
-                className="flex-1 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl text-sm font-semibold transition-all">
+                className="flex-1 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md text-sm font-semibold transition-all">
                 New Sale
               </button>
             </div>

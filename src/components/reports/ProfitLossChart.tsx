@@ -11,7 +11,7 @@ interface Props { data: DataPoint[]; currency?: string; }
 function CustomTooltip({ active, payload, label, currency }: ChartTooltipProps<DataPoint> & { currency?: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-popover border border-border rounded-xl p-3 shadow-sm min-w-[160px]">
+    <div className="bg-popover border border-border rounded-md p-3 shadow-sm min-w-[160px]">
       <p className="text-xs font-semibold text-foreground mb-2">{label}</p>
       {payload.map((p: TooltipPayloadEntry<DataPoint>) => (
         <div key={p.dataKey} className="flex items-center justify-between gap-4 text-xs mb-0.5">
@@ -32,8 +32,8 @@ export function ProfitLossChart({ data, currency = "USD" }: Props) {
   const hasData = data.some((d) => d.revenue > 0 || d.expense > 0);
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-5">
-      <div className="mb-6">
+    <div className="bg-card border border-border rounded-lg p-4">
+      <div className="mb-4">
         <h3 className="text-sm font-semibold text-foreground">Profit & Loss</h3>
         <p className="text-xs text-muted-foreground mt-0.5">Last 6 months — Revenue vs Expenses vs Profit</p>
       </div>

@@ -124,7 +124,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const range = (VALID_RANGES.includes(sp.range as DashboardRange) ? sp.range : "month") as DashboardRange;
 
   return (
-    <div className="space-y-5 max-w-7xl mx-auto">
+    <div className="space-y-4 max-w-7xl mx-auto">
       <PageHeader
         title="Overview"
         subtitle={new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}

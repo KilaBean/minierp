@@ -110,9 +110,9 @@ export function NotificationBell({ businessId }: { businessId: string }) {
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-80 bg-popover border border-border rounded-2xl shadow-sm z-50 overflow-hidden">
+        <div className="absolute right-0 top-full mt-2 w-80 bg-popover border border-border rounded-lg shadow-sm z-50 overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-border">
+          <div className="flex items-center justify-between px-3 py-2 border-b border-border">
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold text-foreground">Notifications</span>
               {unreadCount > 0 && (
@@ -146,7 +146,7 @@ export function NotificationBell({ businessId }: { businessId: string }) {
               <div className="py-8 space-y-3 px-4">
                 {Array.from({ length: 3 }).map((_, i) => (
                   <div key={i} className="flex gap-3 animate-pulse">
-                    <div className="w-8 h-8 bg-muted rounded-xl flex-shrink-0" />
+                    <div className="w-8 h-8 bg-muted rounded-md flex-shrink-0" />
                     <div className="flex-1">
                       <div className="h-3 w-32 bg-muted rounded mb-1.5" />
                       <div className="h-2.5 w-48 bg-muted/60 rounded" />
@@ -167,13 +167,13 @@ export function NotificationBell({ businessId }: { businessId: string }) {
                     key={n.id}
                     onClick={() => handleClick(n)}
                     className={cn(
-                      "flex items-start gap-3 px-4 py-3 border-b border-border last:border-0 transition-colors group",
+                      "flex items-start gap-3 px-3 py-2 border-b border-border last:border-0 transition-colors group",
                       n.link ? "cursor-pointer hover:bg-accent" : "cursor-default",
                       !n.read && "bg-primary/5"
                     )}
                   >
                     {/* Icon */}
-                    <div className={cn("w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5", cfg.bg)}>
+                    <div className={cn("w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5", cfg.bg)}>
                       <cfg.icon size={15} className={cfg.color} />
                     </div>
 

@@ -26,8 +26,8 @@ export function TopProductsReport({ data, currency = "USD" }: Props) {
   const maxRevenue = data[0]?.revenue ?? 1;
 
   return (
-    <div className="bg-card border border-border rounded-2xl overflow-hidden">
-      <div className="px-5 py-4 border-b border-border">
+    <div className="bg-card border border-border rounded-lg overflow-hidden">
+      <div className="px-4 py-2.5 border-b border-border">
         <h3 className="text-sm font-semibold text-foreground">Top Products by Revenue</h3>
         <p className="text-xs text-muted-foreground mt-0.5">All time</p>
       </div>
@@ -37,7 +37,7 @@ export function TopProductsReport({ data, currency = "USD" }: Props) {
       ) : (
         <div className="divide-y divide-border">
           {data.map((row, i) => (
-            <div key={row.product_id} className="px-5 py-4 hover:bg-muted/20 transition-colors">
+            <div key={row.product_id} className="px-4 py-2.5 hover:bg-muted/20 transition-colors">
               <div className="flex items-start gap-4">
                 {/* Rank */}
                 <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5"

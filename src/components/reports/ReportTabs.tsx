@@ -38,7 +38,7 @@ export function ReportTabs({ salesDaily, salesMonthly, profitLoss, topProducts, 
   return (
     <div>
       {/* Tab bar */}
-      <div className="flex items-center gap-1 p-1 bg-muted rounded-xl mb-5 w-fit">
+      <div className="flex items-center gap-1 p-1 bg-muted rounded-md mb-4 w-fit">
         {tabs.map((tab) => (
           <button key={tab.id} onClick={() => setActive(tab.id)}
             className={cn(

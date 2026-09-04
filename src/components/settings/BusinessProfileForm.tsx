@@ -59,13 +59,13 @@ export function BusinessProfileForm({ business }: { business: Business }) {
     } finally { setPending(false); }
   }
 
-  const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
+  const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-      <div className="bg-card border border-border rounded-2xl p-5 space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <div className="bg-card border border-border rounded-lg p-4 space-y-4">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-md bg-primary/10 flex items-center justify-center">
             <Building2 size={17} className="text-primary" />
           </div>
           <div>
@@ -96,7 +96,7 @@ export function BusinessProfileForm({ business }: { business: Business }) {
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded-2xl p-5 space-y-4">
+      <div className="bg-card border border-border rounded-lg p-4 space-y-4">
         <div className="mb-2">
           <h3 className="text-sm font-semibold text-foreground">Financial Settings</h3>
           <p className="text-xs text-muted-foreground">Currency and tax configuration</p>
@@ -123,7 +123,7 @@ export function BusinessProfileForm({ business }: { business: Business }) {
 
       <div className="flex justify-end">
         <button type="submit" disabled={pending}
-          className="flex items-center gap-2 px-6 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-xl transition-all disabled:opacity-60 shadow-sm">
+          className="flex items-center gap-2 px-6 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-all disabled:opacity-60 shadow-sm">
           {pending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
           {pending ? "Saving…" : "Save settings"}
         </button>

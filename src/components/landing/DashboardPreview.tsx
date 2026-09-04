@@ -21,14 +21,14 @@ function DashboardMockup() {
           { label: "Profit",   val: "$16,320", color: "text-foreground" },
           { label: "Orders",   val: "342",     color: "text-foreground" },
         ].map((s) => (
-          <div key={s.label} className="bg-background rounded-xl p-3 border border-border">
+          <div key={s.label} className="bg-background rounded-md p-3 border border-border">
             <div className="text-muted-foreground text-xs mb-1">{s.label}</div>
             <div className={`text-foreground font-bold text-sm md:text-base ${s.color}`}>{s.val}</div>
           </div>
         ))}
       </div>
       <div className="grid md:grid-cols-3 gap-3">
-        <div className="md:col-span-2 bg-background rounded-xl border border-border p-4">
+        <div className="md:col-span-2 bg-background rounded-md border border-border p-4">
           <div className="text-xs text-muted-foreground mb-3">Revenue (30 days)</div>
           <div className="flex items-end gap-1 h-28">
             {[35,55,40,70,50,80,65,90,60,75,85,70,95,80,100].map((h, i) => (
@@ -37,7 +37,7 @@ function DashboardMockup() {
             ))}
           </div>
         </div>
-        <div className="bg-background rounded-xl border border-border p-4">
+        <div className="bg-background rounded-md border border-border p-4">
           <div className="text-xs text-muted-foreground mb-3 flex items-center gap-1">
             <AlertTriangle size={11} className="text-warning" /> Low Stock
           </div>
@@ -62,7 +62,7 @@ function InventoryMockup() {
         <div className="h-6 w-40 bg-muted rounded" />
         <div className="h-7 w-24 bg-primary/60 rounded-lg text-xs text-primary-foreground/60 flex items-center justify-center">+ Add Product</div>
       </div>
-      <div className="bg-background rounded-xl border border-border overflow-hidden">
+      <div className="bg-background rounded-md border border-border overflow-hidden">
         <div className="flex text-xs text-muted-foreground px-4 py-2 border-b border-border">
           <span className="flex-1">Product</span><span className="w-20 text-right">Stock</span><span className="w-24 text-right">Price</span><span className="w-20 text-right">Status</span>
         </div>
@@ -95,7 +95,7 @@ function POSMockup() {
         <div className="text-xs text-muted-foreground mb-3">Products</div>
         <div className="grid grid-cols-2 gap-2">
           {[{ name: "Coffee", price: "$4.50" },{ name: "Tea", price: "$3.00" },{ name: "Muffin", price: "$3.50" },{ name: "Sandwich", price: "$7.00" }].map((p) => (
-            <div key={p.name} className="bg-background border border-border rounded-xl p-3 cursor-pointer hover:border-primary/40 transition-colors">
+            <div key={p.name} className="bg-background border border-border rounded-md p-3 cursor-pointer hover:border-primary/40 transition-colors">
               <div className="w-8 h-8 rounded-lg bg-primary/10 mb-2" />
               <div className="text-xs text-foreground">{p.name}</div>
               <div className="text-xs text-primary font-medium">{p.price}</div>
@@ -103,7 +103,7 @@ function POSMockup() {
           ))}
         </div>
       </div>
-      <div className="bg-background rounded-xl border border-border p-4">
+      <div className="bg-background rounded-md border border-border p-4">
         <div className="text-xs text-muted-foreground mb-3">Current Order</div>
         <div className="space-y-2 mb-4">
           {[{ name: "Coffee x2", price: "$9.00" },{ name: "Muffin x1", price: "$3.50" }].map((i) => (
@@ -115,7 +115,7 @@ function POSMockup() {
         <div className="border-t border-border pt-3 mb-4">
           <div className="flex justify-between text-sm font-bold text-foreground"><span>Total</span><span>$12.50</span></div>
         </div>
-        <div className="bg-primary rounded-xl py-2.5 text-xs text-primary-foreground text-center font-medium">Charge $12.50</div>
+        <div className="bg-primary rounded-md py-2.5 text-xs text-primary-foreground text-center font-medium">Charge $12.50</div>
       </div>
     </div>
   );
@@ -126,13 +126,13 @@ function CustomersMockup() {
     <div className="p-5">
       <div className="grid grid-cols-3 gap-3 mb-4">
         {[{ label: "Total", val: "1,240" },{ label: "New (30d)", val: "48" },{ label: "Returning", val: "73%" }].map((s) => (
-          <div key={s.label} className="bg-background rounded-xl p-3 border border-border text-center">
+          <div key={s.label} className="bg-background rounded-md p-3 border border-border text-center">
             <div className="text-foreground font-bold">{s.val}</div>
             <div className="text-xs text-muted-foreground mt-0.5">{s.label}</div>
           </div>
         ))}
       </div>
-      <div className="bg-background rounded-xl border border-border overflow-hidden">
+      <div className="bg-background rounded-md border border-border overflow-hidden">
         {["Sarah K.","James O.","Amara D.","Chen W."].map((name, i) => (
           <div key={name} className="flex items-center gap-3 px-4 py-3 border-b border-border last:border-0 hover:bg-muted/20 transition-colors">
             <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-xs text-primary-foreground font-bold flex-shrink-0">
@@ -179,14 +179,14 @@ export function DashboardPreview() {
         <div className="flex items-center justify-center gap-2 mb-6 flex-wrap">
           {tabs.map((tab) => (
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-              className={cn("flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200",
+              className={cn("flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium transition-all duration-200",
                 activeTab === tab.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-accent")}>
               <tab.icon size={14} />{tab.label}
             </button>
           ))}
         </div>
 
-        <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm">
+        <div className="rounded-lg border border-border bg-card overflow-hidden shadow-sm">
           <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted/30">
             <div className="flex gap-1.5">
               <div className="w-3 h-3 rounded-full bg-negative/50" />

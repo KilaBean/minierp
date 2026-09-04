@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { signIn } from "@/lib/actions/auth";
 import { loginSchema, LoginFormData } from "@/lib/validations";
 
-const inputCls = "w-full px-4 py-3 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
+const inputCls = "w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
 
 const TIMEOUT_MS = 12000;
 
@@ -63,7 +63,7 @@ export default function LoginPage({ searchParams }: { searchParams?: Promise<{ e
       </div>
 
       {isOffline && (
-        <div className="mb-5 flex items-start gap-3 px-4 py-3 bg-warning/10 border border-warning/30 rounded-xl">
+        <div className="mb-4 flex items-start gap-3 px-3 py-2 bg-warning/10 border border-warning/30 rounded-md">
           <WifiOff size={16} className="text-warning mt-0.5 flex-shrink-0" />
           <div>
             <p className="text-sm font-medium text-warning">Server is waking up</p>
@@ -102,7 +102,7 @@ export default function LoginPage({ searchParams }: { searchParams?: Promise<{ e
         </div>
 
         <button type="submit" disabled={isPending}
-          className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 mt-2">
+          className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground rounded-md font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 mt-2">
           {isPending && <Loader2 size={16} className="animate-spin" />}
           {isPending ? "Signing in…" : "Sign in"}
         </button>

@@ -49,7 +49,7 @@ export function CustomerSearch({ currency }: { currency?: string }) {
 
   if (customer_id) {
     return (
-      <div className="flex items-center gap-2 px-3 py-2 bg-primary/10 border border-primary/20 rounded-xl">
+      <div className="flex items-center gap-2 px-3 py-2 bg-primary/10 border border-primary/20 rounded-md">
         <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
           <User size={12} className="text-primary-foreground" />
         </div>
@@ -70,7 +70,7 @@ export function CustomerSearch({ currency }: { currency?: string }) {
           onChange={(e) => handleSearch(e.target.value)}
           onFocus={() => query && setOpen(true)}
           placeholder="Search customer (optional)…"
-          className="w-full pl-8 pr-4 py-2 text-sm bg-background border border-border rounded-xl
+          className="w-full pl-8 pr-4 py-2 text-sm bg-background border border-border rounded-md
             text-foreground placeholder:text-muted-foreground
             focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all"
         />
@@ -78,7 +78,7 @@ export function CustomerSearch({ currency }: { currency?: string }) {
       </div>
 
       {open && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-popover border border-border rounded-xl shadow-sm z-50 overflow-hidden">
+        <div className="absolute top-full left-0 right-0 mt-1 bg-popover border border-border rounded-md shadow-sm z-50 overflow-hidden">
           {results.length > 0 && results.map((c) => (
             <button key={c.id} onClick={() => { setCustomer(c.id, c.name); setQuery(""); setOpen(false); }}
               className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-accent transition-colors text-left">

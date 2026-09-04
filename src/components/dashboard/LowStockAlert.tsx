@@ -11,8 +11,8 @@ interface LowStockItem {
 
 export function LowStockAlert({ data }: { data: LowStockItem[] }) {
   return (
-    <div className="bg-card border border-border rounded-2xl p-5">
-      <div className="flex items-center justify-between mb-5">
+    <div className="bg-card border border-border rounded-lg p-4">
+      <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <AlertTriangle size={15} className="text-warning" />
           <h3 className="text-sm font-semibold text-foreground">Low Stock</h3>
@@ -68,8 +68,8 @@ export function LowStockAlert({ data }: { data: LowStockItem[] }) {
 
 export function LowStockAlertSkeleton() {
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 animate-pulse">
-      <div className="flex items-center gap-2 mb-5">
+    <div className="bg-card border border-border rounded-lg p-4 animate-pulse">
+      <div className="flex items-center gap-2 mb-4">
         <div className="h-4 w-4 bg-muted rounded" />
         <div className="h-4 w-20 bg-muted rounded" />
       </div>

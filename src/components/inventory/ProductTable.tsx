@@ -42,9 +42,9 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
         const p = row.original;
         return (
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center flex-shrink-0">
+            <div className="w-9 h-9 rounded-md bg-muted flex items-center justify-center flex-shrink-0">
               {p.image_url
-                ? <img src={p.image_url} alt={p.name} className="w-9 h-9 rounded-xl object-cover" />
+                ? <img src={p.image_url} alt={p.name} className="w-9 h-9 rounded-md object-cover" />
                 : <Package size={16} className="text-muted-foreground" />
               }
             </div>
@@ -156,7 +156,7 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
 
   return (
     <>
-      <div className="bg-card border border-border rounded-2xl overflow-hidden">
+      <div className="bg-card border border-border rounded-lg overflow-hidden">
         {/* Table */}
         <div className="overflow-x-auto">
           <table className="w-full">
@@ -164,7 +164,7 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
               {table.getHeaderGroups().map((hg) => (
                 <tr key={hg.id} className="border-b border-border bg-muted/30">
                   {hg.headers.map((header) => (
-                    <th key={header.id} className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                    <th key={header.id} className="text-left px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                       {flexRender(header.column.columnDef.header, header.getContext())}
                     </th>
                   ))}
@@ -186,7 +186,7 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
                 table.getRowModel().rows.map((row) => (
                   <tr key={row.id} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
                     {row.getVisibleCells().map((cell) => (
-                      <td key={cell.id} className="px-4 py-3">
+                      <td key={cell.id} className="px-3 py-2">
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>
                     ))}
@@ -199,7 +199,7 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-between px-4 py-3 border-t border-border">
+          <div className="flex items-center justify-between px-3 py-2 border-t border-border">
             <span className="text-xs text-muted-foreground">
               {total} product{total !== 1 ? "s" : ""}
             </span>

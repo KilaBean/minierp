@@ -34,10 +34,10 @@ export function StatCard({
     : `${prefix}${value.toLocaleString()}${suffix}`;
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 hover:shadow-md transition-all duration-200">
+    <div className="bg-card border border-border rounded-lg p-4 transition-all duration-200">
       <div className="flex items-start justify-between mb-4">
         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{title}</p>
-        <div className={cn("w-9 h-9 rounded-xl flex items-center justify-center", iconBg)}>
+        <div className={cn("w-9 h-9 rounded-md flex items-center justify-center", iconBg)}>
           <Icon size={17} className={iconColor} />
         </div>
       </div>
@@ -64,10 +64,10 @@ export function StatCard({
 
 export function StatCardSkeleton() {
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 animate-pulse">
+    <div className="bg-card border border-border rounded-lg p-4 animate-pulse">
       <div className="flex items-start justify-between mb-4">
         <div className="h-3 w-20 bg-muted rounded" />
-        <div className="w-9 h-9 bg-muted rounded-xl" />
+        <div className="w-9 h-9 bg-muted rounded-md" />
       </div>
       <div className="h-7 w-28 bg-muted rounded mb-2" />
       <div className="h-3 w-36 bg-muted rounded" />

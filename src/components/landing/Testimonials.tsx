@@ -31,7 +31,7 @@ export function Testimonials() {
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
           {testimonials.map((t) => (
             <div key={t.name}
-              className="break-inside-avoid bg-card border border-border rounded-2xl p-6 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
+              className="break-inside-avoid bg-card border border-border rounded-lg p-6 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
               <div className="flex gap-0.5 mb-4">
                 {Array.from({ length: t.rating }).map((_, i) => (
                   <Star key={i} size={14} className="text-warning" fill="currentColor" />

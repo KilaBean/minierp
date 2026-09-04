@@ -68,10 +68,10 @@ export function ReportSummaryCards({ summary, currency = "USD" }: Props) {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
       {cards.map((card) => (
-        <div key={card.title} className="bg-card border border-border rounded-2xl p-5">
+        <div key={card.title} className="bg-card border border-border rounded-lg p-4">
           <div className="flex items-start justify-between mb-3">
             <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{card.title}</p>
-            <div className={cn("w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0", card.iconBg)}>
+            <div className={cn("w-9 h-9 rounded-md flex items-center justify-center flex-shrink-0", card.iconBg)}>
               <card.icon size={17} className={card.iconColor} />
             </div>
           </div>
@@ -89,10 +89,10 @@ export function ReportSummaryCardsSkeleton() {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
       {Array.from({ length: 6 }).map((_, i) => (
-        <div key={i} className="bg-card border border-border rounded-2xl p-5 animate-pulse">
+        <div key={i} className="bg-card border border-border rounded-lg p-4 animate-pulse">
           <div className="flex items-start justify-between mb-3">
             <div className="h-3 w-24 bg-muted rounded" />
-            <div className="w-9 h-9 bg-muted rounded-xl" />
+            <div className="w-9 h-9 bg-muted rounded-md" />
           </div>
           <div className="h-7 w-28 bg-muted rounded mb-1" />
           <div className="h-3 w-20 bg-muted rounded" />

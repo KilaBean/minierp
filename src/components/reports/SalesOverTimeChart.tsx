@@ -19,7 +19,7 @@ function CustomTooltip({ active, payload, label, currency, period }: ChartToolti
     ? period === "daily" ? format(parsed, "MMM d, yyyy") : format(parsed, "MMM yyyy")
     : label;
   return (
-    <div className="bg-popover border border-border rounded-xl p-3 shadow-sm min-w-[140px]">
+    <div className="bg-popover border border-border rounded-md p-3 shadow-sm min-w-[140px]">
       <p className="text-xs text-muted-foreground mb-2">{dateStr}</p>
       <p className="text-sm font-bold text-primary">{formatCurrency(payload[0]?.value ?? 0, currency)}</p>
       {payload[1] && <p className="text-xs text-muted-foreground mt-0.5">{payload[1].value} orders</p>}
@@ -40,8 +40,8 @@ export function SalesOverTimeChart({ daily, monthly, currency = "USD" }: Props) 
   }));
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+    <div className="bg-card border border-border rounded-lg p-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Sales Over Time</h3>
           <p className="text-xs text-muted-foreground mt-0.5">

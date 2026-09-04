@@ -22,7 +22,7 @@ interface Props {
   page: number; categories: ExpenseCategory[]; currency?: string;
 }
 
-const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
+const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
 
 function ExpenseDialog({ expense, categories, onClose }: { expense?: Expense | null; categories: ExpenseCategory[]; onClose: () => void }) {
   const [pending, setPending] = useState(false);
@@ -49,9 +49,9 @@ function ExpenseDialog({ expense, categories, onClose }: { expense?: Expense | n
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-sm">
-        <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-negative/10 flex items-center justify-center">
+      <div className="relative bg-card border border-border rounded-lg p-4 w-full max-w-md shadow-sm">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-10 h-10 rounded-md bg-negative/10 flex items-center justify-center">
             <Receipt size={18} className="text-negative" />
           </div>
           <h3 className="text-base font-bold text-foreground">
@@ -83,9 +83,9 @@ function ExpenseDialog({ expense, categories, onClose }: { expense?: Expense | n
             <textarea name="notes" rows={2} defaultValue={expense?.notes ?? ""} placeholder="Optional notes…"
               className={inputCls + " resize-none"} /></div>
           <div className="flex gap-3 pt-1">
-            <button type="button" onClick={onClose} className="flex-1 px-4 py-2.5 text-sm border border-border rounded-xl text-muted-foreground hover:text-foreground transition-all">Cancel</button>
+            <button type="button" onClick={onClose} className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-all">Cancel</button>
             <button type="submit" disabled={pending}
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-medium disabled:opacity-60 transition-all">
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-medium disabled:opacity-60 transition-all">
               {pending && <Loader2 size={14} className="animate-spin" />}
               {pending ? "Saving…" : expense ? "Save changes" : "Add expense"}
             </button>
@@ -124,13 +124,13 @@ export function ExpensesClient({ initialData, total, totalPages, page, categorie
   const totalAmount = initialData.reduce((s, e) => s + Number(e.amount), 0);
 
   return (
-    <div className="max-w-7xl mx-auto space-y-5">
+    <div className="max-w-7xl mx-auto space-y-4">
       <PageHeader
         title="Expenses"
         subtitle={`${total} expenses · ${formatCurrency(totalAmount, currency)} shown`}
         action={
           <button onClick={() => { setEditing(null); setDialogOpen(true); }}
-            className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold transition-all">
+            className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all">
             <Plus size={15} /> Add Expense
           </button>
         }
@@ -142,17 +142,17 @@ export function ExpensesClient({ initialData, total, totalPages, page, categorie
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input value={search} onChange={(e) => { setSearch(e.target.value); debouncedSearch(e.target.value); }}
             placeholder="Search expenses…"
-            className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
+            className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
         </div>
         <select value={params.get("category_id") ?? ""} onChange={(e) => push("category_id", e.target.value)}
-          className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all">
+          className="px-3 py-2.5 text-sm bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all">
           <option value="">All categories</option>
           {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
         <input type="date" value={params.get("date_from") ?? ""} onChange={(e) => push("date_from", e.target.value)}
-          className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all" />
+          className="px-3 py-2.5 text-sm bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all" />
         <input type="date" value={params.get("date_to") ?? ""} onChange={(e) => push("date_to", e.target.value)}
-          className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all" />
+          className="px-3 py-2.5 text-sm bg-background border border-border rounded-md text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all" />
         {(params.get("search") || params.get("category_id") || params.get("date_from")) && (
           <button onClick={() => { setSearch(""); router.push(pathname); }}
             className="flex items-center gap-1.5 px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -162,12 +162,12 @@ export function ExpensesClient({ initialData, total, totalPages, page, categorie
       </div>
 
       {/* Table */}
-      <div className="bg-card border border-border rounded-2xl overflow-hidden">
+      <div className="bg-card border border-border rounded-lg overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead><tr className="border-b border-border bg-muted/30">
               {["Title","Category","Amount","Date","Notes",""].map((h, i) => (
-                <th key={h} className={`px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider ${i === 2 ? "text-right" : "text-left"}`}>{h}</th>
+                <th key={h} className={`px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider ${i === 2 ? "text-right" : "text-left"}`}>{h}</th>
               ))}
             </tr></thead>
             <tbody>
@@ -179,7 +179,7 @@ export function ExpensesClient({ initialData, total, totalPages, page, categorie
                     description="Record a business expense to track where your money goes."
                     action={
                       <button onClick={() => { setEditing(null); setDialogOpen(true); }}
-                        className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold transition-all">
+                        className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all">
                         <Plus size={15} /> Add Expense
                       </button>
                     }
@@ -187,18 +187,18 @@ export function ExpensesClient({ initialData, total, totalPages, page, categorie
                 </td></tr>
               ) : initialData.map((exp) => (
                 <tr key={exp.id} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
-                  <td className="px-4 py-3 text-sm font-medium text-foreground">{exp.title}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-2 text-sm font-medium text-foreground">{exp.title}</td>
+                  <td className="px-3 py-2">
                     {exp.expense_categories ? (
                       <span className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ background: `${exp.expense_categories.color ?? "#4f46e5"}20`, color: exp.expense_categories.color ?? "#4f46e5" }}>
                         {exp.expense_categories.name}
                       </span>
                     ) : <span className="text-sm text-muted-foreground">—</span>}
                   </td>
-                  <td className="px-4 py-3 text-sm font-semibold text-negative text-right tabular-nums">{formatCurrency(Number(exp.amount), currency)}</td>
-                  <td className="px-4 py-3 text-sm text-muted-foreground whitespace-nowrap">{formatDate(exp.date)}</td>
-                  <td className="px-4 py-3 text-sm text-muted-foreground max-w-[180px] truncate">{exp.notes ?? "—"}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-2 text-sm font-semibold text-negative text-right tabular-nums">{formatCurrency(Number(exp.amount), currency)}</td>
+                  <td className="px-3 py-2 text-sm text-muted-foreground whitespace-nowrap">{formatDate(exp.date)}</td>
+                  <td className="px-3 py-2 text-sm text-muted-foreground max-w-[180px] truncate">{exp.notes ?? "—"}</td>
+                  <td className="px-3 py-2">
                     <div className="flex items-center gap-1">
                       <button onClick={() => { setEditing(exp); setDialogOpen(true); }}
                         className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all">
@@ -216,7 +216,7 @@ export function ExpensesClient({ initialData, total, totalPages, page, categorie
           </table>
         </div>
         {totalPages > 1 && (
-          <div className="flex items-center justify-between px-4 py-3 border-t border-border">
+          <div className="flex items-center justify-between px-3 py-2 border-t border-border">
             <span className="text-xs text-muted-foreground">{total} expenses</span>
             <div className="flex items-center gap-2">
               <button onClick={() => { const sp = new URLSearchParams(params.toString()); sp.set("page", String(page-1)); router.push(`${pathname}?${sp.toString()}`); }} disabled={page <= 1}

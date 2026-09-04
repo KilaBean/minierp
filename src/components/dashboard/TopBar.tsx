@@ -73,7 +73,7 @@ export function TopBar() {
       {/* Center: command-palette search field (md+) */}
       <button
         onClick={openPalette}
-        className="hidden md:flex items-center gap-2 flex-1 max-w-xs h-9 px-3 rounded-xl border border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground transition-all"
+        className="hidden md:flex items-center gap-2 flex-1 max-w-xs h-9 px-3 rounded-md border border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground transition-all"
       >
         <Search size={15} className="flex-shrink-0" />
         <span className="text-sm truncate">Search…</span>

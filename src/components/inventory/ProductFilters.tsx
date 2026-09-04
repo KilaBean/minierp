@@ -49,7 +49,7 @@ export function ProductFilters({ categories }: Props) {
           value={search}
           onChange={(e) => { setSearch(e.target.value); debouncedSearch(e.target.value); }}
           placeholder="Search products or SKU…"
-          className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-xl
+          className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-md
             text-foreground placeholder:text-muted-foreground
             focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all"
         />
@@ -59,7 +59,7 @@ export function ProductFilters({ categories }: Props) {
       <select
         value={activeCategory}
         onChange={(e) => push("category_id", e.target.value)}
-        className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl
+        className="px-3 py-2.5 text-sm bg-background border border-border rounded-md
           text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all"
       >
         <option value="">All categories</option>
@@ -72,7 +72,7 @@ export function ProductFilters({ categories }: Props) {
       <select
         value={activeStatus}
         onChange={(e) => push("status", e.target.value)}
-        className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl
+        className="px-3 py-2.5 text-sm bg-background border border-border rounded-md
           text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all"
       >
         <option value="">All status</option>
@@ -84,7 +84,7 @@ export function ProductFilters({ categories }: Props) {
       <button
         onClick={() => push("low_stock", lowStock ? "" : "true")}
         className={cn(
-          "flex items-center gap-2 px-4 py-2.5 text-sm rounded-xl border transition-all whitespace-nowrap",
+          "flex items-center gap-2 px-4 py-2.5 text-sm rounded-md border transition-all whitespace-nowrap",
           lowStock
             ? "bg-warning/15 border-warning/30 text-warning"
             : "bg-background border-border text-muted-foreground hover:text-foreground"

@@ -36,7 +36,7 @@ export default async function DashboardLayout({
         <TopBar />
         <SidebarOffset>
           <main className="pt-16 min-h-screen">
-            <div className="p-6">{children}</div>
+            <div className="p-4">{children}</div>
           </main>
         </SidebarOffset>
       </div>

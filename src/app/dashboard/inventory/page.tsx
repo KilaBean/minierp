@@ -35,18 +35,18 @@ export default async function InventoryPage({ searchParams }: PageProps) {
   const currency = business?.currency ?? DEFAULT_CURRENCY;
 
   return (
-    <div className="max-w-7xl mx-auto space-y-5">
+    <div className="max-w-7xl mx-auto space-y-4">
       <PageHeader
         title="Inventory"
         subtitle={`${total} product${total !== 1 ? "s" : ""} total`}
         action={
           <>
             <Link href="/dashboard/inventory/categories"
-              className="flex items-center gap-2 px-4 py-2.5 text-sm border border-border rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-all">
+              className="flex items-center gap-2 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-all">
               <Tag size={15} /> Categories
             </Link>
             <Link href="/dashboard/inventory/new"
-              className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold transition-all">
+              className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all">
               <Plus size={15} /> Add Product
             </Link>
           </>

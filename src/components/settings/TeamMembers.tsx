@@ -48,9 +48,9 @@ export function TeamMembers({ members }: { members: Member[] }) {
   }
 
   return (
-    <div className="bg-card border border-border rounded-2xl overflow-hidden">
-      <div className="flex items-center gap-3 px-5 py-4 border-b border-border">
-        <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
+    <div className="bg-card border border-border rounded-lg overflow-hidden">
+      <div className="flex items-center gap-3 px-4 py-2.5 border-b border-border">
+        <div className="w-9 h-9 rounded-md bg-primary/10 flex items-center justify-center">
           <Users size={17} className="text-primary" />
         </div>
         <div>
@@ -65,7 +65,7 @@ export function TeamMembers({ members }: { members: Member[] }) {
           const isPending = pendingId === member.id;
 
           return (
-            <div key={member.id} className="flex items-center gap-4 px-5 py-4 hover:bg-muted/20 transition-colors">
+            <div key={member.id} className="flex items-center gap-4 px-4 py-2.5 hover:bg-muted/20 transition-colors">
               {/* Avatar */}
               <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-sm font-bold text-primary-foreground flex-shrink-0">
                 {member.full_name ? getInitials(member.full_name) : member.email[0].toUpperCase()}
@@ -126,7 +126,7 @@ export function TeamMembers({ members }: { members: Member[] }) {
       </div>
 
       {/* Role legend */}
-      <div className="px-5 py-3 border-t border-border bg-muted/30">
+      <div className="px-4 py-2 border-t border-border bg-muted/30">
         <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
           <span><strong className="text-foreground">Admin</strong> — Full access, settings, team management</span>
           <span><strong className="text-foreground">Manager</strong> — Sales, inventory, customers, reports</span>

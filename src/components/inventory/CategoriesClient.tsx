@@ -52,13 +52,13 @@ export function CategoriesClient() {
       <div className="flex items-center justify-end mb-4">
         <button
           onClick={() => { setEditing(null); setDialogOpen(true); }}
-          className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold transition-all"
+          className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all"
         >
           <Plus size={15} /> Add Category
         </button>
       </div>
 
-      <div className="bg-card border border-border rounded-2xl overflow-hidden">
+      <div className="bg-card border border-border rounded-lg overflow-hidden">
         {loading ? (
           <div className="py-16 flex justify-center">
             <Loader2 size={24} className="animate-spin text-muted-foreground" />
@@ -71,8 +71,8 @@ export function CategoriesClient() {
         ) : (
           categories.map((cat, i) => (
             <div key={cat.id}
-              className={`flex items-center gap-4 px-5 py-4 hover:bg-muted/30 transition-colors ${i > 0 ? "border-t border-border" : ""}`}>
-              <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+              className={`flex items-center gap-4 px-4 py-2.5 hover:bg-muted/30 transition-colors ${i > 0 ? "border-t border-border" : ""}`}>
+              <div className="w-9 h-9 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
                 <Tag size={15} className="text-primary" />
               </div>
               <div className="flex-1 min-w-0">

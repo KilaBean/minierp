@@ -18,20 +18,20 @@ const typeConfig: Record<string, { label: string; icon: React.ElementType; color
 export function StockMovementTable({ data }: { data: Movement[] }) {
   if (data.length === 0) {
     return (
-      <div className="bg-card border border-border rounded-2xl p-12 text-center">
+      <div className="bg-card border border-border rounded-lg p-12 text-center">
         <RefreshCw size={28} className="text-muted-foreground/30 mx-auto mb-3" />
         <p className="text-sm text-muted-foreground">No stock movements recorded yet</p>
       </div>
     );
   }
   return (
-    <div className="bg-card border border-border rounded-2xl overflow-hidden">
+    <div className="bg-card border border-border rounded-lg overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
             <tr className="border-b border-border">
               {["Type","Quantity","Reference / Notes","Date"].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">{h}</th>
+                <th key={h} className="text-left px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">{h}</th>
               ))}
             </tr>
           </thead>
@@ -41,21 +41,21 @@ export function StockMovementTable({ data }: { data: Movement[] }) {
               const isPositive = ["in","return"].includes(m.type);
               return (
                 <tr key={m.id} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-2">
                     <div className={cn("inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-medium", cfg.bg, cfg.color)}>
                       <cfg.icon size={12} />{cfg.label}
                     </div>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-2">
                     <span className={cn("text-sm font-bold", isPositive ? "text-positive" : "text-negative")}>
                       {isPositive ? "+" : "-"}{Math.abs(m.quantity)}
                     </span>
                   </td>
-                  <td className="px-4 py-3 max-w-xs">
+                  <td className="px-3 py-2 max-w-xs">
                     <div className="text-sm text-foreground truncate">{m.reference ?? "—"}</div>
                     {m.notes && <div className="text-xs text-muted-foreground truncate">{m.notes}</div>}
                   </td>
-                  <td className="px-4 py-3 text-sm text-muted-foreground whitespace-nowrap">
+                  <td className="px-3 py-2 text-sm text-muted-foreground whitespace-nowrap">
                     {formatDateTime(m.created_at)}
                   </td>
                 </tr>

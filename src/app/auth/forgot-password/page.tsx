@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { forgotPassword } from "@/lib/actions/auth";
 import { forgotPasswordSchema, ForgotPasswordFormData } from "@/lib/validations";
 
-const inputCls = "w-full px-4 py-3 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
+const inputCls = "w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
 
 export default function ForgotPasswordPage() {
   const [isPending, setIsPending] = useState(false);
@@ -34,13 +34,13 @@ export default function ForgotPasswordPage() {
   if (sent) {
     return (
       <div className="text-center">
-        <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-4">
           <Mail size={28} className="text-primary" />
         </div>
         <h2 className="text-2xl font-bold text-foreground mb-3">
           Check your email
         </h2>
-        <p className="text-muted-foreground text-sm mb-6">
+        <p className="text-muted-foreground text-sm mb-4">
           We&apos;ve sent you a password reset link. Click it to create a new password.
         </p>
         <Link href="/auth/login"
@@ -55,7 +55,7 @@ export default function ForgotPasswordPage() {
     <div>
       <div className="mb-8">
         <Link href="/auth/login"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
+          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4">
           <ArrowLeft size={14} /> Back to sign in
         </Link>
         <h1 className="text-2xl font-bold text-foreground mb-2">
@@ -84,7 +84,7 @@ export default function ForgotPasswordPage() {
         </div>
 
         <button type="submit" disabled={isPending}
-          className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 mt-2">
+          className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground rounded-md font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 mt-2">
           {isPending && <Loader2 size={16} className="animate-spin" />}
           {isPending ? "Sending…" : "Send reset link"}
         </button>

@@ -39,7 +39,7 @@ export function ProductGrid({ products, categories, currency = "USD" }: Props) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search products or scan barcode…"
-            className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-xl
+            className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-md
               text-foreground placeholder:text-muted-foreground
               focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all"
           />
@@ -84,7 +84,7 @@ export function ProductGrid({ products, categories, currency = "USD" }: Props) {
                   onClick={() => addItem(product)}
                   disabled={outOfStock || maxReached}
                   className={cn(
-                    "relative flex flex-col items-start p-3 rounded-xl border text-left transition-all duration-150 group",
+                    "relative flex flex-col items-start p-3 rounded-md border text-left transition-all duration-150 group",
                     outOfStock || maxReached
                       ? "border-border opacity-50 cursor-not-allowed"
                       : "border-border hover:border-primary/40 hover:bg-primary/5 active:scale-[0.98]",
@@ -120,7 +120,7 @@ export function ProductGrid({ products, categories, currency = "USD" }: Props) {
 
                   {/* Add overlay */}
                   {!outOfStock && !maxReached && (
-                    <div className="absolute inset-0 rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary/10">
+                    <div className="absolute inset-0 rounded-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary/10">
                       <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm">
                         <Plus size={16} className="text-primary-foreground" />
                       </div>

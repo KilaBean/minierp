@@ -20,15 +20,15 @@ export default async function StockHistoryPage({ params }: Props) {
   const currency = business?.currency ?? DEFAULT_CURRENCY;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-5">
+    <div className="max-w-5xl mx-auto space-y-4">
       <Link href={`/dashboard/inventory/${id}`}
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
         <ArrowLeft size={14} /> Back to product
       </Link>
 
       {/* Product summary */}
-      <div className="bg-card border border-border rounded-2xl p-5 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center">
+      <div className="bg-card border border-border rounded-lg p-4 flex items-center gap-4">
+        <div className="w-12 h-12 rounded-md bg-muted flex items-center justify-center">
           <Package size={20} className="text-muted-foreground" />
         </div>
         <div className="flex-1 min-w-0">

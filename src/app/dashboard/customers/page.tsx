@@ -27,7 +27,7 @@ export default async function CustomersPage({ searchParams }: PageProps) {
   ]);
 
   return (
-    <div className="max-w-7xl mx-auto space-y-5">
+    <div className="max-w-7xl mx-auto space-y-4">
       <PageHeader
         title="Customers"
         subtitle={`${total} customer${total !== 1 ? "s" : ""}`}

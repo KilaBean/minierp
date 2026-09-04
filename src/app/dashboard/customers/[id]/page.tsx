@@ -30,14 +30,14 @@ export default async function CustomerDetailPage({ params }: Props) {
   const currency = business?.currency ?? DEFAULT_CURRENCY;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div className="max-w-3xl mx-auto space-y-4">
       <Link href="/dashboard/customers"
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
         <ArrowLeft size={14} /> Back to customers
       </Link>
 
       {/* Profile card */}
-      <div className="bg-card border border-border rounded-2xl p-6">
+      <div className="bg-card border border-border rounded-lg p-4">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
             <div className="w-14 h-14 rounded-full bg-primary/15 flex items-center justify-center text-lg font-bold text-primary flex-shrink-0">
@@ -71,11 +71,11 @@ export default async function CustomerDetailPage({ params }: Props) {
         </div>
 
         <div className="grid grid-cols-2 gap-3 mt-6">
-          <div className="bg-muted/50 border border-border rounded-xl px-4 py-3">
+          <div className="bg-muted/50 border border-border rounded-md px-3 py-2">
             <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total spent</div>
             <div className="text-lg font-bold text-foreground mt-0.5 tabular-nums">{formatCurrency(customer.total_purchases, currency)}</div>
           </div>
-          <div className="bg-muted/50 border border-border rounded-xl px-4 py-3">
+          <div className="bg-muted/50 border border-border rounded-md px-3 py-2">
             <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Orders</div>
             <div className="text-lg font-bold text-foreground mt-0.5 tabular-nums">{sales.length}</div>
           </div>
@@ -90,8 +90,8 @@ export default async function CustomerDetailPage({ params }: Props) {
       </div>
 
       {/* Purchase history */}
-      <div className="bg-card border border-border rounded-2xl overflow-hidden">
-        <div className="px-5 py-3 border-b border-border">
+      <div className="bg-card border border-border rounded-lg overflow-hidden">
+        <div className="px-4 py-2 border-b border-border">
           <h3 className="text-sm font-semibold text-foreground">Purchase history</h3>
         </div>
         {sales.length === 0 ? (
@@ -101,20 +101,20 @@ export default async function CustomerDetailPage({ params }: Props) {
             <table className="w-full">
               <thead><tr className="border-b border-border bg-muted/30">
                 {["Sale #","Payment","Total","Status","Date"].map((h, i) => (
-                  <th key={h} className={`px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider ${i === 2 ? "text-right" : "text-left"}`}>{h}</th>
+                  <th key={h} className={`px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider ${i === 2 ? "text-right" : "text-left"}`}>{h}</th>
                 ))}
               </tr></thead>
               <tbody>
                 {sales.map((s) => (
                   <tr key={s.id}
                     className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
-                    <td className="px-4 py-3 text-sm font-mono font-medium text-foreground">
+                    <td className="px-3 py-2 text-sm font-mono font-medium text-foreground">
                       <Link href={`/dashboard/sales/${s.id}`} className="hover:text-info transition-colors">{s.sale_number}</Link>
                     </td>
-                    <td className="px-4 py-3 text-sm text-muted-foreground capitalize">{s.payment_method?.replace("_", " ")}</td>
-                    <td className="px-4 py-3 text-sm font-semibold text-foreground text-right tabular-nums">{formatCurrency(s.total_amount, currency)}</td>
-                    <td className="px-4 py-3"><StatusPill label={s.status} tone={statusTones[s.status] ?? "success"} /></td>
-                    <td className="px-4 py-3 text-sm text-muted-foreground whitespace-nowrap">{formatDateTime(s.created_at)}</td>
+                    <td className="px-3 py-2 text-sm text-muted-foreground capitalize">{s.payment_method?.replace("_", " ")}</td>
+                    <td className="px-3 py-2 text-sm font-semibold text-foreground text-right tabular-nums">{formatCurrency(s.total_amount, currency)}</td>
+                    <td className="px-3 py-2"><StatusPill label={s.status} tone={statusTones[s.status] ?? "success"} /></td>
+                    <td className="px-3 py-2 text-sm text-muted-foreground whitespace-nowrap">{formatDateTime(s.created_at)}</td>
                   </tr>
                 ))}
               </tbody>

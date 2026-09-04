@@ -66,11 +66,11 @@ export function ProductForm({ product, categories }: Props) {
     <div className="max-w-3xl mx-auto">
       {/* Back */}
       <Link href="/dashboard/inventory"
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors">
+        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-4 transition-colors">
         <ArrowLeft size={15} /> Back to inventory
       </Link>
 
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="text-xl font-bold text-foreground">
             {isEdit ? "Edit Product" : "New Product"}
@@ -95,9 +95,9 @@ export function ProductForm({ product, categories }: Props) {
         </label>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* Basic info */}
-        <div className="bg-card border border-border rounded-2xl p-5 space-y-4">
+        <div className="bg-card border border-border rounded-lg p-4 space-y-4">
           <h3 className="text-sm font-semibold text-foreground">Basic Information</h3>
           <div className="grid sm:grid-cols-2 gap-4">
             <Field label="Product Name *" error={errors.name?.message}>
@@ -122,7 +122,7 @@ export function ProductForm({ product, categories }: Props) {
         </div>
 
         {/* Pricing */}
-        <div className="bg-card border border-border rounded-2xl p-5 space-y-4">
+        <div className="bg-card border border-border rounded-lg p-4 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-foreground">Pricing</h3>
             {Number(price) > 0 && (
@@ -142,7 +142,7 @@ export function ProductForm({ product, categories }: Props) {
         </div>
 
         {/* Stock */}
-        <div className="bg-card border border-border rounded-2xl p-5 space-y-4">
+        <div className="bg-card border border-border rounded-lg p-4 space-y-4">
           <h3 className="text-sm font-semibold text-foreground">Stock Management</h3>
           <div className="grid sm:grid-cols-2 gap-4">
             <Field label={isEdit ? "Current Quantity" : "Initial Quantity"} error={errors.quantity?.message}>
@@ -159,11 +159,11 @@ export function ProductForm({ product, categories }: Props) {
         {/* Submit */}
         <div className="flex items-center justify-end gap-3">
           <Link href="/dashboard/inventory"
-            className="px-5 py-2.5 text-sm text-muted-foreground hover:text-foreground border border-border rounded-xl transition-all">
+            className="px-4 py-1.5.5 text-sm text-muted-foreground hover:text-foreground border border-border rounded-md transition-all">
             Cancel
           </Link>
           <button type="submit" disabled={pending}
-            className="flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-xl transition-all disabled:opacity-60">
+            className="flex items-center gap-2 px-4 py-1.5.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-all disabled:opacity-60">
             {pending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
             {pending ? "Saving…" : isEdit ? "Save changes" : "Create product"}
           </button>
@@ -183,7 +183,7 @@ function Field({ label, error, children }: { label: string; error?: string; chil
   );
 }
 
-const inputCls = `w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl
+const inputCls = `w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md
   text-foreground placeholder:text-muted-foreground
   focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all
   disabled:opacity-50 disabled:cursor-not-allowed`;

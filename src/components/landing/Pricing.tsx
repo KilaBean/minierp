@@ -30,7 +30,7 @@ export function Pricing() {
           <p className="text-muted-foreground max-w-xl mx-auto mb-8">
             Start free. No credit card required. Upgrade when you&apos;re ready.
           </p>
-          <div className="inline-flex items-center gap-3 p-1 rounded-xl border border-border bg-muted/50">
+          <div className="inline-flex items-center gap-3 p-1 rounded-md border border-border bg-muted/50">
             <button onClick={() => setAnnual(false)}
               className={cn("px-4 py-1.5 rounded-lg text-sm font-medium transition-all", !annual ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}>
               Monthly
@@ -48,7 +48,7 @@ export function Pricing() {
         <div className="grid md:grid-cols-3 gap-5">
           {plans.map((plan) => (
             <div key={plan.name}
-              className={cn("relative rounded-2xl p-6", plan.highlighted ? "bg-primary/10 border-2 border-primary/50" : "bg-card border border-border")}>
+              className={cn("relative rounded-lg p-6", plan.highlighted ? "bg-primary/10 border-2 border-primary/50" : "bg-card border border-border")}>
               {plan.badge && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-medium">
                   {plan.badge}
@@ -68,7 +68,7 @@ export function Pricing() {
                 )}
               </div>
               <Link href={plan.href}
-                className={cn("block text-center py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 mb-6",
+                className={cn("block text-center py-2.5 rounded-md text-sm font-semibold transition-all duration-200 mb-6",
                   plan.highlighted ? "bg-primary hover:bg-primary/90 text-primary-foreground" : "bg-muted hover:bg-muted/80 text-foreground")}>
                 {plan.cta}
               </Link>

@@ -23,8 +23,8 @@ export function InventoryValuationReport({ data, currency = "USD" }: Props) {
   const totalProfit  = data.reduce((s, r) => s + r.potential_profit,  0);
 
   return (
-    <div className="bg-card border border-border rounded-2xl overflow-hidden">
-      <div className="px-5 py-4 border-b border-border flex items-center justify-between">
+    <div className="bg-card border border-border rounded-lg overflow-hidden">
+      <div className="px-4 py-2.5 border-b border-border flex items-center justify-between">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Inventory Valuation</h3>
           <p className="text-xs text-muted-foreground mt-0.5">{data.length} active products</p>
@@ -58,24 +58,24 @@ export function InventoryValuationReport({ data, currency = "USD" }: Props) {
             <thead>
               <tr className="border-b border-border">
                 {["Product","Category","Qty","Cost","Sell","Cost Value","Retail Value","Pot. Profit"].map((h) => (
-                  <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider whitespace-nowrap">{h}</th>
+                  <th key={h} className="text-left px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {data.map((row) => (
                 <tr key={row.id} className="border-b border-border last:border-0 hover:bg-muted/20 transition-colors">
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-2">
                     <p className="text-sm font-medium text-foreground truncate max-w-[180px]">{row.name}</p>
                     {row.sku && <p className="text-xs text-muted-foreground font-mono">{row.sku}</p>}
                   </td>
-                  <td className="px-4 py-3 text-sm text-muted-foreground whitespace-nowrap">{row.category}</td>
-                  <td className="px-4 py-3 text-sm font-semibold text-foreground">{row.quantity}</td>
-                  <td className="px-4 py-3 text-sm text-muted-foreground">{formatCurrency(row.cost_price, currency)}</td>
-                  <td className="px-4 py-3 text-sm text-muted-foreground">{formatCurrency(row.sell_price, currency)}</td>
-                  <td className="px-4 py-3 text-sm text-foreground font-medium">{formatCurrency(row.cost_value, currency)}</td>
-                  <td className="px-4 py-3 text-sm text-foreground font-medium">{formatCurrency(row.retail_value, currency)}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-2 text-sm text-muted-foreground whitespace-nowrap">{row.category}</td>
+                  <td className="px-3 py-2 text-sm font-semibold text-foreground">{row.quantity}</td>
+                  <td className="px-3 py-2 text-sm text-muted-foreground">{formatCurrency(row.cost_price, currency)}</td>
+                  <td className="px-3 py-2 text-sm text-muted-foreground">{formatCurrency(row.sell_price, currency)}</td>
+                  <td className="px-3 py-2 text-sm text-foreground font-medium">{formatCurrency(row.cost_value, currency)}</td>
+                  <td className="px-3 py-2 text-sm text-foreground font-medium">{formatCurrency(row.retail_value, currency)}</td>
+                  <td className="px-3 py-2">
                     <span className={cn("text-sm font-semibold", row.potential_profit >= 0 ? "text-positive" : "text-negative")}>
                       {formatCurrency(row.potential_profit, currency)}
                     </span>
@@ -85,10 +85,10 @@ export function InventoryValuationReport({ data, currency = "USD" }: Props) {
             </tbody>
             <tfoot className="border-t-2 border-border bg-muted/30">
               <tr>
-                <td colSpan={5} className="px-4 py-3 text-sm font-bold text-foreground">Totals</td>
-                <td className="px-4 py-3 text-sm font-bold text-foreground">{formatCurrency(totalCost, currency)}</td>
-                <td className="px-4 py-3 text-sm font-bold text-foreground">{formatCurrency(totalRetail, currency)}</td>
-                <td className="px-4 py-3">
+                <td colSpan={5} className="px-3 py-2 text-sm font-bold text-foreground">Totals</td>
+                <td className="px-3 py-2 text-sm font-bold text-foreground">{formatCurrency(totalCost, currency)}</td>
+                <td className="px-3 py-2 text-sm font-bold text-foreground">{formatCurrency(totalRetail, currency)}</td>
+                <td className="px-3 py-2">
                   <span className={cn("text-sm font-bold", totalProfit >= 0 ? "text-positive" : "text-negative")}>
                     {formatCurrency(totalProfit, currency)}
                   </span>

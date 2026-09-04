@@ -27,8 +27,8 @@ interface Props { data: Sale[]; currency?: string; }
 
 export function RecentSales({ data, currency = "USD" }: Props) {
   return (
-    <div className="bg-card border border-border rounded-2xl p-5">
-      <div className="mb-5">
+    <div className="bg-card border border-border rounded-lg p-4">
+      <div className="mb-4">
         <h3 className="text-sm font-semibold text-foreground">Recent Sales</h3>
         <p className="text-xs text-muted-foreground mt-0.5">Latest transactions</p>
       </div>
@@ -39,7 +39,7 @@ export function RecentSales({ data, currency = "USD" }: Props) {
           {data.map((sale) => {
             const PayIcon = paymentIcons[sale.payment_method] ?? Banknote;
             return (
-              <div key={sale.id} className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-accent transition-colors">
+              <div key={sale.id} className="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-accent transition-colors">
                 <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
                   <PayIcon size={14} className="text-muted-foreground" />
                 </div>
@@ -69,8 +69,8 @@ export function RecentSales({ data, currency = "USD" }: Props) {
 
 export function RecentSalesSkeleton() {
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 animate-pulse">
-      <div className="mb-5">
+    <div className="bg-card border border-border rounded-lg p-4 animate-pulse">
+      <div className="mb-4">
         <div className="h-4 w-24 bg-muted rounded mb-1" />
         <div className="h-3 w-32 bg-muted rounded" />
       </div>

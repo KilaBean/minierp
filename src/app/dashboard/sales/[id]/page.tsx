@@ -30,7 +30,7 @@ export default async function SaleDetailPage({ params }: Props) {
   const businessName = business?.name ?? DEFAULT_BUSINESS_NAME;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div className="max-w-3xl mx-auto space-y-4">
       <div className="flex items-center justify-between">
         <Link href="/dashboard/sales"
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -43,7 +43,7 @@ export default async function SaleDetailPage({ params }: Props) {
       </div>
 
       {/* Header card */}
-      <div className="bg-card border border-border rounded-2xl p-6">
+      <div className="bg-card border border-border rounded-lg p-4">
         <div className="flex items-start justify-between mb-4">
           <div>
             <p className="text-xs text-muted-foreground mb-1">Sale Number</p>
@@ -64,8 +64,8 @@ export default async function SaleDetailPage({ params }: Props) {
       </div>
 
       {/* Items */}
-      <div className="bg-card border border-border rounded-2xl overflow-hidden">
-        <div className="px-5 py-3 border-b border-border">
+      <div className="bg-card border border-border rounded-lg overflow-hidden">
+        <div className="px-4 py-2 border-b border-border">
           <h3 className="text-sm font-semibold text-foreground">Items</h3>
         </div>
         <table className="w-full">
@@ -77,19 +77,19 @@ export default async function SaleDetailPage({ params }: Props) {
           <tbody>
             {(sale.sale_items ?? []).map((item) => (
               <tr key={item.id} className="border-b border-border last:border-0 hover:bg-muted/20 transition-colors">
-                <td className="px-4 py-3 text-sm text-foreground font-medium">{item.products?.name}</td>
-                <td className="px-4 py-3 text-sm text-muted-foreground font-mono">{item.products?.sku ?? "—"}</td>
-                <td className="px-4 py-3 text-sm text-foreground">{item.quantity}</td>
-                <td className="px-4 py-3 text-sm text-foreground">{formatCurrency(item.unit_price, currency)}</td>
-                <td className="px-4 py-3 text-sm text-negative">{item.discount_amount > 0 ? `-${formatCurrency(item.discount_amount, currency)}` : "—"}</td>
-                <td className="px-4 py-3 text-sm font-semibold text-foreground">{formatCurrency(item.total_price, currency)}</td>
+                <td className="px-3 py-2 text-sm text-foreground font-medium">{item.products?.name}</td>
+                <td className="px-3 py-2 text-sm text-muted-foreground font-mono">{item.products?.sku ?? "—"}</td>
+                <td className="px-3 py-2 text-sm text-foreground">{item.quantity}</td>
+                <td className="px-3 py-2 text-sm text-foreground">{formatCurrency(item.unit_price, currency)}</td>
+                <td className="px-3 py-2 text-sm text-negative">{item.discount_amount > 0 ? `-${formatCurrency(item.discount_amount, currency)}` : "—"}</td>
+                <td className="px-3 py-2 text-sm font-semibold text-foreground">{formatCurrency(item.total_price, currency)}</td>
               </tr>
             ))}
           </tbody>
         </table>
 
         {/* Totals */}
-        <div className="border-t border-border px-5 py-4 space-y-2">
+        <div className="border-t border-border px-4 py-2.5 space-y-2">
           {[
             { label: "Subtotal",  val: sale.subtotal,         show: true },
             { label: "Discount",  val: -sale.discount_amount, show: sale.discount_amount > 0 },
@@ -108,7 +108,7 @@ export default async function SaleDetailPage({ params }: Props) {
       </div>
 
       {sale.notes && (
-        <div className="bg-card border border-border rounded-2xl p-5">
+        <div className="bg-card border border-border rounded-lg p-4">
           <p className="text-xs text-muted-foreground mb-1">Notes</p>
           <p className="text-sm text-foreground">{sale.notes}</p>
         </div>

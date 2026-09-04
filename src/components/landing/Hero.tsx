@@ -42,12 +42,12 @@ export function Hero() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-16 animate-fade-in"
             style={{ animationDelay: "300ms", opacity: 0, animationFillMode: "forwards" }}>
             <Link href="/auth/register"
-              className="group inline-flex items-center gap-2 px-6 py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold transition-all duration-200 shadow-sm hover:-translate-y-0.5">
+              className="group inline-flex items-center gap-2 px-6 py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all duration-200 shadow-sm hover:-translate-y-0.5">
               Get started for free
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link href="#preview"
-              className="inline-flex items-center gap-2 px-6 py-3.5 border border-border hover:border-foreground/20 text-muted-foreground hover:text-foreground rounded-xl font-medium transition-all duration-200">
+              className="inline-flex items-center gap-2 px-6 py-3.5 border border-border hover:border-foreground/20 text-muted-foreground hover:text-foreground rounded-md font-medium transition-all duration-200">
               See how it works
             </Link>
           </div>
@@ -68,7 +68,7 @@ export function Hero() {
           {/* Floating cards */}
           {floatingCards.map((card) => (
             <div key={card.label} className={`absolute z-10 ${card.pos} hidden lg:block`}>
-              <div className="bg-card border border-border rounded-xl p-3 w-48 shadow-sm"
+              <div className="bg-card border border-border rounded-md p-3 w-48 shadow-sm"
                 style={{ animationDelay: card.delay }}>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-7 h-7 rounded-lg bg-primary/15 flex items-center justify-center">
@@ -85,7 +85,7 @@ export function Hero() {
           {/* Browser mockup */}
           <div className="relative mx-auto max-w-5xl">
             <div className="absolute inset-0 from-transparent via-transparent to-background z-10 pointer-events-none" />
-            <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm">
+            <div className="rounded-lg border border-border bg-card overflow-hidden shadow-sm">
               <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted/30">
                 <div className="flex gap-1.5">
                   <div className="w-3 h-3 rounded-full bg-border" />
@@ -123,13 +123,13 @@ export function Hero() {
                       { label: "Profit",   value: "$16,320", color: "text-foreground" },
                       { label: "Sales",    value: "342",     color: "text-foreground" },
                     ].map((s) => (
-                      <div key={s.label} className="bg-background rounded-xl p-3 border border-border">
+                      <div key={s.label} className="bg-background rounded-md p-3 border border-border">
                         <div className="text-muted-foreground text-xs mb-1">{s.label}</div>
                         <div className={`text-sm md:text-base font-bold ${s.color}`}>{s.value}</div>
                       </div>
                     ))}
                   </div>
-                  <div className="bg-background rounded-xl border border-border p-4 h-36 md:h-48 flex items-end gap-1.5">
+                  <div className="bg-background rounded-md border border-border p-4 h-36 md:h-48 flex items-end gap-1.5">
                     {[40,65,45,80,55,70,90,60,75,85,70,95].map((h, i) => (
                       <div key={i} className="flex-1 rounded-t-sm"
                         style={{ height: `${h}%`, background: i === 11 ? "hsl(var(--chart-1))" : `hsl(var(--chart-1) / ${0.25 + i * 0.04})` }} />

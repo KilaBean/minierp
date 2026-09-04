@@ -4,7 +4,7 @@ import { Zap } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4 text-center">
-      <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mb-6">
+      <div className="w-14 h-14 rounded-lg bg-primary flex items-center justify-center mb-4">
         <Zap size={26} className="text-primary-foreground" />
       </div>
       <h1
@@ -19,13 +19,13 @@ export default function NotFound() {
       <div className="flex items-center gap-3">
         <Link
           href="/dashboard"
-          className="px-5 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-xl transition-all"
+          className="px-4 py-1.5.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-all"
         >
           Go to Dashboard
         </Link>
         <Link
           href="/"
-          className="px-5 py-2.5 border border-border text-muted-foreground hover:text-foreground text-sm rounded-xl transition-all"
+          className="px-4 py-1.5.5 border border-border text-muted-foreground hover:text-foreground text-sm rounded-md transition-all"
         >
           Back to Home
         </Link>

@@ -21,7 +21,7 @@ function CustomTooltip({ active, payload, currency }: ChartTooltipProps<TopProdu
   if (!active || !payload?.length) return null;
   const d = payload[0].payload as TopProduct;
   return (
-    <div className="bg-popover border border-border rounded-xl p-3 shadow-sm">
+    <div className="bg-popover border border-border rounded-md p-3 shadow-sm">
       <p className="text-xs font-medium text-foreground mb-1">{d.product_name}</p>
       <p className="text-sm font-bold text-primary">{formatCurrency(d.revenue, currency)}</p>
       <p className="text-xs text-muted-foreground">{d.total_sold} units sold</p>
@@ -33,8 +33,8 @@ export function TopProductsChart({ data, currency = "USD" }: Props) {
   const formatted = data.map((d) => ({ ...d, short_name: truncate(d.product_name, 12) }));
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-5">
-      <div className="mb-6">
+    <div className="bg-card border border-border rounded-lg p-4">
+      <div className="mb-4">
         <h3 className="text-sm font-semibold text-foreground">Top Products</h3>
         <p className="text-xs text-muted-foreground mt-0.5">By revenue this month</p>
       </div>
@@ -62,12 +62,12 @@ export function TopProductsChart({ data, currency = "USD" }: Props) {
 
 export function TopProductsChartSkeleton() {
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 animate-pulse">
-      <div className="mb-6">
+    <div className="bg-card border border-border rounded-lg p-4 animate-pulse">
+      <div className="mb-4">
         <div className="h-4 w-24 bg-muted rounded mb-1" />
         <div className="h-3 w-32 bg-muted rounded" />
       </div>
-      <div className="h-[220px] bg-muted/50 rounded-xl" />
+      <div className="h-[220px] bg-muted/50 rounded-md" />
     </div>
   );
 }

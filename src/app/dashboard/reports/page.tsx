@@ -45,7 +45,7 @@ export default async function ReportsPage() {
   const currency = business?.currency ?? DEFAULT_CURRENCY;
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="max-w-7xl mx-auto space-y-4">
       <PageHeader
         title="Reports & Analytics"
         subtitle="Business performance insights"
@@ -63,10 +63,10 @@ export default async function ReportsPage() {
 
       {/* Charts */}
       <Suspense fallback={
-        <div className="bg-card border border-border rounded-2xl p-5 animate-pulse">
+        <div className="bg-card border border-border rounded-lg p-4 animate-pulse">
           <div className="h-4 w-32 bg-muted rounded mb-2" />
-          <div className="h-3 w-48 bg-muted rounded mb-6" />
-          <div className="h-[280px] bg-muted/50 rounded-xl" />
+          <div className="h-3 w-48 bg-muted rounded mb-4" />
+          <div className="h-[280px] bg-muted/50 rounded-md" />
         </div>
       }>
         <ChartsSection currency={currency} />

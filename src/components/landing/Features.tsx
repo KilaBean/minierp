@@ -32,8 +32,8 @@ export function Features() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {features.map((feature) => (
             <div key={feature.title}
-              className={`group relative p-6 rounded-2xl border ${feature.border} ${feature.bg} hover:shadow-md transition-all duration-300 hover:-translate-y-1`}>
-              <div className={`w-10 h-10 rounded-xl ${feature.color} p-0.5 mb-4`}>
+              className={`group relative p-6 rounded-lg border ${feature.border} ${feature.bg} hover:shadow-md transition-all duration-300 hover:-translate-y-1`}>
+              <div className={`w-10 h-10 rounded-md ${feature.color} p-0.5 mb-4`}>
                 <div className="w-full h-full rounded-[10px] bg-background flex items-center justify-center">
                   <feature.icon size={18} className="text-foreground" />
                 </div>

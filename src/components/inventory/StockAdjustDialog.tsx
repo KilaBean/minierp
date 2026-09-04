@@ -45,9 +45,9 @@ export function StockAdjustDialog({ product, onClose }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-sm">
-        <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center">
+      <div className="relative bg-card border border-border rounded-lg p-4 w-full max-w-md shadow-sm">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center">
             <Package size={18} className="text-muted-foreground" />
           </div>
           <div>
@@ -61,7 +61,7 @@ export function StockAdjustDialog({ product, onClose }: Props) {
         <div className="grid grid-cols-3 gap-2 mb-4">
           {types.map((t) => (
             <button key={t.value} onClick={() => setType(t.value)}
-              className={cn("flex flex-col items-center gap-1.5 py-3 rounded-xl border text-xs font-medium transition-all",
+              className={cn("flex flex-col items-center gap-1.5 py-3 rounded-md border text-xs font-medium transition-all",
                 type === t.value ? "bg-primary/10 border-primary/40 text-primary" : "border-border text-muted-foreground hover:text-foreground"
               )}>
               <t.icon size={16} className={type === t.value ? "text-primary" : t.color} />
@@ -76,11 +76,11 @@ export function StockAdjustDialog({ product, onClose }: Props) {
           </label>
           <input type="number" min="0" value={qty} onChange={(e) => setQty(e.target.value)}
             placeholder="0"
-            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
+            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
         </div>
 
         {qty && quantity > 0 && (
-          <div className="flex items-center justify-between px-4 py-3 bg-muted/50 rounded-xl mb-4 text-sm">
+          <div className="flex items-center justify-between px-3 py-2 bg-muted/50 rounded-md mb-4 text-sm">
             <span className="text-muted-foreground">New quantity</span>
             <span className={cn("font-bold", preview === 0 ? "text-negative" : preview <= product.low_stock_threshold ? "text-warning" : "text-foreground")}>
               {current} → {preview}
@@ -88,22 +88,22 @@ export function StockAdjustDialog({ product, onClose }: Props) {
           </div>
         )}
 
-        <div className="mb-5">
+        <div className="mb-4">
           <label className="block text-sm font-medium text-foreground/70 mb-1.5">
             Notes <span className="text-muted-foreground font-normal">(optional)</span>
           </label>
           <input type="text" value={notes} onChange={(e) => setNotes(e.target.value)}
             placeholder="e.g. Restocked from supplier"
-            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
+            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
         </div>
 
         <div className="flex gap-3">
           <button onClick={onClose} disabled={pending}
-            className="flex-1 px-4 py-2.5 text-sm border border-border rounded-xl text-muted-foreground hover:text-foreground transition-all">
+            className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-all">
             Cancel
           </button>
           <button onClick={handleSubmit} disabled={pending}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-medium transition-all disabled:opacity-60">
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-medium transition-all disabled:opacity-60">
             {pending && <Loader2 size={14} className="animate-spin" />}
             {pending ? "Saving…" : "Update stock"}
           </button>

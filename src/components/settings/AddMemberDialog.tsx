@@ -6,7 +6,7 @@ import { UserPlus, Loader2, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { createMember } from "@/lib/actions/settings";
 
-const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
+const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
 
 export function AddMemberDialog() {
   const [open,        setOpen]        = useState(false);
@@ -40,7 +40,7 @@ export function AddMemberDialog() {
     <>
       <button
         onClick={() => { setOpen(true); setError(""); }}
-        className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold transition-all"
+        className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all"
       >
         <UserPlus size={15} /> Add Member
       </button>
@@ -48,11 +48,11 @@ export function AddMemberDialog() {
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-sm">
+          <div className="relative bg-card border border-border rounded-lg p-4 w-full max-w-md shadow-sm">
 
             {/* Header */}
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center">
                 <UserPlus size={18} className="text-primary" />
               </div>
               <div>
@@ -66,7 +66,7 @@ export function AddMemberDialog() {
             </div>
 
             {error && (
-              <div className="mb-4 px-3.5 py-3 bg-destructive/10 border border-destructive/20 rounded-xl text-sm text-destructive">
+              <div className="mb-4 px-3.5 py-3 bg-destructive/10 border border-destructive/20 rounded-md text-sm text-destructive">
                 {error}
               </div>
             )}
@@ -135,14 +135,14 @@ export function AddMemberDialog() {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="flex-1 px-4 py-2.5 text-sm border border-border rounded-xl text-muted-foreground hover:text-foreground transition-all"
+                  className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={pending}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold transition-all disabled:opacity-60"
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all disabled:opacity-60"
                 >
                   {pending && <Loader2 size={14} className="animate-spin" />}
                   {pending ? "Creating…" : "Create account"}

@@ -56,7 +56,7 @@ export function PageHeader({ title, subtitle, breadcrumbs, action, stats, classN
       {stats && stats.length > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {stats.map((s) => (
-            <div key={s.label} className="bg-muted/50 border border-border rounded-xl px-4 py-3">
+            <div key={s.label} className="bg-muted/50 border border-border rounded-md px-3 py-2">
               <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{s.label}</div>
               <div className="text-lg font-bold text-foreground mt-0.5 tabular-nums">{s.value}</div>
             </div>

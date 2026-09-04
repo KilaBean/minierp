@@ -44,7 +44,7 @@
     --border: 225 14% 87%;
     --input: 225 14% 87%;
     --ring: 204 100% 33%;
-    --radius: 0.625rem;
+    --radius: 0.375rem;
 
     /* Interactivity. Links, sort controls, focus rings, secondary actions. */
     --info: 204 100% 33%;
@@ -149,7 +149,10 @@
   .animate-delay-400 { animation-delay: 400ms; }
   .animate-delay-500 { animation-delay: 500ms; }
 
-  .card-hover { @apply transition-colors duration-200 hover:border-foreground/15; }
+  /* Data surfaces sit flat: no lift, no shadow. Only the border reacts. */
+  .card-hover { @apply transition-colors duration-200 hover:border-foreground/20; }
+  /* The standard app card. Tight padding, 6px radius, hairline border. */
+  .surface    { @apply bg-card border border-border rounded-lg; }
   .skeleton   { @apply animate-pulse bg-muted rounded; }
 
   ::-webkit-scrollbar { width: 6px; height: 6px; }

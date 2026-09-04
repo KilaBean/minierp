@@ -18,7 +18,7 @@ function CustomTooltip({ active, payload, currency }: ChartTooltipProps<{ label?
   const parsed  = isoDate ? parseISO(isoDate) : null;
   const dateStr = parsed && isValid(parsed) ? format(parsed, "MMM d, yyyy") : "";
   return (
-    <div className="bg-popover border border-border rounded-xl p-3 shadow-sm">
+    <div className="bg-popover border border-border rounded-md p-3 shadow-sm">
       <p className="text-xs text-muted-foreground mb-1">{dateStr}</p>
       <p className="text-sm font-bold text-primary">{formatCurrency(payload[0]?.value ?? 0, currency)}</p>
       <p className="text-xs text-muted-foreground">{payload[1]?.value ?? 0} orders</p>
@@ -34,8 +34,8 @@ export function RevenueChart({ data, currency = "USD" }: Props) {
   }));
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-5">
-      <div className="flex items-center justify-between mb-6">
+    <div className="bg-card border border-border rounded-lg p-4">
+      <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Revenue</h3>
           <p className="text-xs text-muted-foreground mt-0.5">Last 30 days</p>
@@ -67,12 +67,12 @@ export function RevenueChart({ data, currency = "USD" }: Props) {
 
 export function RevenueChartSkeleton() {
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 animate-pulse">
-      <div className="mb-6">
+    <div className="bg-card border border-border rounded-lg p-4 animate-pulse">
+      <div className="mb-4">
         <div className="h-4 w-20 bg-muted rounded mb-1" />
         <div className="h-3 w-24 bg-muted rounded" />
       </div>
-      <div className="h-[220px] bg-muted/50 rounded-xl" />
+      <div className="h-[220px] bg-muted/50 rounded-md" />
     </div>
   );
 }

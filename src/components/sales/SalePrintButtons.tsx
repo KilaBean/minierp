@@ -153,11 +153,11 @@ export function SalePrintButtons({ sale, businessName, currency }: Props) {
   return (
     <div className="flex items-center gap-2">
       <button onClick={printReceipt}
-        className="inline-flex items-center gap-1.5 px-3 py-2 text-sm border border-border rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-all">
+        className="inline-flex items-center gap-1.5 px-3 py-2 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-all">
         <ReceiptText size={15} /> Receipt
       </button>
       <button onClick={printInvoice}
-        className="inline-flex items-center gap-1.5 px-3 py-2 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-medium transition-all">
+        className="inline-flex items-center gap-1.5 px-3 py-2 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-medium transition-all">
         <Printer size={15} /> Print invoice
       </button>
     </div>
