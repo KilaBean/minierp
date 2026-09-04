@@ -20,6 +20,7 @@ const config: Config = {
         muted:       { DEFAULT: "hsl(var(--muted))",       foreground: "hsl(var(--muted-foreground))" },
         accent:      { DEFAULT: "hsl(var(--accent))",      foreground: "hsl(var(--accent-foreground))" },
         destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },
+        info:        { DEFAULT: "hsl(var(--info))",        foreground: "hsl(var(--info-foreground))" },
         positive:    { DEFAULT: "hsl(var(--positive))",    foreground: "hsl(var(--positive-foreground))" },
         negative:    { DEFAULT: "hsl(var(--negative))",    foreground: "hsl(var(--negative-foreground))" },
         warning:     { DEFAULT: "hsl(var(--warning))",     foreground: "hsl(var(--warning-foreground))" },

@@ -90,7 +90,7 @@ export function TeamMembers({ members }: { members: Member[] }) {
                   value={member.role}
                   disabled={isPending}
                   onChange={(e) => handleRoleChange(member.id, e.target.value as UserRole)}
-                  className="px-2.5 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-1 focus:ring-primary/30 transition-all disabled:opacity-50"
+                  className="px-2.5 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-1 focus:ring-info/30 transition-all disabled:opacity-50"
                 >
                   <option value="admin">Admin</option>
                   <option value="manager">Manager</option>

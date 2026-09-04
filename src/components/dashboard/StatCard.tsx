@@ -16,7 +16,7 @@ interface StatCardProps {
   currency?: string;
   /** Optional trend series for an inline sparkline. */
   sparkline?: number[];
-  /** Sparkline stroke color (defaults to ocean blue). */
+  /** Sparkline stroke colour (defaults to the chart-1 income series). */
   sparklineColor?: string;
 }
 
@@ -48,7 +48,7 @@ export function StatCard({
         {change !== undefined ? (
           <div className={cn(
             "flex items-center gap-1 text-xs font-medium",
-            isPositive ? "text-positive" : isNeutral ? "text-muted-foreground" : "text-negative"
+            isPositive ? "text-foreground" : isNeutral ? "text-muted-foreground" : "text-negative"
           )}>
             <TrendIcon size={13} />
             <span>{isNeutral ? "No change" : `${Math.abs(change).toFixed(1)}% vs last month`}</span>

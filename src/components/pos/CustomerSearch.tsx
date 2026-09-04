@@ -72,7 +72,7 @@ export function CustomerSearch({ currency }: { currency?: string }) {
           placeholder="Search customer (optional)…"
           className="w-full pl-8 pr-4 py-2 text-sm bg-background border border-border rounded-xl
             text-foreground placeholder:text-muted-foreground
-            focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all"
+            focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all"
         />
         {loading && <Loader2 size={13} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-muted-foreground" />}
       </div>
@@ -97,7 +97,7 @@ export function CustomerSearch({ currency }: { currency?: string }) {
             <div className="flex gap-2">
               <input value={newName} onChange={(e) => setNewName(e.target.value)}
                 placeholder={`Create "${query}"…`}
-                className="flex-1 px-2.5 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/30" />
+                className="flex-1 px-2.5 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-info/30" />
               <button onClick={handleQuickCreate} disabled={!newName.trim() || creating}
                 className="flex items-center gap-1 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg disabled:opacity-50 transition-all">
                 {creating ? <Loader2 size={11} className="animate-spin" /> : <Plus size={11} />}

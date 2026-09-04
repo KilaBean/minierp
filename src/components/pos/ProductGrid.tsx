@@ -41,7 +41,7 @@ export function ProductGrid({ products, categories, currency = "USD" }: Props) {
             placeholder="Search products or scan barcode…"
             className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-xl
               text-foreground placeholder:text-muted-foreground
-              focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all"
+              focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all"
           />
         </div>
         {/* Category chips */}

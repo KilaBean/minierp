@@ -27,8 +27,8 @@ export function ReportSummaryCards({ summary, currency = "USD" }: Props) {
       title:   "Profit (MTD)",
       value:   formatCurrency(summary.month_profit, currency),
       icon:    summary.month_profit >= 0 ? TrendingUp : TrendingDown,
-      iconBg:  summary.month_profit >= 0 ? "bg-positive/15" : "bg-negative/15",
-      iconColor: summary.month_profit >= 0 ? "text-positive" : "text-negative",
+      iconBg:  summary.month_profit >= 0 ? "bg-muted" : "bg-negative/15",
+      iconColor: summary.month_profit >= 0 ? "text-foreground" : "text-negative",
       sub:     `Margin: ${summary.month_revenue > 0 ? ((summary.month_profit / summary.month_revenue) * 100).toFixed(1) : 0}%`,
     },
     {

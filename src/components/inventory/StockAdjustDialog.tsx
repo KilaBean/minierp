@@ -76,7 +76,7 @@ export function StockAdjustDialog({ product, onClose }: Props) {
           </label>
           <input type="number" min="0" value={qty} onChange={(e) => setQty(e.target.value)}
             placeholder="0"
-            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all" />
+            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
         </div>
 
         {qty && quantity > 0 && (
@@ -94,7 +94,7 @@ export function StockAdjustDialog({ product, onClose }: Props) {
           </label>
           <input type="text" value={notes} onChange={(e) => setNotes(e.target.value)}
             placeholder="e.g. Restocked from supplier"
-            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all" />
+            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
         </div>
 
         <div className="flex gap-3">

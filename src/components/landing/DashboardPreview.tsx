@@ -16,10 +16,10 @@ function DashboardMockup() {
     <div className="p-5">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
         {[
-          { label: "Revenue",  val: "$24,530", color: "text-positive" },
+          { label: "Revenue",  val: "$24,530", color: "text-foreground" },
           { label: "Expenses", val: "$8,210",  color: "text-negative"     },
-          { label: "Profit",   val: "$16,320", color: "text-primary"  },
-          { label: "Orders",   val: "342",     color: "text-warning"   },
+          { label: "Profit",   val: "$16,320", color: "text-foreground" },
+          { label: "Orders",   val: "342",     color: "text-foreground" },
         ].map((s) => (
           <div key={s.label} className="bg-background rounded-xl p-3 border border-border">
             <div className="text-muted-foreground text-xs mb-1">{s.label}</div>
@@ -33,7 +33,7 @@ function DashboardMockup() {
           <div className="flex items-end gap-1 h-28">
             {[35,55,40,70,50,80,65,90,60,75,85,70,95,80,100].map((h, i) => (
               <div key={i} className="flex-1 rounded-t-sm"
-                style={{ height: `${h}%`, background: `rgba(99,102,241,${0.15 + i * 0.03})` }} />
+                style={{ height: `${h}%`, background: `hsl(var(--chart-1) / ${0.25 + i * 0.05})` }} />
             ))}
           </div>
         </div>
@@ -142,7 +142,7 @@ function CustomersMockup() {
               <div className="text-xs text-foreground">{name}</div>
               <div className="text-xs text-muted-foreground">{[12,8,24,5][i]} purchases</div>
             </div>
-            <div className="text-xs text-primary">${[420,310,890,150][i]}</div>
+            <div className="text-xs text-muted-foreground">${[420,310,890,150][i]}</div>
           </div>
         ))}
       </div>

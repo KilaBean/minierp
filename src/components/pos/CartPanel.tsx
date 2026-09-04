@@ -95,7 +95,7 @@ export function CartPanel({ currency, taxRate = 0 }: Props) {
                 <input type="number" min="0" value={item.discount_amount || ""}
                   onChange={(e) => updateItemDiscount(item.product.id, parseFloat(e.target.value) || 0)}
                   placeholder="0"
-                  className="w-20 px-2 py-0.5 text-xs bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-1 focus:ring-primary/30" />
+                  className="w-20 px-2 py-0.5 text-xs bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-1 focus:ring-info/30" />
               </div>
             </div>
           ))
@@ -111,7 +111,7 @@ export function CartPanel({ currency, taxRate = 0 }: Props) {
             <input type="number" min="0" value={discount || ""}
               onChange={(e) => setDiscount(parseFloat(e.target.value) || 0)}
               placeholder="0"
-              className="w-24 px-2.5 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-1 focus:ring-primary/30 text-right" />
+              className="w-24 px-2.5 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-1 focus:ring-info/30 text-right" />
           </div>
 
           {/* Totals */}
@@ -149,7 +149,7 @@ export function CartPanel({ currency, taxRate = 0 }: Props) {
           {/* Notes */}
           <input value={notes} onChange={(e) => setNotes(e.target.value)}
             placeholder="Order notes (optional)…"
-            className="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/30" />
+            className="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-info/30" />
 
           {/* Checkout */}
           <CheckoutButton total={grandTotal} currency={currency} />

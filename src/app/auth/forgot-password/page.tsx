@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { forgotPassword } from "@/lib/actions/auth";
 import { forgotPasswordSchema, ForgotPasswordFormData } from "@/lib/validations";
 
-const inputCls = "w-full px-4 py-3 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all";
+const inputCls = "w-full px-4 py-3 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
 
 export default function ForgotPasswordPage() {
   const [isPending, setIsPending] = useState(false);
@@ -44,7 +44,7 @@ export default function ForgotPasswordPage() {
           We&apos;ve sent you a password reset link. Click it to create a new password.
         </p>
         <Link href="/auth/login"
-          className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors">
+          className="inline-flex items-center gap-2 text-sm text-info hover:text-info/80 transition-colors">
           <ArrowLeft size={14} /> Back to sign in
         </Link>
       </div>

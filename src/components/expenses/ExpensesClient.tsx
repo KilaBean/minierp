@@ -22,7 +22,7 @@ interface Props {
   page: number; categories: ExpenseCategory[]; currency?: string;
 }
 
-const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all";
+const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
 
 function ExpenseDialog({ expense, categories, onClose }: { expense?: Expense | null; categories: ExpenseCategory[]; onClose: () => void }) {
   const [pending, setPending] = useState(false);
@@ -74,9 +74,9 @@ function ExpenseDialog({ expense, categories, onClose }: { expense?: Expense | n
             </select>
             <div className="flex gap-2 mt-1.5">
               <input value={newCat} onChange={(e) => setNewCat(e.target.value)} placeholder="New category…"
-                className="flex-1 px-2.5 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/30" />
+                className="flex-1 px-2.5 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-info/30" />
               <button type="button" onClick={handleAddCategory} disabled={!newCat.trim()}
-                className="px-3 py-1.5 text-xs bg-primary/15 text-primary rounded-lg disabled:opacity-40 transition-all">Add</button>
+                className="px-3 py-1.5 text-xs bg-info/15 text-info rounded-lg disabled:opacity-40 transition-all">Add</button>
             </div>
           </div>
           <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Notes</label>
@@ -142,17 +142,17 @@ export function ExpensesClient({ initialData, total, totalPages, page, categorie
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input value={search} onChange={(e) => { setSearch(e.target.value); debouncedSearch(e.target.value); }}
             placeholder="Search expenses…"
-            className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all" />
+            className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
         </div>
         <select value={params.get("category_id") ?? ""} onChange={(e) => push("category_id", e.target.value)}
-          className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+          className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all">
           <option value="">All categories</option>
           {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
         <input type="date" value={params.get("date_from") ?? ""} onChange={(e) => push("date_from", e.target.value)}
-          className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
+          className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all" />
         <input type="date" value={params.get("date_to") ?? ""} onChange={(e) => push("date_to", e.target.value)}
-          className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
+          className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all" />
         {(params.get("search") || params.get("category_id") || params.get("date_from")) && (
           <button onClick={() => { setSearch(""); router.push(pathname); }}
             className="flex items-center gap-1.5 px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground transition-colors">

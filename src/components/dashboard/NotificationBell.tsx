@@ -13,7 +13,7 @@ import { formatRelativeTime } from "@/lib/utils/index";
 import { cn } from "@/lib/utils";
 
 const typeConfig = {
-  info:    { icon: Info,          color: "text-primary", bg: "bg-primary/10"  },
+  info:    { icon: Info,          color: "text-info",    bg: "bg-info/10"     },
   warning: { icon: AlertTriangle, color: "text-warning",  bg: "bg-warning/10"   },
   success: { icon: CheckCircle,   color: "text-positive",bg: "bg-positive/10" },
   error:   { icon: XCircle,       color: "text-negative",    bg: "bg-negative/10"     },

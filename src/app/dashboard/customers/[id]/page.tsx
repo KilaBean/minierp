@@ -109,7 +109,7 @@ export default async function CustomerDetailPage({ params }: Props) {
                   <tr key={s.id}
                     className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
                     <td className="px-4 py-3 text-sm font-mono font-medium text-foreground">
-                      <Link href={`/dashboard/sales/${s.id}`} className="hover:text-primary transition-colors">{s.sale_number}</Link>
+                      <Link href={`/dashboard/sales/${s.id}`} className="hover:text-info transition-colors">{s.sale_number}</Link>
                     </td>
                     <td className="px-4 py-3 text-sm text-muted-foreground capitalize">{s.payment_method?.replace("_", " ")}</td>
                     <td className="px-4 py-3 text-sm font-semibold text-foreground text-right tabular-nums">{formatCurrency(s.total_amount, currency)}</td>

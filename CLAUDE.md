@@ -173,17 +173,30 @@ NEXT_PUBLIC_APP_NAME=
 ### Theming & Colour
 - Colour lives in `src/app/globals.css` as HSL tokens and is exposed through
   `tailwind.config.ts`. **Never use Tailwind's named palette** (`sky-500`,
-  `emerald-600`, …) in a component — that is how the theme drifted before.
-- Use `primary` for accent, `positive` / `negative` / `warning` / `neutral`
-  for status, `chart-1`…`chart-5` for series. Each token already adapts
-  between light and dark, so `text-positive` needs no `dark:` twin.
+  `emerald-600`, …) in a component, and no raw `#hex` or `rgb()` either —
+  that is how the theme drifted before. Check both: an `rgba()` literal
+  survived a sweep that only looked for `#hex`.
+- Any new colour must clear WCAG AA against `card`, `background` **and**
+  `muted` — a value can pass on white cards and still fail as text on the
+  grey canvas.
+- `primary` is the brand green and is **brand only** — logo, primary CTA,
+  active nav, the income chart series. Anything interactive (links, sort
+  controls, focus rings, secondary actions) uses `info`, the blue.
+- Use `positive` / `negative` / `warning` / `neutral` for status and
+  `chart-1`…`chart-5` for series. Each token already adapts between light
+  and dark, so `text-positive` needs no `dark:` twin.
+- **Money going up is not green.** With a green brand, a green delta reads
+  as "brand" rather than "good". Direction is carried by a caret with
+  neutral text; only the decline is coloured. `positive` is reserved for
+  genuine state (a completed sale, in-stock) and is a deep forest kept
+  well away from the brand green.
 - Charts take real colour strings, so read the token:
   `fill="hsl(var(--chart-1))"`.
 - On a token-filled surface use that token's foreground
   (`bg-primary text-primary-foreground`), never `text-white` — `primary`
   lightens in dark mode and white text drops below AA.
-- Series colour encodes rank, not category: one indigo ramp plus a slate
-  contrast tone. No rainbow palettes.
+- Series colour follows the accounting convention: `chart-1` is the income
+  green, `chart-2`–`chart-5` a blue-to-slate ramp. No rainbow palettes.
 - One type family (DM Sans, loaded via `next/font`). No display face.
 
 ### Currency & Formatting

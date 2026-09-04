@@ -27,10 +27,10 @@ export function SalesFilters() {
         <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <input value={search} onChange={(e) => { setSearch(e.target.value); debouncedSearch(e.target.value); }}
           placeholder="Search by sale number…"
-          className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all" />
+          className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
       </div>
       <select value={params.get("status") ?? ""} onChange={(e) => push("status", e.target.value)}
-        className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+        className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all">
         <option value="">All status</option>
         <option value="completed">Completed</option>
         <option value="pending">Pending</option>
@@ -38,7 +38,7 @@ export function SalesFilters() {
         <option value="refunded">Refunded</option>
       </select>
       <select value={params.get("payment_method") ?? ""} onChange={(e) => push("payment_method", e.target.value)}
-        className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+        className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all">
         <option value="">All payments</option>
         <option value="cash">Cash</option>
         <option value="card">Card</option>
@@ -46,9 +46,9 @@ export function SalesFilters() {
         <option value="bank_transfer">Bank Transfer</option>
       </select>
       <input type="date" value={params.get("date_from") ?? ""} onChange={(e) => push("date_from", e.target.value)}
-        className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
+        className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all" />
       <input type="date" value={params.get("date_to") ?? ""} onChange={(e) => push("date_to", e.target.value)}
-        className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
+        className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all" />
       {hasFilters && (
         <button onClick={() => { setSearch(""); router.push(pathname); }}
           className="flex items-center gap-1.5 px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground transition-colors">

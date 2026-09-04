@@ -118,10 +118,10 @@ export function Hero() {
                 <div className="flex-1 p-4 md:p-6 overflow-hidden">
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                     {[
-                      { label: "Revenue",  value: "$24,530", color: "text-positive" },
+                      { label: "Revenue",  value: "$24,530", color: "text-foreground" },
                       { label: "Expenses", value: "$8,210",  color: "text-negative"     },
-                      { label: "Profit",   value: "$16,320", color: "text-primary"  },
-                      { label: "Sales",    value: "342",     color: "text-warning"   },
+                      { label: "Profit",   value: "$16,320", color: "text-foreground" },
+                      { label: "Sales",    value: "342",     color: "text-foreground" },
                     ].map((s) => (
                       <div key={s.label} className="bg-background rounded-xl p-3 border border-border">
                         <div className="text-muted-foreground text-xs mb-1">{s.label}</div>
@@ -132,7 +132,7 @@ export function Hero() {
                   <div className="bg-background rounded-xl border border-border p-4 h-36 md:h-48 flex items-end gap-1.5">
                     {[40,65,45,80,55,70,90,60,75,85,70,95].map((h, i) => (
                       <div key={i} className="flex-1 rounded-t-sm"
-                        style={{ height: `${h}%`, background: i === 11 ? "rgb(99,102,241)" : `rgba(99,102,241,${0.2 + i * 0.02})` }} />
+                        style={{ height: `${h}%`, background: i === 11 ? "hsl(var(--chart-1))" : `hsl(var(--chart-1) / ${0.25 + i * 0.04})` }} />
                     ))}
                   </div>
                 </div>

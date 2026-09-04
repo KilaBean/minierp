@@ -51,7 +51,7 @@ export function ProductFilters({ categories }: Props) {
           placeholder="Search products or SKU…"
           className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-xl
             text-foreground placeholder:text-muted-foreground
-            focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all"
+            focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all"
         />
       </div>
 
@@ -60,7 +60,7 @@ export function ProductFilters({ categories }: Props) {
         value={activeCategory}
         onChange={(e) => push("category_id", e.target.value)}
         className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl
-          text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+          text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all"
       >
         <option value="">All categories</option>
         {categories.map((c) => (
@@ -73,7 +73,7 @@ export function ProductFilters({ categories }: Props) {
         value={activeStatus}
         onChange={(e) => push("status", e.target.value)}
         className="px-3 py-2.5 text-sm bg-background border border-border rounded-xl
-          text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+          text-foreground focus:outline-none focus:ring-2 focus:ring-info/20 transition-all"
       >
         <option value="">All status</option>
         <option value="active">Active</option>

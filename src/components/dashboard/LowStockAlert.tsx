@@ -22,7 +22,7 @@ export function LowStockAlert({ data }: { data: LowStockItem[] }) {
             </span>
           )}
         </div>
-        <Link href="/dashboard/inventory" className="text-xs text-primary hover:text-primary transition-colors">
+        <Link href="/dashboard/inventory" className="text-xs text-info hover:text-info/80 transition-colors">
           View all
         </Link>
       </div>

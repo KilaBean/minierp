@@ -47,7 +47,7 @@ export function CategoryDialog({ category, onClose }: Props) {
           <div>
             <label className="block text-sm font-medium text-foreground/70 mb-1.5">Name *</label>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Beverages"
-              className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all" />
+              className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
           </div>
           <div>
             <label className="block text-sm font-medium text-foreground/70 mb-1.5">
@@ -55,7 +55,7 @@ export function CategoryDialog({ category, onClose }: Props) {
             </label>
             <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2}
               placeholder="Optional description…"
-              className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all" />
+              className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
           </div>
         </div>
         <div className="flex gap-3">

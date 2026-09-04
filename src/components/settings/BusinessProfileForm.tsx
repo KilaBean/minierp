@@ -59,7 +59,7 @@ export function BusinessProfileForm({ business }: { business: Business }) {
     } finally { setPending(false); }
   }
 
-  const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all";
+  const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">

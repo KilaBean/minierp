@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { signUp } from "@/lib/actions/auth";
 import { registerSchema, RegisterFormData } from "@/lib/validations";
 
-const inputCls = "w-full px-4 py-3 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all";
+const inputCls = "w-full px-4 py-3 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -117,7 +117,7 @@ export default function RegisterPage() {
       <div className="mt-6 text-center">
         <p className="text-sm text-muted-foreground">
           Already have an account?{" "}
-          <Link href="/auth/login" className="text-primary hover:text-primary/80 font-medium transition-colors">
+          <Link href="/auth/login" className="text-info hover:text-info/80 font-medium transition-colors">
             Sign in
           </Link>
         </p>

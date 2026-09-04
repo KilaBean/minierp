@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { signIn } from "@/lib/actions/auth";
 import { loginSchema, LoginFormData } from "@/lib/validations";
 
-const inputCls = "w-full px-4 py-3 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all";
+const inputCls = "w-full px-4 py-3 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
 
 const TIMEOUT_MS = 12000;
 
@@ -87,7 +87,7 @@ export default function LoginPage({ searchParams }: { searchParams?: Promise<{ e
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <label className="block text-sm font-medium text-foreground/70">Password</label>
-            <Link href="/auth/forgot-password" className="text-xs text-primary hover:text-primary/80 transition-colors">
+            <Link href="/auth/forgot-password" className="text-xs text-info hover:text-info/80 transition-colors">
               Forgot password?
             </Link>
           </div>
@@ -111,7 +111,7 @@ export default function LoginPage({ searchParams }: { searchParams?: Promise<{ e
       <div className="mt-6 text-center">
         <p className="text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
-          <Link href="/auth/register" className="text-primary hover:text-primary/80 font-medium transition-colors">
+          <Link href="/auth/register" className="text-info hover:text-info/80 font-medium transition-colors">
             Create one free
           </Link>
         </p>
