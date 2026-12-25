@@ -206,7 +206,7 @@ export function NotificationBell({ businessId }: { businessId: string }) {
                       {n.body && (
                         <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</p>
                       )}
-                      <p className="text-xs text-muted-foreground/50 mt-1">
+                      <p className="text-xs text-muted-foreground mt-1">
                         {formatRelativeTime(n.created_at)}
                       </p>
                     </div>

@@ -67,7 +67,7 @@ export default function LoginPage({ searchParams }: { searchParams?: Promise<{ e
           <WifiOff size={16} className="text-warning mt-0.5 flex-shrink-0" />
           <div>
             <p className="text-sm font-medium text-warning">Server is waking up</p>
-            <p className="text-xs text-warning/70 mt-0.5">
+            <p className="text-xs text-warning mt-0.5">
               The database is resuming from sleep. Wait 1–2 minutes then try again.
             </p>
             <button onClick={() => setIsOffline(false)} className="mt-2 text-xs text-warning underline">
@@ -87,7 +87,7 @@ export default function LoginPage({ searchParams }: { searchParams?: Promise<{ e
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <label className="block text-sm font-medium text-foreground">Password</label>
-            <Link href="/auth/forgot-password" className="text-xs text-info hover:text-info/80 transition-colors">
+            <Link href="/auth/forgot-password" className="text-xs text-info hover:underline">
               Forgot password?
             </Link>
           </div>
@@ -111,7 +111,7 @@ export default function LoginPage({ searchParams }: { searchParams?: Promise<{ e
       <div className="mt-6 text-center">
         <p className="text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
-          <Link href="/auth/register" className="text-info hover:text-info/80 font-medium transition-colors">
+          <Link href="/auth/register" className="text-info hover:underline font-medium">
             Create one free
           </Link>
         </p>

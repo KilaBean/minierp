@@ -179,6 +179,15 @@ NEXT_PUBLIC_APP_NAME=
 - Any new colour must clear WCAG AA against `card`, `background` **and**
   `muted` — a value can pass on white cards and still fail as text on the
   grey canvas.
+- **Never put an opacity modifier on a foreground token** for text —
+  no `text-foreground/70`, `text-muted-foreground/50`,
+  `text-primary-foreground/80`, `hover:text-info/80`. Every foreground
+  token is tuned to sit just above AA, so *any* alpha drops it under:
+  `muted-foreground` goes 5.07 → 2.46 at `/60`, and
+  `primary-foreground` on the brand green goes 5.48 → 3.54 at `/70`.
+  Use the designed token at full strength and let weight or a different
+  token carry the emphasis; for a link hover use `hover:underline`.
+  Reduced opacity is fine on decorative icons, which carry no text.
 - `primary` is the brand green and is **brand only** — logo, primary CTA,
   active nav, the income chart series. Anything interactive (links, sort
   controls, focus rings, secondary actions) uses `info`, the blue.

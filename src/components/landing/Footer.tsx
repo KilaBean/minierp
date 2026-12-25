@@ -41,7 +41,7 @@ export function Footer() {
         </div>
         <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} MiniERP. All rights reserved.</p>
-          <p className="text-sm text-muted-foreground/50">Built for small businesses worldwide</p>
+          <p className="text-sm text-muted-foreground">Built for small businesses worldwide</p>
         </div>
       </div>
     </footer>

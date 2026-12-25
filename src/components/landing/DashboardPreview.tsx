@@ -60,7 +60,7 @@ function InventoryMockup() {
     <div className="p-5">
       <div className="flex items-center justify-between mb-4">
         <div className="h-6 w-40 bg-muted rounded" />
-        <div className="h-7 w-24 bg-primary/60 rounded-lg text-xs text-primary-foreground/60 flex items-center justify-center">+ Add Product</div>
+        <div className="h-7 w-24 bg-primary rounded-lg text-xs text-primary-foreground flex items-center justify-center">+ Add Product</div>
       </div>
       <div className="bg-background rounded-md border border-border overflow-hidden">
         <div className="flex text-xs text-muted-foreground px-4 py-2 border-b border-border">

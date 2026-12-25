@@ -40,7 +40,7 @@ export function PageHeader({ title, subtitle, breadcrumbs, action, stats, classN
                   ) : (
                     <span>{b.label}</span>
                   )}
-                  {i < breadcrumbs.length - 1 && <span className="text-muted-foreground/40">/</span>}
+                  {i < breadcrumbs.length - 1 && <span className="text-muted-foreground">/</span>}
                 </span>
               ))}
             </nav>

@@ -59,7 +59,7 @@ export function CartPanel({ currency, taxRate = 0 }: Props) {
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <ShoppingCart size={32} className="text-muted-foreground/20 mb-3" />
             <p className="text-sm text-muted-foreground">Cart is empty</p>
-            <p className="text-xs text-muted-foreground/60 mt-1">Click products to add them</p>
+            <p className="text-xs text-muted-foreground mt-1">Click products to add them</p>
           </div>
         ) : (
           items.map((item) => (

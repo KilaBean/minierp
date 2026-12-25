@@ -44,7 +44,7 @@ export default function ForgotPasswordPage() {
           We&apos;ve sent you a password reset link. Click it to create a new password.
         </p>
         <Link href="/auth/login"
-          className="inline-flex items-center gap-2 text-sm text-info hover:text-info/80 transition-colors">
+          className="inline-flex items-center gap-2 text-sm text-info hover:underline">
           <ArrowLeft size={14} /> Back to sign in
         </Link>
       </div>

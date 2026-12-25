@@ -13,13 +13,13 @@ export function CTA() {
               style={{ backgroundImage: "linear-gradient(hsl(var(--primary-foreground) / 0.3) 1px,transparent 1px),linear-gradient(90deg,hsl(var(--primary-foreground) / 0.3) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
           </div>
           <div className="relative">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-foreground/10 text-primary-foreground/80 text-xs font-medium mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-foreground/10 text-primary-foreground text-xs font-medium mb-6">
               <Zap size={12} /> Ready to transform your business?
             </div>
             <h2 className="text-3xl md:text-5xl font-bold text-primary-foreground mb-4 leading-tight">
               Start running your business<br />smarter today
             </h2>
-            <p className="text-primary-foreground/70 text-lg mb-8 max-w-xl mx-auto">
+            <p className="text-primary-foreground text-lg mb-8 max-w-xl mx-auto">
               Join thousands of small businesses using MiniERP. Free forever for starters. No credit card required.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
