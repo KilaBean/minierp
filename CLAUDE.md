@@ -197,7 +197,7 @@ NEXT_PUBLIC_APP_NAME=
   lightens in dark mode and white text drops below AA.
 - Series colour follows the accounting convention: `chart-1` is the income
   green, `chart-2`–`chart-5` a blue-to-slate ramp. No rainbow palettes.
-- One type family (DM Sans, loaded via `next/font`). No display face.
+- One type family (IBM Plex Sans, loaded via `next/font`). No display face.
 
 ### Density
 The app is dense; the marketing pages are not. Keep that split.
@@ -226,10 +226,15 @@ The app is dense; the marketing pages are not. Keep that split.
 - One curve for everything, set as the Tailwind default
   (`cubic-bezier(0.2, 0, 0, 1)`, 150ms). Do not add per-component easing.
 - Every dashboard route has a `loading.tsx`. Add one with the route.
-- DM Sans has **no tabular figures** — `font-variant-numeric: tabular-nums`
-  and `font-feature-settings: "tnum"` are both no-ops on it. Money columns
-  rely on right-alignment with consistent 2dp instead. True column
-  alignment would need a different typeface.
+- IBM Plex Sans has **tabular figures by default** — every digit carries an
+  identical 600/1000em advance, so money columns align with no class and no
+  `font-variant-numeric`. The `tabular-nums` classes on numeric cells are
+  kept as a guard against a future font swap, not because they do anything
+  today. Before changing the type family, check the replacement's digit
+  advances in the font binary: DM Sans sat here previously and set `1` at
+  312 against `0` at 684 with no `tnum` lookup, which made every
+  `tabular-nums` in the codebase a silent no-op that still *computed*
+  correctly in the inspector.
 
 ### Currency & Formatting
 - Always use `formatCurrency(amount, currency)` from `src/lib/utils/index.ts`

@@ -1,11 +1,17 @@
-import { DM_Sans } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+// IBM Plex Sans is the one family in the app. It is chosen for its figures:
+// every digit has an identical 600/1000em advance, so money columns align
+// without `font-variant-numeric` and without a per-cell class. DM Sans, which
+// this replaces, set `1` at 312 against `0` at 684 and ships no `tnum`
+// lookup to correct it, which made every `tabular-nums` in the codebase a
+// silent no-op.
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-sans",
@@ -43,9 +49,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // The browser chrome cannot read CSS custom properties, so these are the
+  // only literal colours in the app. They must track `--background` in
+  // globals.css by hand: hsl(225 15% 10%) and hsl(225 20% 96%).
   themeColor: [
-    { media: "(prefers-color-scheme: dark)",  color: "#0b111f" },
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)",  color: "#16181d" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f4f7" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -53,7 +62,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={dmSans.variable}>
+    <html lang="en" suppressHydrationWarning className={plexSans.variable}>
       <body className="antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <TooltipProvider>
