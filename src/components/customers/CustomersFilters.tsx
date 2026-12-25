@@ -20,7 +20,7 @@ export function CustomersFilters() {
         <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <input value={search} onChange={(e) => { setSearch(e.target.value); debouncedSearch(e.target.value); }}
           placeholder="Search customers…"
-          className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
+          className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-colors" />
       </div>
       {search && (
         <button onClick={() => { setSearch(""); router.push(pathname); }}

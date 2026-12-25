@@ -29,7 +29,7 @@ export default function DashboardError({
       </p>
       <button
         onClick={reset}
-        className="flex items-center gap-2 px-4 py-1.5.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-all"
+        className="flex items-center gap-2 px-4 py-1.5.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-colors"
       >
         <RefreshCw size={15} />
         Try again

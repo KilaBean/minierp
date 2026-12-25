@@ -212,6 +212,25 @@ The app is dense; the marketing pages are not. Keep that split.
 - `src/components/landing/**` keeps its generous spacing deliberately —
   apply density changes to app surfaces only.
 
+### Typography & Motion
+- Weight carries hierarchy, so spend it sparingly. Body text is regular
+  (no class). `font-medium` is for labels and the one identifier in a row,
+  `font-semibold` for headings and table headers, `font-bold` for display
+  sizes only. **Never `font-bold` below `text-base`** — bold at 12-14px
+  reads muddy rather than emphatic.
+- A muted colour with a medium weight contradicts itself. Pick one.
+- Never `transition-all`: it animates every property including layout.
+  Use `transition-colors` for hover/focus, `transition-transform` for
+  movement, and an explicit `transition-[width]` / `transition-[margin]`
+  when a layout property really is animating.
+- One curve for everything, set as the Tailwind default
+  (`cubic-bezier(0.2, 0, 0, 1)`, 150ms). Do not add per-component easing.
+- Every dashboard route has a `loading.tsx`. Add one with the route.
+- DM Sans has **no tabular figures** — `font-variant-numeric: tabular-nums`
+  and `font-feature-settings: "tnum"` are both no-ops on it. Money columns
+  rely on right-alignment with consistent 2dp instead. True column
+  alignment would need a different typeface.
+
 ### Currency & Formatting
 - Always use `formatCurrency(amount, currency)` from `src/lib/utils/index.ts`
 - Business currency is stored in `businesses.currency`. On the server read it

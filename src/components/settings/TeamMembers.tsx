@@ -67,7 +67,7 @@ export function TeamMembers({ members }: { members: Member[] }) {
           return (
             <div key={member.id} className="flex items-center gap-4 px-4 py-2.5 hover:bg-muted/20 transition-colors">
               {/* Avatar */}
-              <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-sm font-bold text-primary-foreground flex-shrink-0">
+              <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-sm font-semibold text-primary-foreground flex-shrink-0">
                 {member.full_name ? getInitials(member.full_name) : member.email[0].toUpperCase()}
               </div>
 
@@ -90,7 +90,7 @@ export function TeamMembers({ members }: { members: Member[] }) {
                   value={member.role}
                   disabled={isPending}
                   onChange={(e) => handleRoleChange(member.id, e.target.value as UserRole)}
-                  className="px-2.5 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-1 focus:ring-info/30 transition-all disabled:opacity-50"
+                  className="px-2.5 py-1.5 text-xs bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-1 focus:ring-info/30 transition-colors disabled:opacity-50"
                 >
                   <option value="admin">Admin</option>
                   <option value="manager">Manager</option>
@@ -107,15 +107,15 @@ export function TeamMembers({ members }: { members: Member[] }) {
                 confirmId === member.id ? (
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs text-muted-foreground hidden sm:inline">Remove?</span>
-                    <button onClick={() => setConfirmId(null)} className="text-xs px-2 py-1 border border-border rounded-lg text-muted-foreground hover:text-foreground transition-all">No</button>
+                    <button onClick={() => setConfirmId(null)} className="text-xs px-2 py-1 border border-border rounded-lg text-muted-foreground hover:text-foreground transition-colors">No</button>
                     <button onClick={() => handleRemove(member.id)} disabled={isPending}
-                      className="text-xs px-2 py-1 bg-negative hover:bg-negative/90 text-primary-foreground rounded-lg transition-all disabled:opacity-60">
+                      className="text-xs px-2 py-1 bg-negative hover:bg-negative/90 text-primary-foreground rounded-lg transition-colors disabled:opacity-60">
                       {isPending ? <Loader2 size={11} className="animate-spin" /> : "Yes"}
                     </button>
                   </div>
                 ) : (
                   <button onClick={() => setConfirmId(member.id)} disabled={isPending}
-                    className="p-1.5 rounded-lg text-muted-foreground hover:text-negative hover:bg-negative/10 transition-all disabled:opacity-40">
+                    className="p-1.5 rounded-lg text-muted-foreground hover:text-negative hover:bg-negative/10 transition-colors disabled:opacity-40">
                     {isPending ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
                   </button>
                 )

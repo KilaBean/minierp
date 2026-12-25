@@ -19,13 +19,13 @@ export default function NotFound() {
       <div className="flex items-center gap-3">
         <Link
           href="/dashboard"
-          className="px-4 py-1.5.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-all"
+          className="px-4 py-1.5.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-colors"
         >
           Go to Dashboard
         </Link>
         <Link
           href="/"
-          className="px-4 py-1.5.5 border border-border text-muted-foreground hover:text-foreground text-sm rounded-md transition-all"
+          className="px-4 py-1.5.5 border border-border text-muted-foreground hover:text-foreground text-sm rounded-md transition-colors"
         >
           Back to Home
         </Link>

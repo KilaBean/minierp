@@ -60,7 +60,7 @@ export function Navbar() {
             <button
               onClick={() => setTheme(isDark ? "light" : "dark")}
               title={mounted ? (isDark ? "Switch to light mode" : "Switch to dark mode") : "Toggle theme"}
-              className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+              className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
             >
               {mounted ? (isDark ? <Sun size={16} /> : <Moon size={16} />) : <Sun size={16} />}
             </button>
@@ -79,7 +79,7 @@ export function Navbar() {
             <button
               onClick={() => setTheme(isDark ? "light" : "dark")}
               title={mounted ? (isDark ? "Switch to light mode" : "Switch to dark mode") : "Toggle theme"}
-              className="p-2 rounded-lg text-muted-foreground hover:text-foreground transition-all"
+              className="p-2 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
             >
               {mounted ? (isDark ? <Sun size={16} /> : <Moon size={16} />) : <Sun size={16} />}
             </button>

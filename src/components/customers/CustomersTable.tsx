@@ -71,7 +71,7 @@ export function CustomersTable({ data, total, page, totalPages, sort, dir }: Pro
                 className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors cursor-pointer">
                 <td className="px-3 py-2">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center text-xs font-bold text-primary flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center text-xs font-semibold text-primary flex-shrink-0">
                       {c.name[0].toUpperCase()}
                     </div>
                     <span className="text-sm font-medium text-foreground">{c.name}</span>
@@ -95,9 +95,9 @@ export function CustomersTable({ data, total, page, totalPages, sort, dir }: Pro
         <div className="flex items-center justify-between px-3 py-2 border-t border-border">
           <span className="text-xs text-muted-foreground">{total} customers</span>
           <div className="flex items-center gap-2">
-            <button onClick={() => changePage(page - 1)} disabled={page <= 1} className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 transition-all"><ChevronLeft size={15} /></button>
+            <button onClick={() => changePage(page - 1)} disabled={page <= 1} className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"><ChevronLeft size={15} /></button>
             <span className="text-xs text-muted-foreground px-2">{page} / {totalPages}</span>
-            <button onClick={() => changePage(page + 1)} disabled={page >= totalPages} className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 transition-all"><ChevronRight size={15} /></button>
+            <button onClick={() => changePage(page + 1)} disabled={page >= totalPages} className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"><ChevronRight size={15} /></button>
           </div>
         </div>
       )}

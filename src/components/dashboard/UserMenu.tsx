@@ -21,7 +21,7 @@ export function UserMenu() {
       <DropdownMenuTrigger asChild>
         <button
           aria-label="Account menu"
-          className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground ml-1 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-info/40 transition-all"
+          className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-xs font-semibold text-primary-foreground ml-1 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-info/40 transition-colors"
         >
           {user?.full_name ? getInitials(user.full_name) : "U"}
         </button>

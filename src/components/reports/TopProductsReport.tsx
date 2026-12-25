@@ -40,7 +40,7 @@ export function TopProductsReport({ data, currency = "USD" }: Props) {
             <div key={row.product_id} className="px-4 py-2.5 hover:bg-muted/20 transition-colors">
               <div className="flex items-start gap-4">
                 {/* Rank */}
-                <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5"
+                <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0 mt-0.5"
                   style={{ background: `${COLORS[i % COLORS.length]}20`, color: COLORS[i % COLORS.length] }}>
                   {i + 1}
                 </span>
@@ -51,13 +51,13 @@ export function TopProductsReport({ data, currency = "USD" }: Props) {
                       <p className="text-xs text-muted-foreground">{row.category}{row.sku ? ` · ${row.sku}` : ""}</p>
                     </div>
                     <div className="text-right flex-shrink-0">
-                      <p className="text-sm font-bold text-foreground">{formatCurrency(row.revenue, currency)}</p>
+                      <p className="text-sm font-semibold text-foreground">{formatCurrency(row.revenue, currency)}</p>
                       <p className="text-xs text-muted-foreground">{row.units_sold} units</p>
                     </div>
                   </div>
                   {/* Progress bar */}
                   <div className="h-1.5 bg-muted rounded-full overflow-hidden">
-                    <div className="h-full rounded-full transition-all"
+                    <div className="h-full rounded-full transition-colors"
                       style={{ width: `${(row.revenue / maxRevenue) * 100}%`, background: COLORS[i % COLORS.length] }} />
                   </div>
                 </div>

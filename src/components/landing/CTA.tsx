@@ -24,12 +24,12 @@ export function CTA() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/auth/register"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 bg-primary-foreground text-primary rounded-md font-semibold hover:bg-primary-foreground/90 transition-all duration-200 shadow-sm">
+                className="group inline-flex items-center gap-2 px-7 py-3.5 bg-primary-foreground text-primary rounded-md font-semibold hover:bg-primary-foreground/90 transition-colors duration-200 shadow-sm">
                 Get started for free
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link href="/auth/login"
-                className="inline-flex items-center gap-2 px-7 py-3.5 border border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 rounded-md font-medium transition-all duration-200">
+                className="inline-flex items-center gap-2 px-7 py-3.5 border border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 rounded-md font-medium transition-colors duration-200">
                 Sign in to your account
               </Link>
             </div>

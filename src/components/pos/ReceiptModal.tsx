@@ -121,7 +121,7 @@ export function ReceiptModal({ saleId, saleNumber, currency, onClose }: Props) {
         <div className="flex items-center justify-between px-4 py-2.5 border-b border-border">
           <div className="flex items-center gap-2">
             <CheckCircle size={18} className="text-positive" />
-            <span className="text-sm font-bold text-foreground">Sale Complete</span>
+            <span className="text-sm font-semibold text-foreground">Sale Complete</span>
           </div>
           <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors">
             <X size={18} />
@@ -198,11 +198,11 @@ export function ReceiptModal({ saleId, saleNumber, currency, onClose }: Props) {
             {/* Actions */}
             <div className="flex gap-3 px-5 pb-5">
               <button onClick={handlePrint}
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 border border-border rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-all">
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 border border-border rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">
                 <Printer size={15} /> Print receipt
               </button>
               <button onClick={onClose}
-                className="flex-1 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md text-sm font-semibold transition-all">
+                className="flex-1 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md text-sm font-semibold transition-colors">
                 New Sale
               </button>
             </div>

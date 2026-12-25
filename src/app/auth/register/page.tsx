@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { signUp } from "@/lib/actions/auth";
 import { registerSchema, RegisterFormData } from "@/lib/validations";
 
-const inputCls = "w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
+const inputCls = "w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-colors";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -47,7 +47,7 @@ export default function RegisterPage() {
           Check your email to verify your account, then sign in to get started.
         </p>
         <button onClick={() => router.push("/auth/login")}
-          className="w-full py-3 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold text-sm transition-all">
+          className="w-full py-3 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold text-sm transition-colors">
           Go to sign in
         </button>
       </div>
@@ -101,7 +101,7 @@ export default function RegisterPage() {
         </div>
 
         <button type="submit" disabled={isPending}
-          className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground rounded-md font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 mt-2">
+          className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground rounded-md font-semibold text-sm transition-colors duration-200 flex items-center justify-center gap-2 mt-2">
           {isPending && <Loader2 size={16} className="animate-spin" />}
           {isPending ? "Creating account…" : "Create free account"}
         </button>

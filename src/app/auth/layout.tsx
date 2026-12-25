@@ -30,7 +30,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               &ldquo;MiniERP gave us full visibility into our operations. We went from guessing to knowing.&rdquo;
             </p>
             <footer className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-warning flex items-center justify-center text-sm font-bold text-primary-foreground">
+              <div className="w-10 h-10 rounded-full bg-warning flex items-center justify-center text-sm font-semibold text-primary-foreground">
                 PT
               </div>
               <div>

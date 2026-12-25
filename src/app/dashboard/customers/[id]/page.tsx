@@ -72,11 +72,11 @@ export default async function CustomerDetailPage({ params }: Props) {
 
         <div className="grid grid-cols-2 gap-3 mt-6">
           <div className="bg-muted/50 border border-border rounded-md px-3 py-2">
-            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total spent</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider">Total spent</div>
             <div className="text-lg font-bold text-foreground mt-0.5 tabular-nums">{formatCurrency(customer.total_purchases, currency)}</div>
           </div>
           <div className="bg-muted/50 border border-border rounded-md px-3 py-2">
-            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Orders</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider">Orders</div>
             <div className="text-lg font-bold text-foreground mt-0.5 tabular-nums">{sales.length}</div>
           </div>
         </div>

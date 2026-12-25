@@ -23,7 +23,7 @@ function CustomTooltip({ active, payload, currency }: ChartTooltipProps<TopProdu
   return (
     <div className="bg-popover border border-border rounded-md p-3 shadow-sm">
       <p className="text-xs font-medium text-foreground mb-1">{d.product_name}</p>
-      <p className="text-sm font-bold text-primary">{formatCurrency(d.revenue, currency)}</p>
+      <p className="text-sm font-semibold text-primary">{formatCurrency(d.revenue, currency)}</p>
       <p className="text-xs text-muted-foreground">{d.total_sold} units sold</p>
     </div>
   );

@@ -59,7 +59,7 @@ export function BusinessProfileForm({ business }: { business: Business }) {
     } finally { setPending(false); }
   }
 
-  const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
+  const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-colors";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -123,7 +123,7 @@ export function BusinessProfileForm({ business }: { business: Business }) {
 
       <div className="flex justify-end">
         <button type="submit" disabled={pending}
-          className="flex items-center gap-2 px-6 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-all disabled:opacity-60 shadow-sm">
+          className="flex items-center gap-2 px-6 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-colors disabled:opacity-60 shadow-sm">
           {pending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
           {pending ? "Saving…" : "Save settings"}
         </button>

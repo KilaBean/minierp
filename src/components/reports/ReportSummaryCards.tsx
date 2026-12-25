@@ -70,7 +70,7 @@ export function ReportSummaryCards({ summary, currency = "USD" }: Props) {
       {cards.map((card) => (
         <div key={card.title} className="bg-card border border-border rounded-lg p-4">
           <div className="flex items-start justify-between mb-3">
-            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{card.title}</p>
+            <p className="text-xs text-muted-foreground uppercase tracking-wider">{card.title}</p>
             <div className={cn("w-9 h-9 rounded-md flex items-center justify-center flex-shrink-0", card.iconBg)}>
               <card.icon size={17} className={card.iconColor} />
             </div>

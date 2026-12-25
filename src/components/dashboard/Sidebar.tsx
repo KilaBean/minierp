@@ -45,7 +45,7 @@ export function Sidebar() {
       <aside
         className={cn(
           "fixed left-0 top-0 h-full z-50 flex flex-col bg-sidebar border-r border-sidebar-border",
-          "transition-transform duration-300 ease-in-out md:transition-all",
+          "transition-transform duration-300 md:transition-[width]",
           // Width: full drawer width on mobile; desktop honors collapse
           "w-60",
           sidebarCollapsed ? "md:w-16" : "md:w-60",
@@ -60,7 +60,7 @@ export function Sidebar() {
           <button
             onClick={closeMobile}
             aria-label="Close menu"
-            className="md:hidden ml-auto p-1.5 rounded-lg text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-all"
+            className="md:hidden ml-auto p-1.5 rounded-lg text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
           >
             <X size={18} />
           </button>
@@ -70,7 +70,7 @@ export function Sidebar() {
             aria-label="Collapse sidebar"
             title="Collapse sidebar"
             className={cn(
-              "hidden md:flex ml-auto p-1.5 rounded-lg text-sidebar-foreground/40 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-all",
+              "hidden md:flex ml-auto p-1.5 rounded-lg text-sidebar-foreground/40 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors",
               sidebarCollapsed && "md:hidden",
             )}
           >
@@ -82,7 +82,7 @@ export function Sidebar() {
             const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href));
             return (
               <Link key={item.href} href={item.href} onClick={closeMobile} title={sidebarCollapsed ? item.label : undefined}
-                className={cn("flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all relative group", active ? "bg-primary/15 text-primary" : "text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent", sidebarCollapsed && "md:justify-center")}>
+                className={cn("flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors relative group", active ? "bg-primary/15 text-primary" : "text-sidebar-foreground/50 hover:text-sidebar-foreground hover:bg-sidebar-accent", sidebarCollapsed && "md:justify-center")}>
                 {active && <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-primary rounded-r-full" />}
                 <item.icon size={17} className="flex-shrink-0" />
                 <span className={cn("truncate", sidebarCollapsed && "md:hidden")}>{item.label}</span>
@@ -107,7 +107,7 @@ export function Sidebar() {
           onClick={toggleSidebar}
           aria-label="Expand sidebar"
           title="Expand sidebar"
-          className="hidden md:flex fixed left-16 top-1/2 -translate-y-1/2 z-50 w-5 h-12 bg-sidebar border border-sidebar-border border-l-0 rounded-r-lg items-center justify-center text-sidebar-foreground/40 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-all"
+          className="hidden md:flex fixed left-16 top-1/2 -translate-y-1/2 z-50 w-5 h-12 bg-sidebar border border-sidebar-border border-l-0 rounded-r-lg items-center justify-center text-sidebar-foreground/40 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
         >
           <PanelLeftOpen size={13} />
         </button>

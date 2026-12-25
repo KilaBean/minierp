@@ -20,7 +20,7 @@ function CustomTooltip({ active, payload, currency }: ChartTooltipProps<{ label?
   return (
     <div className="bg-popover border border-border rounded-md p-3 shadow-sm">
       <p className="text-xs text-muted-foreground mb-1">{dateStr}</p>
-      <p className="text-sm font-bold text-primary">{formatCurrency(payload[0]?.value ?? 0, currency)}</p>
+      <p className="text-sm font-semibold text-primary">{formatCurrency(payload[0]?.value ?? 0, currency)}</p>
       <p className="text-xs text-muted-foreground">{payload[1]?.value ?? 0} orders</p>
     </div>
   );

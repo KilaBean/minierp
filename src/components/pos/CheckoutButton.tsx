@@ -42,7 +42,7 @@ export function CheckoutButton({ total, currency }: Props) {
     <>
       <button onClick={handleCheckout} disabled={pending || cart.items.length === 0}
         className="w-full flex items-center justify-center gap-2 py-3.5 bg-primary hover:bg-primary/90
-          text-primary-foreground rounded-md font-bold text-sm transition-all
+          text-primary-foreground rounded-md font-semibold text-sm transition-colors
           disabled:opacity-50 disabled:cursor-not-allowed shadow-sm">
         {pending ? <Loader2 size={17} className="animate-spin" /> : <CreditCard size={17} />}
         {pending ? "Processing…" : `Charge ${formatCurrency(total, currency)}`}

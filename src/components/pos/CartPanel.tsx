@@ -75,17 +75,17 @@ export function CartPanel({ currency, taxRate = 0 }: Props) {
                 {/* Qty controls */}
                 <div className="flex items-center gap-2">
                   <button onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                    className="w-6 h-6 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all">
+                    className="w-6 h-6 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors">
                     <Minus size={11} />
                   </button>
                   <span className="text-sm font-semibold text-foreground w-6 text-center">{item.quantity}</span>
                   <button onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
                     disabled={item.quantity >= item.product.quantity}
-                    className="w-6 h-6 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all disabled:opacity-30">
+                    className="w-6 h-6 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors disabled:opacity-30">
                     <Plus size={11} />
                   </button>
                 </div>
-                <span className="text-sm font-bold text-foreground">
+                <span className="text-sm font-semibold text-foreground">
                   {formatCurrency(item.unit_price * item.quantity - item.discount_amount, currency)}
                 </span>
               </div>

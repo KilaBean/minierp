@@ -34,9 +34,9 @@ export function StatCard({
     : `${prefix}${value.toLocaleString()}${suffix}`;
 
   return (
-    <div className="bg-card border border-border rounded-lg p-4 transition-all duration-200">
+    <div className="bg-card border border-border rounded-lg p-4 transition-colors duration-200">
       <div className="flex items-start justify-between mb-4">
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{title}</p>
+        <p className="text-xs text-muted-foreground uppercase tracking-wider">{title}</p>
         <div className={cn("w-9 h-9 rounded-md flex items-center justify-center", iconBg)}>
           <Icon size={17} className={iconColor} />
         </div>

@@ -6,7 +6,7 @@ import { UserPlus, Loader2, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { createMember } from "@/lib/actions/settings";
 
-const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
+const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-colors";
 
 export function AddMemberDialog() {
   const [open,        setOpen]        = useState(false);
@@ -40,7 +40,7 @@ export function AddMemberDialog() {
     <>
       <button
         onClick={() => { setOpen(true); setError(""); }}
-        className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all"
+        className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-colors"
       >
         <UserPlus size={15} /> Add Member
       </button>
@@ -135,14 +135,14 @@ export function AddMemberDialog() {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-all"
+                  className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={pending}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all disabled:opacity-60"
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-colors disabled:opacity-60"
                 >
                   {pending && <Loader2 size={14} className="animate-spin" />}
                   {pending ? "Creating…" : "Create account"}

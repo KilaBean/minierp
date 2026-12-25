@@ -30,7 +30,7 @@ export function DateRangeTabs({ value }: { value: DashboardRange }) {
           key={o.value}
           onClick={() => setRange(o.value)}
           className={cn(
-            "px-3 py-1.5 text-xs font-medium rounded-md transition-all",
+            "px-3 py-1.5 text-xs font-medium rounded-md transition-colors",
             value === o.value
               ? "bg-primary text-primary-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground",

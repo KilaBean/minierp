@@ -21,7 +21,7 @@ function CustomTooltip({ active, payload, label, currency, period }: ChartToolti
   return (
     <div className="bg-popover border border-border rounded-md p-3 shadow-sm min-w-[140px]">
       <p className="text-xs text-muted-foreground mb-2">{dateStr}</p>
-      <p className="text-sm font-bold text-primary">{formatCurrency(payload[0]?.value ?? 0, currency)}</p>
+      <p className="text-sm font-semibold text-primary">{formatCurrency(payload[0]?.value ?? 0, currency)}</p>
       {payload[1] && <p className="text-xs text-muted-foreground mt-0.5">{payload[1].value} orders</p>}
     </div>
   );

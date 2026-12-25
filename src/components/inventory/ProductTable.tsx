@@ -121,21 +121,21 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
             <button
               onClick={() => setAdjustProduct(p)}
               title="Adjust stock"
-              className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+              className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
             >
               <BarChart2 size={15} />
             </button>
             <Link
               href={`/dashboard/inventory/${p.id}`}
               title="Edit product"
-              className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+              className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
             >
               <Pencil size={15} />
             </Link>
             <button
               onClick={() => setDeleteId(p.id)}
               title="Delete product"
-              className="p-1.5 rounded-lg text-muted-foreground hover:text-negative hover:bg-negative/10 transition-all"
+              className="p-1.5 rounded-lg text-muted-foreground hover:text-negative hover:bg-negative/10 transition-colors"
             >
               <Trash2 size={15} />
             </button>
@@ -207,7 +207,7 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
               <button
                 onClick={() => onPageChange(page - 1)}
                 disabled={page <= 1}
-                className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronLeft size={15} />
               </button>
@@ -217,7 +217,7 @@ export function ProductTable({ data, total, page, totalPages, currency = "USD", 
               <button
                 onClick={() => onPageChange(page + 1)}
                 disabled={page >= totalPages}
-                className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronRight size={15} />
               </button>

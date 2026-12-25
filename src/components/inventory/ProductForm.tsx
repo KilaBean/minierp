@@ -159,11 +159,11 @@ export function ProductForm({ product, categories }: Props) {
         {/* Submit */}
         <div className="flex items-center justify-end gap-3">
           <Link href="/dashboard/inventory"
-            className="px-4 py-1.5.5 text-sm text-muted-foreground hover:text-foreground border border-border rounded-md transition-all">
+            className="px-4 py-1.5.5 text-sm text-muted-foreground hover:text-foreground border border-border rounded-md transition-colors">
             Cancel
           </Link>
           <button type="submit" disabled={pending}
-            className="flex items-center gap-2 px-4 py-1.5.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-all disabled:opacity-60">
+            className="flex items-center gap-2 px-4 py-1.5.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-md transition-colors disabled:opacity-60">
             {pending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
             {pending ? "Saving…" : isEdit ? "Save changes" : "Create product"}
           </button>
@@ -185,5 +185,5 @@ function Field({ label, error, children }: { label: string; error?: string; chil
 
 const inputCls = `w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md
   text-foreground placeholder:text-muted-foreground
-  focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all
+  focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-colors
   disabled:opacity-50 disabled:cursor-not-allowed`;

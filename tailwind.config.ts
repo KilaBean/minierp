@@ -44,6 +44,14 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
+      transitionTimingFunction: {
+        // One curve for the whole app: a crisp decelerate. Set as the
+        // default so every `transition-*` inherits it without a class.
+        DEFAULT: "cubic-bezier(0.2, 0, 0, 1)",
+      },
+      transitionDuration: {
+        DEFAULT: "150ms",
+      },
       keyframes: {
         "accordion-down": { from:{height:"0"}, to:{height:"var(--radix-accordion-content-height)"} },
         "accordion-up":   { from:{height:"var(--radix-accordion-content-height)"}, to:{height:"0"} },

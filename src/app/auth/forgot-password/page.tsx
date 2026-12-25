@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { forgotPassword } from "@/lib/actions/auth";
 import { forgotPasswordSchema, ForgotPasswordFormData } from "@/lib/validations";
 
-const inputCls = "w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-all";
+const inputCls = "w-full px-3 py-2 bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-info/50 focus:ring-2 focus:ring-info/20 transition-colors";
 
 export default function ForgotPasswordPage() {
   const [isPending, setIsPending] = useState(false);
@@ -84,7 +84,7 @@ export default function ForgotPasswordPage() {
         </div>
 
         <button type="submit" disabled={isPending}
-          className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground rounded-md font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 mt-2">
+          className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground rounded-md font-semibold text-sm transition-colors duration-200 flex items-center justify-center gap-2 mt-2">
           {isPending && <Loader2 size={16} className="animate-spin" />}
           {isPending ? "Sending…" : "Send reset link"}
         </button>

@@ -113,7 +113,7 @@ function POSMockup() {
           ))}
         </div>
         <div className="border-t border-border pt-3 mb-4">
-          <div className="flex justify-between text-sm font-bold text-foreground"><span>Total</span><span>$12.50</span></div>
+          <div className="flex justify-between text-sm font-semibold text-foreground"><span>Total</span><span>$12.50</span></div>
         </div>
         <div className="bg-primary rounded-md py-2.5 text-xs text-primary-foreground text-center font-medium">Charge $12.50</div>
       </div>
@@ -135,7 +135,7 @@ function CustomersMockup() {
       <div className="bg-background rounded-md border border-border overflow-hidden">
         {["Sarah K.","James O.","Amara D.","Chen W."].map((name, i) => (
           <div key={name} className="flex items-center gap-3 px-4 py-3 border-b border-border last:border-0 hover:bg-muted/20 transition-colors">
-            <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-xs text-primary-foreground font-bold flex-shrink-0">
+            <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-xs text-primary-foreground font-semibold flex-shrink-0">
               {name[0]}
             </div>
             <div className="flex-1 min-w-0">
@@ -179,7 +179,7 @@ export function DashboardPreview() {
         <div className="flex items-center justify-center gap-2 mb-6 flex-wrap">
           {tabs.map((tab) => (
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-              className={cn("flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium transition-all duration-200",
+              className={cn("flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200",
                 activeTab === tab.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground hover:bg-accent")}>
               <tab.icon size={14} />{tab.label}
             </button>

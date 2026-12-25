@@ -23,12 +23,12 @@ export function NewCustomerDialog() {
     setPending(false);
   }
 
-  const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all";
+  const inputCls = "w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-colors";
 
   return (
     <>
       <button onClick={() => setOpen(true)}
-        className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all">
+        className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-colors">
         <Plus size={15} /> Add Customer
       </button>
 
@@ -56,9 +56,9 @@ export function NewCustomerDialog() {
               <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Notes</label>
                 <textarea name="notes" rows={2} placeholder="Optional notes…" className={inputCls + " resize-none"} /></div>
               <div className="flex gap-3 pt-2">
-                <button type="button" onClick={() => setOpen(false)} className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-all">Cancel</button>
+                <button type="button" onClick={() => setOpen(false)} className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-colors">Cancel</button>
                 <button type="submit" disabled={pending}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-medium transition-all disabled:opacity-60">
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-medium transition-colors disabled:opacity-60">
                   {pending && <Loader2 size={14} className="animate-spin" />}
                   {pending ? "Creating…" : "Create customer"}
                 </button>

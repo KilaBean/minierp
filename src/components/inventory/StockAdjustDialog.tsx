@@ -61,7 +61,7 @@ export function StockAdjustDialog({ product, onClose }: Props) {
         <div className="grid grid-cols-3 gap-2 mb-4">
           {types.map((t) => (
             <button key={t.value} onClick={() => setType(t.value)}
-              className={cn("flex flex-col items-center gap-1.5 py-3 rounded-md border text-xs font-medium transition-all",
+              className={cn("flex flex-col items-center gap-1.5 py-3 rounded-md border text-xs font-medium transition-colors",
                 type === t.value ? "bg-primary/10 border-primary/40 text-primary" : "border-border text-muted-foreground hover:text-foreground"
               )}>
               <t.icon size={16} className={type === t.value ? "text-primary" : t.color} />
@@ -76,7 +76,7 @@ export function StockAdjustDialog({ product, onClose }: Props) {
           </label>
           <input type="number" min="0" value={qty} onChange={(e) => setQty(e.target.value)}
             placeholder="0"
-            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
+            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-colors" />
         </div>
 
         {qty && quantity > 0 && (
@@ -94,16 +94,16 @@ export function StockAdjustDialog({ product, onClose }: Props) {
           </label>
           <input type="text" value={notes} onChange={(e) => setNotes(e.target.value)}
             placeholder="e.g. Restocked from supplier"
-            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
+            className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-colors" />
         </div>
 
         <div className="flex gap-3">
           <button onClick={onClose} disabled={pending}
-            className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-all">
+            className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-colors">
             Cancel
           </button>
           <button onClick={handleSubmit} disabled={pending}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-medium transition-all disabled:opacity-60">
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-medium transition-colors disabled:opacity-60">
             {pending && <Loader2 size={14} className="animate-spin" />}
             {pending ? "Saving…" : "Update stock"}
           </button>

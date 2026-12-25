@@ -58,7 +58,7 @@ export function TopBar() {
         <button
           onClick={toggleMobileSidebar}
           aria-label="Open menu"
-          className="md:hidden p-2 -ml-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+          className="md:hidden p-2 -ml-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
         >
           <Menu size={18} />
         </button>
@@ -73,7 +73,7 @@ export function TopBar() {
       {/* Center: command-palette search field (md+) */}
       <button
         onClick={openPalette}
-        className="hidden md:flex items-center gap-2 flex-1 max-w-xs h-9 px-3 rounded-md border border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground transition-all"
+        className="hidden md:flex items-center gap-2 flex-1 max-w-xs h-9 px-3 rounded-md border border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
       >
         <Search size={15} className="flex-shrink-0" />
         <span className="text-sm truncate">Search…</span>
@@ -86,7 +86,7 @@ export function TopBar() {
         <button
           onClick={openPalette}
           aria-label="Search"
-          className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+          className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
         >
           <Search size={16} />
         </button>
@@ -98,7 +98,7 @@ export function TopBar() {
         <button
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           title={mounted ? (theme === "dark" ? "Switch to light mode" : "Switch to dark mode") : "Toggle theme"}
-          className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+          className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
         >
           {mounted
             ? theme === "dark" ? <Sun size={16} /> : <Moon size={16} />

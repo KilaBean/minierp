@@ -52,7 +52,7 @@ export function CategoriesClient() {
       <div className="flex items-center justify-end mb-4">
         <button
           onClick={() => { setEditing(null); setDialogOpen(true); }}
-          className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all"
+          className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-colors"
         >
           <Plus size={15} /> Add Category
         </button>
@@ -84,14 +84,14 @@ export function CategoriesClient() {
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => { setEditing(cat); setDialogOpen(true); }}
-                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                 >
                   <Pencil size={14} />
                 </button>
                 <button
                   onClick={() => handleDelete(cat.id)}
                   disabled={deletingId === cat.id}
-                  className="p-1.5 rounded-lg text-muted-foreground hover:text-negative hover:bg-negative/10 transition-all disabled:opacity-40"
+                  className="p-1.5 rounded-lg text-muted-foreground hover:text-negative hover:bg-negative/10 transition-colors disabled:opacity-40"
                 >
                   {deletingId === cat.id
                     ? <Loader2 size={14} className="animate-spin" />

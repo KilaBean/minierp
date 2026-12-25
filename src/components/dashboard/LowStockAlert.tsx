@@ -53,7 +53,7 @@ export function LowStockAlert({ data }: { data: LowStockItem[] }) {
                 </div>
                 <div className="h-1 bg-muted rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full transition-all ${isCritical ? "bg-negative" : "bg-warning"}`}
+                    className={`h-full rounded-full transition-[width] duration-300 ${isCritical ? "bg-negative" : "bg-warning"}`}
                     style={{ width: `${pct}%` }}
                   />
                 </div>

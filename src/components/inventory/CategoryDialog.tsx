@@ -47,7 +47,7 @@ export function CategoryDialog({ category, onClose }: Props) {
           <div>
             <label className="block text-sm font-medium text-foreground/70 mb-1.5">Name *</label>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Beverages"
-              className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
+              className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-colors" />
           </div>
           <div>
             <label className="block text-sm font-medium text-foreground/70 mb-1.5">
@@ -55,16 +55,16 @@ export function CategoryDialog({ category, onClose }: Props) {
             </label>
             <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2}
               placeholder="Optional description…"
-              className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-all" />
+              className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-colors" />
           </div>
         </div>
         <div className="flex gap-3">
           <button onClick={onClose} disabled={pending}
-            className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-all">
+            className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-colors">
             Cancel
           </button>
           <button onClick={handleSubmit} disabled={pending}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-medium transition-all disabled:opacity-60">
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-medium transition-colors disabled:opacity-60">
             {pending && <Loader2 size={14} className="animate-spin" />}
             {pending ? "Saving…" : isEdit ? "Save changes" : "Create"}
           </button>

@@ -11,7 +11,7 @@ export function QuickCreate() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="hidden sm:flex items-center gap-1.5 h-9 px-3 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-info/40">
+        <button className="hidden sm:flex items-center gap-1.5 h-9 px-3 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-info/40">
           <Plus size={15} /> New <ChevronDown size={13} className="opacity-70" />
         </button>
       </DropdownMenuTrigger>

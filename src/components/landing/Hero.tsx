@@ -47,7 +47,7 @@ export function Hero() {
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link href="#preview"
-              className="inline-flex items-center gap-2 px-6 py-3.5 border border-border hover:border-foreground/20 text-muted-foreground hover:text-foreground rounded-md font-medium transition-all duration-200">
+              className="inline-flex items-center gap-2 px-6 py-3.5 border border-border hover:border-foreground/20 text-muted-foreground hover:text-foreground rounded-md transition-colors duration-200">
               See how it works
             </Link>
           </div>

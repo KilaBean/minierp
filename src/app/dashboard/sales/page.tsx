@@ -58,7 +58,7 @@ export default async function SalesPage({ searchParams }: PageProps) {
         action={
           <Link
             href="/dashboard/pos"
-            className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-colors"
           >
             <ShoppingCart size={15} /> New Sale
           </Link>

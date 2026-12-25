@@ -97,7 +97,7 @@ export function NotificationBell({ businessId }: { businessId: string }) {
       {/* Bell button */}
       <button
         onClick={() => setOpen(!open)}
-        className="relative p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+        className="relative p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
         title="Notifications"
       >
         <Bell size={16} />
@@ -126,14 +126,14 @@ export function NotificationBell({ businessId }: { businessId: string }) {
                 <button
                   onClick={handleMarkAllRead}
                   title="Mark all as read"
-                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                 >
                   <CheckCheck size={14} />
                 </button>
               )}
               <button
                 onClick={() => setOpen(false)}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
               >
                 <X size={14} />
               </button>

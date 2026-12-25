@@ -112,12 +112,12 @@ export function SalesTable({ data, total, page, totalPages, currency = "USD", so
           <span className="text-xs text-muted-foreground">{total} sale{total !== 1 ? "s" : ""}</span>
           <div className="flex items-center gap-2">
             <button onClick={() => changePage(page - 1)} disabled={page <= 1}
-              className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-all">
+              className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
               <ChevronLeft size={15} />
             </button>
             <span className="text-xs text-muted-foreground px-2">{page} / {totalPages}</span>
             <button onClick={() => changePage(page + 1)} disabled={page >= totalPages}
-              className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-all">
+              className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
               <ChevronRight size={15} />
             </button>
           </div>

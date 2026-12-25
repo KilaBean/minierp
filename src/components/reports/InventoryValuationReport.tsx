@@ -85,9 +85,9 @@ export function InventoryValuationReport({ data, currency = "USD" }: Props) {
             </tbody>
             <tfoot className="border-t-2 border-border bg-muted/30">
               <tr>
-                <td colSpan={5} className="px-3 py-2 text-sm font-bold text-foreground">Totals</td>
-                <td className="px-3 py-2 text-sm font-bold text-foreground">{formatCurrency(totalCost, currency)}</td>
-                <td className="px-3 py-2 text-sm font-bold text-foreground">{formatCurrency(totalRetail, currency)}</td>
+                <td colSpan={5} className="px-3 py-2 text-sm font-semibold text-foreground">Totals</td>
+                <td className="px-3 py-2 text-sm font-semibold text-foreground">{formatCurrency(totalCost, currency)}</td>
+                <td className="px-3 py-2 text-sm font-semibold text-foreground">{formatCurrency(totalRetail, currency)}</td>
                 <td className="px-3 py-2">
                   <span className={cn("text-sm font-bold", totalProfit >= 0 ? "text-positive" : "text-negative")}>
                     {formatCurrency(totalProfit, currency)}
