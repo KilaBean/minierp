@@ -59,15 +59,15 @@ function ExpenseDialog({ expense, categories, onClose }: { expense?: Expense | n
           </h3>
         </div>
         <form onSubmit={handleSubmit} className="space-y-3">
-          <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Title *</label>
+          <div><label className="block text-sm font-medium text-foreground mb-1.5">Title *</label>
             <input name="title" defaultValue={expense?.title} placeholder="e.g. Office rent" required className={inputCls} /></div>
           <div className="grid grid-cols-2 gap-3">
-            <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Amount *</label>
+            <div><label className="block text-sm font-medium text-foreground mb-1.5">Amount *</label>
               <input name="amount" type="number" step="0.01" min="0.01" defaultValue={expense?.amount} placeholder="0.00" required className={inputCls} /></div>
-            <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Date *</label>
+            <div><label className="block text-sm font-medium text-foreground mb-1.5">Date *</label>
               <input name="date" type="date" defaultValue={expense?.date ?? new Date().toISOString().split("T")[0]} required className={inputCls} /></div>
           </div>
-          <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Category</label>
+          <div><label className="block text-sm font-medium text-foreground mb-1.5">Category</label>
             <select name="category_id" defaultValue={expense?.category_id ?? ""} className={inputCls}>
               <option value="">No category</option>
               {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -79,7 +79,7 @@ function ExpenseDialog({ expense, categories, onClose }: { expense?: Expense | n
                 className="px-3 py-1.5 text-xs bg-info/15 text-info rounded-lg disabled:opacity-40 transition-colors">Add</button>
             </div>
           </div>
-          <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Notes</label>
+          <div><label className="block text-sm font-medium text-foreground mb-1.5">Notes</label>
             <textarea name="notes" rows={2} defaultValue={expense?.notes ?? ""} placeholder="Optional notes…"
               className={inputCls + " resize-none"} /></div>
           <div className="flex gap-3 pt-1">

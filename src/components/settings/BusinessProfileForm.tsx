@@ -76,21 +76,21 @@ export function BusinessProfileForm({ business }: { business: Business }) {
 
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-foreground/70 mb-1.5">Business Name *</label>
+            <label className="block text-sm font-medium text-foreground mb-1.5">Business Name *</label>
             <input {...register("name")} placeholder="My Business Ltd" className={inputCls} />
             {errors.name && <p className="text-xs text-destructive mt-1">{errors.name.message}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-foreground/70 mb-1.5">Email</label>
+            <label className="block text-sm font-medium text-foreground mb-1.5">Email</label>
             <input {...register("email")} type="email" placeholder="business@example.com" className={inputCls} />
             {errors.email && <p className="text-xs text-destructive mt-1">{errors.email.message}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-foreground/70 mb-1.5">Phone</label>
+            <label className="block text-sm font-medium text-foreground mb-1.5">Phone</label>
             <input {...register("phone")} placeholder="+1 234 567 8900" className={inputCls} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-foreground/70 mb-1.5">Address</label>
+            <label className="block text-sm font-medium text-foreground mb-1.5">Address</label>
             <input {...register("address")} placeholder="123 Main St, City" className={inputCls} />
           </div>
         </div>
@@ -103,7 +103,7 @@ export function BusinessProfileForm({ business }: { business: Business }) {
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-foreground/70 mb-1.5">Currency *</label>
+            <label className="block text-sm font-medium text-foreground mb-1.5">Currency *</label>
             <select {...register("currency")} className={inputCls}>
               {CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code}>{c.label}</option>
@@ -112,7 +112,7 @@ export function BusinessProfileForm({ business }: { business: Business }) {
             {errors.currency && <p className="text-xs text-destructive mt-1">{errors.currency.message}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-foreground/70 mb-1.5">
+            <label className="block text-sm font-medium text-foreground mb-1.5">
               Tax Rate (%) <span className="text-muted-foreground font-normal">— applied at checkout</span>
             </label>
             <input {...register("tax_rate")} type="number" step="0.01" min="0" max="100" placeholder="0" className={inputCls} />

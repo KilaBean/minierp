@@ -71,7 +71,7 @@ export function StockAdjustDialog({ product, onClose }: Props) {
         </div>
 
         <div className="mb-4">
-          <label className="block text-sm font-medium text-foreground/70 mb-1.5">
+          <label className="block text-sm font-medium text-foreground mb-1.5">
             {type === "adjustment" ? "Set quantity to" : "Quantity"}
           </label>
           <input type="number" min="0" value={qty} onChange={(e) => setQty(e.target.value)}
@@ -89,7 +89,7 @@ export function StockAdjustDialog({ product, onClose }: Props) {
         )}
 
         <div className="mb-4">
-          <label className="block text-sm font-medium text-foreground/70 mb-1.5">
+          <label className="block text-sm font-medium text-foreground mb-1.5">
             Notes <span className="text-muted-foreground font-normal">(optional)</span>
           </label>
           <input type="text" value={notes} onChange={(e) => setNotes(e.target.value)}

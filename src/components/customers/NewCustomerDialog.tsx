@@ -43,17 +43,17 @@ export function NewCustomerDialog() {
               <h3 className="text-base font-bold text-foreground">New Customer</h3>
             </div>
             <form onSubmit={handleSubmit} className="space-y-3">
-              <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Name *</label>
+              <div><label className="block text-sm font-medium text-foreground mb-1.5">Name *</label>
                 <input name="name" placeholder="Full name" required className={inputCls} /></div>
               <div className="grid grid-cols-2 gap-3">
-                <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Email</label>
+                <div><label className="block text-sm font-medium text-foreground mb-1.5">Email</label>
                   <input name="email" type="email" placeholder="email@example.com" className={inputCls} /></div>
-                <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Phone</label>
+                <div><label className="block text-sm font-medium text-foreground mb-1.5">Phone</label>
                   <input name="phone" placeholder="+1 234 567 8900" className={inputCls} /></div>
               </div>
-              <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Address</label>
+              <div><label className="block text-sm font-medium text-foreground mb-1.5">Address</label>
                 <input name="address" placeholder="Street address" className={inputCls} /></div>
-              <div><label className="block text-sm font-medium text-foreground/70 mb-1.5">Notes</label>
+              <div><label className="block text-sm font-medium text-foreground mb-1.5">Notes</label>
                 <textarea name="notes" rows={2} placeholder="Optional notes…" className={inputCls + " resize-none"} /></div>
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setOpen(false)} className="flex-1 px-4 py-2.5 text-sm border border-border rounded-md text-muted-foreground hover:text-foreground transition-colors">Cancel</button>

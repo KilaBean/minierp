@@ -65,25 +65,25 @@ export default function RegisterPage() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-foreground/70 mb-1.5">Full name</label>
+          <label className="block text-sm font-medium text-foreground mb-1.5">Full name</label>
           <input {...register("full_name")} type="text" placeholder="Jane Smith" autoComplete="name" className={inputCls} />
           {errors.full_name && <p className="mt-1.5 text-xs text-destructive">{errors.full_name.message}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-foreground/70 mb-1.5">Business name</label>
+          <label className="block text-sm font-medium text-foreground mb-1.5">Business name</label>
           <input {...register("business_name")} type="text" placeholder="My Business Ltd" className={inputCls} />
           {errors.business_name && <p className="mt-1.5 text-xs text-destructive">{errors.business_name.message}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-foreground/70 mb-1.5">Email address</label>
+          <label className="block text-sm font-medium text-foreground mb-1.5">Email address</label>
           <input {...register("email")} type="email" placeholder="you@example.com" autoComplete="email" className={inputCls} />
           {errors.email && <p className="mt-1.5 text-xs text-destructive">{errors.email.message}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-foreground/70 mb-1.5">Password</label>
+          <label className="block text-sm font-medium text-foreground mb-1.5">Password</label>
           <div className="relative">
             <input {...register("password")} type={showPassword ? "text" : "password"} placeholder="Min. 8 chars, 1 uppercase, 1 number" autoComplete="new-password" className={inputCls + " pr-10"} />
             <button type="button" onClick={() => setShowPassword(!showPassword)}
@@ -95,7 +95,7 @@ export default function RegisterPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-foreground/70 mb-1.5">Confirm password</label>
+          <label className="block text-sm font-medium text-foreground mb-1.5">Confirm password</label>
           <input {...register("confirm_password")} type={showPassword ? "text" : "password"} placeholder="••••••••" autoComplete="new-password" className={inputCls} />
           {errors.confirm_password && <p className="mt-1.5 text-xs text-destructive">{errors.confirm_password.message}</p>}
         </div>
@@ -108,9 +108,9 @@ export default function RegisterPage() {
 
         <p className="text-xs text-muted-foreground text-center">
           By creating an account, you agree to our{" "}
-          <Link href="#" className="text-foreground/60 underline">Terms</Link>
+          <Link href="#" className="text-info underline">Terms</Link>
           {" "}and{" "}
-          <Link href="#" className="text-foreground/60 underline">Privacy Policy</Link>.
+          <Link href="#" className="text-info underline">Privacy Policy</Link>.
         </p>
       </form>
 

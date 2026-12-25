@@ -26,7 +26,7 @@ export function Footer() {
           </div>
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h4 className="text-xs font-semibold text-foreground/60 uppercase tracking-wider mb-4">{category}</h4>
+              <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4">{category}</h4>
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.label}>

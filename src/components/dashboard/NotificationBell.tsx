@@ -180,7 +180,7 @@ export function NotificationBell({ businessId }: { businessId: string }) {
                     {/* Content */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
-                        <p className={cn("text-sm truncate", n.read ? "text-foreground/70" : "text-foreground font-medium")}>
+                        <p className={cn("text-sm truncate", n.read ? "text-muted-foreground" : "text-foreground font-medium")}>
                           {n.title}
                         </p>
                         {/* Actions */}

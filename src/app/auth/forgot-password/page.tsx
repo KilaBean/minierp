@@ -68,7 +68,7 @@ export default function ForgotPasswordPage() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-foreground/70 mb-1.5">
+          <label className="block text-sm font-medium text-foreground mb-1.5">
             Email address
           </label>
           <input

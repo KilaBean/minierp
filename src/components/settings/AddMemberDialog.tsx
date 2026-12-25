@@ -74,7 +74,7 @@ export function AddMemberDialog() {
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Full name */}
               <div>
-                <label className="block text-sm font-medium text-foreground/70 mb-1.5">Full Name *</label>
+                <label className="block text-sm font-medium text-foreground mb-1.5">Full Name *</label>
                 <input
                   name="full_name"
                   placeholder="Jane Smith"
@@ -85,7 +85,7 @@ export function AddMemberDialog() {
 
               {/* Email */}
               <div>
-                <label className="block text-sm font-medium text-foreground/70 mb-1.5">Email Address *</label>
+                <label className="block text-sm font-medium text-foreground mb-1.5">Email Address *</label>
                 <input
                   name="email"
                   type="email"
@@ -97,7 +97,7 @@ export function AddMemberDialog() {
 
               {/* Password */}
               <div>
-                <label className="block text-sm font-medium text-foreground/70 mb-1.5">Password *</label>
+                <label className="block text-sm font-medium text-foreground mb-1.5">Password *</label>
                 <div className="relative">
                   <input
                     name="password"
@@ -122,7 +122,7 @@ export function AddMemberDialog() {
 
               {/* Role */}
               <div>
-                <label className="block text-sm font-medium text-foreground/70 mb-1.5">Role *</label>
+                <label className="block text-sm font-medium text-foreground mb-1.5">Role *</label>
                 <select name="role" required className={inputCls}>
                   <option value="cashier">Cashier — POS and dashboard only</option>
                   <option value="manager">Manager — Sales, inventory, reports</option>

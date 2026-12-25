@@ -79,14 +79,14 @@ export default function LoginPage({ searchParams }: { searchParams?: Promise<{ e
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-foreground/70 mb-1.5">Email address</label>
+          <label className="block text-sm font-medium text-foreground mb-1.5">Email address</label>
           <input {...register("email")} type="email" placeholder="you@example.com" autoComplete="email" className={inputCls} />
           {errors.email && <p className="mt-1.5 text-xs text-destructive">{errors.email.message}</p>}
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="block text-sm font-medium text-foreground/70">Password</label>
+            <label className="block text-sm font-medium text-foreground">Password</label>
             <Link href="/auth/forgot-password" className="text-xs text-info hover:text-info/80 transition-colors">
               Forgot password?
             </Link>

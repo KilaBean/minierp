@@ -176,7 +176,7 @@ export function ProductForm({ product, categories }: Props) {
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-foreground/70 mb-1.5">{label}</label>
+      <label className="block text-sm font-medium text-foreground mb-1.5">{label}</label>
       {children}
       {error && <p className="text-xs text-destructive mt-1">{error}</p>}
     </div>

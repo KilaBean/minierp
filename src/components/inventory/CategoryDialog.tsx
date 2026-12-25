@@ -45,12 +45,12 @@ export function CategoryDialog({ category, onClose }: Props) {
         </div>
         <div className="space-y-4 mb-4">
           <div>
-            <label className="block text-sm font-medium text-foreground/70 mb-1.5">Name *</label>
+            <label className="block text-sm font-medium text-foreground mb-1.5">Name *</label>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Beverages"
               className="w-full px-3.5 py-2.5 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-info/20 focus:border-info/50 transition-colors" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-foreground/70 mb-1.5">
+            <label className="block text-sm font-medium text-foreground mb-1.5">
               Description <span className="text-muted-foreground font-normal">(optional)</span>
             </label>
             <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2}
